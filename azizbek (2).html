@@ -1,0 +1,3529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azizbek Ismailov — 3D & Interactive Web Designer</title>
+
+  <!-- SEO, Canonical & Social Preview Meta Tags -->
+  <meta name="description" content="Portfolio of Azizbek Ismailov (15, IT Digital College in Urgench) — interactive 3D websites, UI design, and AzCodeLab." />
+  <meta property="og:title" content="Azizbek Ismailov — Need design? I am a designer for you." />
+  <meta property="og:description" content="3D interactive web design, modern UI, and live projects by Azizbek Ismailov (@kaxramonovich__001)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="azizbek.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Azizbek Ismailov — 3D & Interactive Web Designer" />
+  <meta name="twitter:description" content="Interactive 3D web design, modern UI, and AzCodeLab by Azizbek Ismailov." />
+  <meta name="theme-color" content="#04050a" />
+
+  <!-- Custom SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300f5d4'/%3E%3Cstop offset='50%25' stop-color='%237b2cbf'/%3E%3Cstop offset='100%25' stop-color='%23ff2a85'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%2304050a'/%3E%3Cpolygon points='32,10 52,22 52,42 32,54 12,42 12,22' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='%23f4f6ff' font-family='Arial,sans-serif' font-weight='bold' font-size='20'%3EAI%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #04050a;
+      --surface: rgba(14, 17, 32, 0.58);
+      --surface-strong: rgba(16, 20, 38, 0.96);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-highlight: rgba(255, 255, 255, 0.28);
+      --text: #f4f6ff;
+      --muted: #9aa3c2;
+      --accent-1: #00f5d4;
+      --accent-2: #7b2cbf;
+      --accent-3: #ff2a85;
+      --glow: rgba(0, 245, 212, 0.35);
+      --radius: 24px;
+    }
+
+    body[data-theme="solar"] {
+      --accent-1: #ffb703;
+      --accent-2: #fb5607;
+      --accent-3: #ff006e;
+      --glow: rgba(255, 183, 3, 0.35);
+    }
+
+    body[data-theme="emerald"] {
+      --accent-1: #10b981;
+      --accent-2: #06b6d4;
+      --accent-3: #3b82f6;
+      --glow: rgba(16, 185, 129, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(123, 44, 191, 0.18), transparent 45%),
+        radial-gradient(circle at 88% 75%, rgba(0, 245, 212, 0.14), transparent 50%),
+        var(--bg);
+      transition: background 0.6s ease;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-1);
+      outline-offset: 3px;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 120;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-3), var(--accent-2));
+      box-shadow: 0 0 12px var(--glow);
+      transition: width 0.08s linear;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .perspective-floor {
+      position: fixed;
+      bottom: -25%;
+      left: -20%;
+      right: -20%;
+      height: 60vh;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      transform: perspective(600px) rotateX(68deg);
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent 75%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent 75%);
+    }
+
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: radial-gradient(#ffffff 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .tilt-surface {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+    }
+
+    .tilt-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        480px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.09),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .tilt-surface:hover::before {
+      opacity: 1;
+    }
+
+    .tilt-surface:hover {
+      border-color: var(--border-highlight);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.6),
+        0 0 28px -8px var(--glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .depth-layer {
+      transform: translateZ(20px);
+    }
+
+    /* Header & Mobile Navigation */
+    header {
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+      margin: 16px auto 0;
+      max-width: 1200px;
+      padding: 0 24px;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(10, 12, 24, 0.72);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid var(--border);
+      box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1.05rem;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+      box-shadow: 0 0 16px var(--accent-1);
+      transition: all 0.4s ease;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: inherit;
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #05060b;
+      box-shadow: 0 0 14px var(--glow);
+    }
+
+    .motion-btn, .mobile-menu-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: inherit;
+    }
+
+    .motion-btn.sfx-active {
+      border-color: var(--accent-1);
+      color: var(--accent-1);
+      background: rgba(0, 245, 212, 0.1);
+    }
+
+    .motion-btn:hover, .mobile-menu-btn:hover {
+      border-color: var(--accent-1);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .mobile-drawer {
+      display: none;
+      margin-top: 10px;
+      padding: 14px 18px;
+      border-radius: 20px;
+      background: rgba(10, 12, 24, 0.92);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 82px 0 60px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      perspective: 1200px;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      font-size: 0.8rem;
+      color: var(--accent-1);
+      font-weight: 600;
+    }
+
+    .tz-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .badge-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-1);
+      box-shadow: 0 0 10px var(--accent-1);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.5; }
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 5.2vw, 4.3rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--accent-1), var(--accent-3), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% 200%;
+      animation: gradShift 6s ease infinite;
+    }
+
+    @keyframes gradShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .hero-sub {
+      font-size: 1.06rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .btn-primary {
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+      color: #05060b;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      box-shadow:
+        0 10px 30px var(--glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 38px var(--glow);
+    }
+
+    .btn-secondary {
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-1);
+      background: rgba(255, 255, 255, 0.09);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 560px;
+    }
+
+    .stat-box {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .stat-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Hero 3D Interactive Card */
+    .hero-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px;
+      backdrop-filter: blur(22px) saturate(140%);
+      animation: float3d 6s ease-in-out infinite;
+    }
+
+    @keyframes float3d {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .hero-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .avatar-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      display: grid;
+      place-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: #05060b;
+      box-shadow:
+        0 12px 28px var(--glow),
+        inset 0 2px 2px rgba(255, 255, 255, 0.6);
+    }
+
+    .status-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(0, 245, 212, 0.12);
+      color: var(--accent-1);
+      border: 1px solid rgba(0, 245, 212, 0.28);
+    }
+
+    .profile-meta {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 18px 0 22px;
+    }
+
+    .profile-meta li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.85rem;
+      gap: 10px;
+    }
+
+    .profile-meta span:first-child {
+      color: var(--muted);
+    }
+
+    .profile-meta span:last-child {
+      font-weight: 600;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .mono-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+    }
+
+    /* Ticker */
+    .ticker-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(8px);
+      padding: 14px 0;
+      margin: 18px 0 64px;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 44px;
+      width: max-content;
+      animation: ticker 26s linear infinite;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .ticker-track span {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ticker-track span::after {
+      content: "✦";
+      color: var(--accent-1);
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    section {
+      padding: 54px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-1);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+      letter-spacing: -0.025em;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.25s ease;
+    }
+
+    .filter-pill.active, .filter-pill:hover {
+      border-color: var(--accent-1);
+      color: var(--text);
+      background: rgba(0, 245, 212, 0.1);
+    }
+
+    .featured-showcase {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px;
+      backdrop-filter: blur(22px) saturate(140%);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .showcase-left {
+      display: grid;
+      gap: 18px;
+    }
+
+    .browser-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0b0e1a;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .browser-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: block;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .screenshot-box {
+      position: relative;
+      height: 270px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0b1024, #141b36);
+    }
+
+    .screenshot-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .featured-showcase:hover .screenshot-box img {
+      transform: scale(1.04);
+    }
+
+    .screenshot-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      background: radial-gradient(circle at top right, rgba(0, 245, 212, 0.18), rgba(11, 14, 26, 0.95));
+    }
+
+    .screenshot-fallback.visible {
+      display: flex;
+    }
+
+    .lab-widget {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(8, 11, 22, 0.75);
+      padding: 18px;
+    }
+
+    .lab-widget-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .lab-widget-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-1);
+    }
+
+    .track-selector {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .track-btn {
+      padding: 5px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .track-btn.active {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #05060b;
+      border-color: transparent;
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stack-cell {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .stack-cell:hover {
+      border-color: var(--accent-1);
+      transform: translateY(-2px);
+    }
+
+    .stack-code {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .stack-role {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .preview-tag {
+      align-self: flex-start;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.55);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .project-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.85rem;
+      margin-bottom: 12px;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.68;
+      margin-bottom: 20px;
+    }
+
+    .feature-highlights {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .feature-highlights li::before {
+      content: "✦ ";
+      color: var(--accent-1);
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tech-tags span {
+      font-size: 0.75rem;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .project-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* On-Page Interactive Before / After Transformation Card */
+    .transform-showcase {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      backdrop-filter: blur(18px);
+    }
+
+    .transform-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .inline-ba-box {
+      position: relative;
+      height: 150px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      user-select: none;
+    }
+
+    .inline-ba-after, .inline-ba-before {
+      position: absolute;
+      inset: 0;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .inline-ba-after {
+      background: linear-gradient(125deg, rgba(123, 44, 191, 0.55), rgba(0, 245, 212, 0.22), #0b1024);
+      color: #fff;
+    }
+
+    .inline-ba-before {
+      background: #1a1e2b;
+      color: #9aa3c2;
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .inline-ba-range {
+      width: 100%;
+      margin-top: 12px;
+      accent-color: var(--accent-1);
+      cursor: pointer;
+    }
+
+    /* Bento Working Process Timeline */
+    .process-bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .process-card {
+      grid-column: span 6;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .process-card.wide-accent {
+      grid-column: span 7;
+      background: linear-gradient(145deg, rgba(0, 245, 212, 0.08), rgba(14, 17, 32, 0.68));
+    }
+
+    .process-card.narrow-accent {
+      grid-column: span 5;
+    }
+
+    .step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .step-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent-1);
+    }
+
+    .step-time {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .process-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .process-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.62;
+    }
+
+    /* Interactive 3D & UI Sandbox */
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      backdrop-filter: blur(20px);
+    }
+
+    .sandbox-controls {
+      display: grid;
+      gap: 16px;
+    }
+
+    .control-row {
+      display: grid;
+      gap: 6px;
+    }
+
+    .control-row label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .control-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-1);
+      cursor: pointer;
+    }
+
+    .control-row input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .shape-switcher {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .shape-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .shape-btn.active {
+      border-color: var(--accent-1);
+      color: var(--text);
+      background: rgba(0, 245, 212, 0.12);
+    }
+
+    .sandbox-stage {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top right, rgba(0, 245, 212, 0.18), rgba(10, 12, 24, 0.88));
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 270px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-3d-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.74rem;
+      color: var(--accent-1);
+      width: fit-content;
+    }
+
+    .sandbox-preview-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 12px 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+    }
+
+    .glass-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      backdrop-filter: blur(18px);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .quote-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .quote-text {
+      color: var(--text);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      font-style: italic;
+    }
+
+    .quote-author {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--accent-1);
+    }
+
+    .quote-role {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .package-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .package-card.featured {
+      border-color: var(--accent-1);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        0 0 24px -6px var(--glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .price-tag {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 12px;
+    }
+
+    .price-tag.free-price {
+      color: var(--accent-1);
+    }
+
+    .price-tag span {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .package-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 18px 0 22px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .package-list li::before {
+      content: "✓ ";
+      color: var(--accent-1);
+      font-weight: 700;
+    }
+
+    /* Interactive Project Estimator */
+    .estimator-box {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      backdrop-filter: blur(18px);
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .est-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .est-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .est-chip.selected {
+      border-color: var(--accent-1);
+      color: var(--text);
+      background: rgba(0, 245, 212, 0.11);
+    }
+
+    .est-summary-panel {
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: grid;
+      gap: 12px;
+    }
+
+    /* FAQ Accordion */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      backdrop-filter: blur(18px);
+    }
+
+    .faq-item summary {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      color: var(--accent-1);
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.62;
+    }
+
+    .contact-banner {
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.14), rgba(123, 44, 191, 0.22), rgba(255, 42, 133, 0.14));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 44px 36px;
+      text-align: center;
+      backdrop-filter: blur(22px);
+    }
+
+    .contact-banner p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 14px auto 26px;
+      line-height: 1.6;
+    }
+
+    .contact-links-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 4, 10, 0.84);
+      backdrop-filter: blur(14px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      max-width: 660px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .ba-container {
+      position: relative;
+      height: 180px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 18px 0;
+      border: 1px solid var(--border);
+      user-select: none;
+    }
+
+    .ba-after, .ba-before {
+      position: absolute;
+      inset: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .ba-after {
+      background: linear-gradient(135deg, var(--accent-2), #0f172a);
+      color: #fff;
+    }
+
+    .ba-before {
+      background: #1e2230;
+      color: #9aa3c2;
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .ba-slider {
+      width: 100%;
+      margin-bottom: 16px;
+      accent-color: var(--accent-1);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .form-error {
+      display: none;
+      color: #ff6b8b;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+
+    .form-error.show {
+      display: block;
+    }
+
+    .brief-preview-box {
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .brief-preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--accent-1);
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .copy-mini-btn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .copy-mini-btn:hover {
+      border-color: var(--accent-1);
+    }
+
+    .brief-preview-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .send-channels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .copy-toast {
+      display: none;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--accent-1);
+      font-weight: 600;
+    }
+
+    .copy-toast.show {
+      display: block;
+    }
+
+    .summary-sheet {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 14px 0 20px;
+      line-height: 1.65;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1080px) {
+      .packages-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero, .featured-showcase, .sandbox-grid, .about-grid, .testimonials-grid, .estimator-box, .faq-grid {
+        grid-template-columns: 1fr;
+      }
+      .process-card, .process-card.wide-accent, .process-card.narrow-accent {
+        grid-column: span 12;
+      }
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .screenshot-box {
+        height: 220px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .packages-grid, .form-row-2, .send-channels-grid, .est-options {
+        grid-template-columns: 1fr;
+      }
+      .stack-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body data-theme="aurora">
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <canvas id="bg-canvas"></canvas>
+  <div class="perspective-floor"></div>
+  <div class="noise-overlay"></div>
+
+  <header>
+    <nav class="nav-bar">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>AZIZBEK.3D</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#projects" data-i18n="nav_work">Work</a>
+        <a href="#process" data-i18n="nav_process">Process</a>
+        <a href="#sandbox" data-i18n="nav_lab">3D Lab</a>
+        <a href="#packages" data-i18n="nav_services">Packages</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </div>
+
+      <div class="controls-group">
+        <div class="pill-switch" aria-label="3D Color Modes">
+          <button class="pill-btn active" data-mode="aurora">Aurora</button>
+          <button class="pill-btn" data-mode="solar">Solar</button>
+          <button class="pill-btn" data-mode="emerald">Emerald</button>
+        </div>
+
+        <div class="pill-switch" aria-label="Language Switcher">
+          <button class="pill-btn active" data-lang="en">EN</button>
+          <button class="pill-btn" data-lang="uz">UZ</button>
+          <button class="pill-btn" data-lang="ru">RU</button>
+        </div>
+
+        <button class="motion-btn" id="sfx-toggle" data-i18n="sfx_off">SFX: Off</button>
+        <button class="motion-btn" id="motion-toggle" data-i18n="motion_on">3D: On</button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu ☰</button>
+      </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#projects" data-i18n="nav_work">Work</a>
+      <a href="#process" data-i18n="nav_process">Process</a>
+      <a href="#sandbox" data-i18n="nav_lab">3D Lab</a>
+      <a href="#packages" data-i18n="nav_services">Packages</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    </div>
+  </header>
+
+  <main class="wrapper">
+    <!-- Hero Section -->
+    <section class="hero" data-stage="hero">
+      <div>
+        <div class="badge-row">
+          <div class="badge">
+            <span class="badge-pulse"></span>
+            <span data-i18n="hero_badge">Available for Design & Web Projects</span>
+          </div>
+          <span class="tz-pill mono-tag" id="urgench-clock">Urgench • UTC+5</span>
+        </div>
+
+        <h1>
+          <span data-i18n="hero_title_1">Need design?</span><br />
+          <span class="gradient-text" data-i18n="hero_title_2">I am a designer for you.</span>
+        </h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          I'm Azizbek Ismailov — a 15-year-old web & UI designer studying at IT Digital College in Urgench. I craft interactive, colorful 3D websites and clean digital products that stand out.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-primary magnetic-btn" onclick="openBriefModal('3D Interactive Experience', '$120–$250')" data-i18n="cta_hire">Start a Project ↗</button>
+          <a href="https://instagram.com/kaxramonovich__001" target="_blank" rel="noopener" class="btn-secondary">
+            Instagram @kaxramonovich__001
+          </a>
+          <a href="https://t.me/kaxramonovich__001" target="_blank" rel="noopener" class="btn-secondary" data-i18n="cta_tg">
+            Telegram ✈
+          </a>
+          <button class="btn-secondary" onclick="openProfileModal()" data-i18n="cta_profile">
+            Profile Summary
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box tilt-surface">
+            <div class="stat-val" data-i18n="stat_turn_val">3–5 Days</div>
+            <div class="stat-label" data-i18n="stat_live">Fast Delivery</div>
+          </div>
+          <div class="stat-box tilt-surface">
+            <div class="stat-val" data-i18n="stat_free_val">Free</div>
+            <div class="stat-label" data-i18n="stat_price">Starter Concept</div>
+          </div>
+          <div class="stat-box tilt-surface">
+            <div class="stat-val">3D + UI</div>
+            <div class="stat-label" data-i18n="stat_college">IT Digital College</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Identity Glass Card -->
+      <div class="hero-card tilt-surface">
+        <div class="depth-layer">
+          <div class="hero-card-top">
+            <div class="avatar-ring">AI</div>
+            <span class="status-chip" data-i18n="card_status">Open for Clients</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.35rem;">Azizbek Ismailov</h3>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;" data-i18n="card_role">Web Designer & Front-End Creator</p>
+
+          <ul class="profile-meta">
+            <li>
+              <span data-i18n="meta_age_lbl">Age</span>
+              <span>15</span>
+            </li>
+            <li>
+              <span data-i18n="meta_study_lbl">Education</span>
+              <span>IT Digital College, Urgench</span>
+            </li>
+            <li>
+              <span data-i18n="meta_inst_lbl">Instagram</span>
+              <span class="mono-tag">@kaxramonovich__001</span>
+            </li>
+            <li>
+              <span data-i18n="meta_tg_lbl">Telegram</span>
+              <span class="mono-tag">@kaxramonovich__001</span>
+            </li>
+            <li>
+              <span data-i18n="meta_style_lbl">Specialty</span>
+              <span data-i18n="meta_style_val">3D Motion & Modern UI</span>
+            </li>
+          </ul>
+
+          <button class="btn-secondary" style="width:100%;justify-content:center;" onclick="triggerPulse()" data-i18n="btn_pulse">
+            Pulse 3D Scene ✨
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Infinite Marquee -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>UI / UX Design</span>
+      <span>Interactive 3D Web</span>
+      <span>Landing Pages</span>
+      <span>Modern Typography</span>
+      <span>Responsive Front-End</span>
+      <span>Brand Visuals</span>
+      <span>UI / UX Design</span>
+      <span>Interactive 3D Web</span>
+      <span>Landing Pages</span>
+      <span>Modern Typography</span>
+      <span>Responsive Front-End</span>
+      <span>Brand Visuals</span>
+    </div>
+  </div>
+
+  <main class="wrapper">
+    <!-- Featured Project Section: AzCodeLab -->
+    <section id="projects" data-stage="projects">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-i18n="work_eyebrow">Featured Work</div>
+          <h2 data-i18n="work_title">Website I Built Myself</h2>
+        </div>
+
+        <div class="filter-pills" aria-label="Project Focus Filter">
+          <button class="filter-pill active" data-focus="all" data-i18n="flt_all">Full Overview</button>
+          <button class="filter-pill" data-focus="ui" data-i18n="flt_ui">Dark Mode UI</button>
+          <button class="filter-pill" data-focus="interactive" data-i18n="flt_int">Coding Tracks</button>
+        </div>
+      </div>
+
+      <article class="featured-showcase tilt-surface">
+        <div class="showcase-left">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="browser-dots"><i></i><i></i><i></i></div>
+              <span class="mono-tag">azcodelab.netlify.app</span>
+              <span class="preview-tag" style="padding:2px 8px;font-size:0.68rem;" data-i18n="p1_tag">Code & UI Hub</span>
+            </div>
+            <div class="screenshot-box">
+              <img
+                src="azizbek.png"
+                alt="AzCodeLab website screenshot showing developer banner and coding path"
+                loading="lazy"
+                onerror="this.style.display='none'; document.getElementById('azcode-fallback').classList.add('visible');"
+              />
+              <div class="screenshot-fallback" id="azcode-fallback">
+                <span class="badge" style="margin-bottom:10px;">azcodelab.netlify.app</span>
+                <h4 style="font-family:'Space Grotesk',sans-serif;font-size:1.35rem;margin-bottom:6px;">AzCodeLab</h4>
+                <p style="color:var(--muted);font-size:0.84rem;max-width:320px;">HTML • CSS • JavaScript • C++ Developer Hub</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-widget">
+            <div class="lab-widget-top">
+              <span class="lab-widget-title" data-i18n="widget_title">AzCodeLab Learning Tracks</span>
+              <div class="track-selector" id="azcode-track-btns">
+                <button type="button" class="track-btn active" data-track="web">HTML / CSS / JS</button>
+                <button type="button" class="track-btn" data-track="cpp">C++ Logic</button>
+                <button type="button" class="track-btn" data-track="ui">Dark UI</button>
+              </div>
+            </div>
+            <p class="process-desc" id="azcode-track-detail" data-i18n="trk_web">
+              Interactive front-end layouts, responsive components, and clean browser-first experiments.
+            </p>
+            <div class="stack-grid">
+              <div class="stack-cell">
+                <div class="stack-code">HTML5</div>
+                <div class="stack-role" data-i18n="stk_1">Structure</div>
+              </div>
+              <div class="stack-cell">
+                <div class="stack-code">CSS3</div>
+                <div class="stack-role" data-i18n="stk_2">Modern UI</div>
+              </div>
+              <div class="stack-cell">
+                <div class="stack-code">JS</div>
+                <div class="stack-role" data-i18n="stk_3">Interactivity</div>
+              </div>
+              <div class="stack-cell">
+                <div class="stack-code">C++</div>
+                <div class="stack-role" data-i18n="stk_4">Algorithms</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="depth-layer">
+          <div class="eyebrow" data-i18n="p1_badge">Flagship Live Project</div>
+          <h3 class="project-title">AzCodeLab</h3>
+          <p class="project-desc" id="project-dynamic-desc" data-i18n="p1_desc">
+            A personal coding and web laboratory built for learning and showcasing HTML, CSS, JavaScript, and C++ projects with a bold dark-mode interface and structured developer roadmap.
+          </p>
+
+          <ul class="feature-highlights">
+            <li data-i18n="p1_hl1">Structured learning paths across HTML, CSS, JavaScript, and C++</li>
+            <li data-i18n="p1_hl2">Bold dark-mode interface with crisp typography and visual contrast</li>
+            <li data-i18n="p1_hl3">Fast, mobile-friendly responsive layout deployed on Netlify</li>
+          </ul>
+
+          <div class="tech-tags">
+            <span>HTML / CSS / JS</span>
+            <span>C++ & Code Path</span>
+            <span>Dark Mode UI</span>
+            <span>Netlify</span>
+          </div>
+
+          <div class="project-actions">
+            <a href="https://azcodelab.netlify.app" target="_blank" rel="noopener" class="btn-primary magnetic-btn" data-i18n="btn_visit">Visit Live ↗</a>
+            <button class="btn-secondary" onclick="openCaseModal()" data-i18n="btn_case">Case Study</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- On-Page Interactive Before / After Transformation Card -->
+      <div class="transform-showcase tilt-surface">
+        <div class="transform-head">
+          <div>
+            <div class="eyebrow" data-i18n="ba_inline_eyebrow">Visual Upgrade</div>
+            <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.3rem;" data-i18n="ba_inline_title">Drag Slider: Plain Template vs. Custom 3D UI</h3>
+          </div>
+          <span class="mono-tag" style="color:var(--accent-1);" id="inline-ba-pct">50% / 50%</span>
+        </div>
+
+        <div class="inline-ba-box">
+          <div class="inline-ba-after">
+            <strong style="font-size:1.1rem;" data-i18n="ba_after_h">After: Custom Dark-Mode Developer & 3D UI</strong>
+            <span style="font-size:0.88rem;opacity:0.92;margin-top:6px;" data-i18n="ba_after_p">Bold hero banner, glassmorphic depth, structured roadmap & high-contrast cards.</span>
+          </div>
+          <div class="inline-ba-before" id="inline-ba-before">
+            <strong style="font-size:1.1rem;" data-i18n="ba_before_h">Before: Plain Static Notes</strong>
+            <span style="font-size:0.88rem;margin-top:6px;" data-i18n="ba_before_p">Unstructured links, low visual hierarchy & basic styling.</span>
+          </div>
+        </div>
+        <input type="range" min="0" max="100" value="50" class="inline-ba-range" id="inline-ba-range" aria-label="Drag to compare before and after UI">
+      </div>
+    </section>
+
+    <!-- Bento Working Process Timeline -->
+    <section id="process" data-stage="process">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-i18n="proc_eyebrow">How We Work</div>
+          <h2 data-i18n="proc_title">From Idea to Live Website</h2>
+        </div>
+      </div>
+
+      <div class="process-bento">
+        <div class="process-card wide-accent tilt-surface">
+          <div class="depth-layer">
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <span class="step-time" data-i18n="st1_time">Day 1</span>
+            </div>
+            <h3 class="process-title" data-i18n="st1_title">Share Idea & Vibe</h3>
+            <p class="process-desc" data-i18n="st1_desc">
+              Send your project goal, preferred colors, budget range, or reference links via brief, Instagram, or Telegram.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-card narrow-accent tilt-surface">
+          <div class="depth-layer">
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <span class="step-time" data-i18n="st2_time">Days 2–3</span>
+            </div>
+            <h3 class="process-title" data-i18n="st2_title">3D & UI Concept</h3>
+            <p class="process-desc" data-i18n="st2_desc">
+              I craft a custom visual layout with modern typography, glassmorphic cards, and interactive 3D motion.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-card narrow-accent tilt-surface">
+          <div class="depth-layer">
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <span class="step-time" data-i18n="st3_time">Day 4</span>
+            </div>
+            <h3 class="process-title" data-i18n="st3_title">Refine & Polish</h3>
+            <p class="process-desc" data-i18n="st3_desc">
+              We review the live preview together, fine-tune animations, and check mobile responsiveness.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-card wide-accent tilt-surface">
+          <div class="depth-layer">
+            <div class="step-top">
+              <span class="step-num">04</span>
+              <span class="step-time" data-i18n="st4_time">Day 5</span>
+            </div>
+            <h3 class="process-title" data-i18n="st4_title">Launch & Delivery</h3>
+            <p class="process-desc" data-i18n="st4_desc">
+              Receive clean, production-ready source files or a live deployed website ready to share with clients.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live 3D & UI Sandbox -->
+    <section id="sandbox" data-stage="sandbox">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-i18n="lab_eyebrow">Interactive Playground</div>
+          <h2 data-i18n="lab_title">Live 3D & UI Design Sandbox</h2>
+        </div>
+      </div>
+
+      <div class="sandbox-grid tilt-surface">
+        <div class="sandbox-controls">
+          <div class="control-row">
+            <label><span data-i18n="ctrl_shape">3D Core Geometry</span></label>
+            <div class="shape-switcher" id="shape-switcher">
+              <button type="button" class="shape-btn active" data-shape="knot">Torus Knot</button>
+              <button type="button" class="shape-btn" data-shape="icosa">Icosahedron</button>
+              <button type="button" class="shape-btn" data-shape="octa">Crystal Octa</button>
+            </div>
+          </div>
+          <div class="control-row">
+            <label><span data-i18n="ctrl_speed">3D Rotation Speed</span> <span id="val-speed" class="mono-tag">1.0x</span></label>
+            <input type="range" id="ctrl-speed" min="0" max="4" step="0.1" value="1">
+          </div>
+          <div class="control-row">
+            <label><span data-i18n="ctrl_wire">Wireframe Glow</span> <span id="val-wire" class="mono-tag">45%</span></label>
+            <input type="range" id="ctrl-wire" min="0.05" max="1" step="0.05" value="0.45">
+          </div>
+          <div class="control-row">
+            <label><span data-i18n="ctrl_orbit">Satellite Orbit Radius</span> <span id="val-orbit" class="mono-tag">3.4m</span></label>
+            <input type="range" id="ctrl-orbit" min="2.2" max="4.8" step="0.1" value="3.4">
+          </div>
+          <div class="control-row">
+            <label data-i18n="ctrl_brand">Preview Your Brand Headline</label>
+            <input type="text" id="ctrl-text" value="Your Next Big Brand" maxlength="32">
+          </div>
+        </div>
+
+        <div class="sandbox-stage depth-layer">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="preview-tag" data-i18n="stage_badge">Live Concept Preview</span>
+            <span class="stage-3d-badge mono-tag" id="stage-telemetry">Mesh: Torus Knot • 6 Satellites</span>
+          </div>
+          <div class="sandbox-preview-title" id="stage-heading">Your Next Big Brand</div>
+          <p style="color:var(--muted);font-size:0.9rem;" data-i18n="stage_sub">
+            Switch Aurora, Solar, or Emerald modes in the top bar while morphing the 3D geometry live in the background.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Testimonials -->
+    <section id="about">
+      <div class="about-grid">
+        <div class="glass-box tilt-surface">
+          <div class="eyebrow" data-i18n="about_eyebrow">Who I Am</div>
+          <h2 style="margin-bottom:14px;" data-i18n="about_title">Young Designer Building Bold Digital Experiences</h2>
+          <p style="color:var(--muted);line-height:1.7;margin-bottom:14px;" data-i18n="about_p1">
+            I'm Azizbek Ismailov, 15 years old, currently studying at IT Digital College in Urgench. My goal is simple: if you need design that feels memorable, fast, and visually rich, I build it for you.
+          </p>
+          <p style="color:var(--muted);line-height:1.7;" data-i18n="about_p2">
+            From developer spaces like AzCodeLab to interactive 3D web experiences, I combine clean UI layouts with modern spatial motion.
+          </p>
+        </div>
+
+        <div class="glass-box tilt-surface">
+          <div class="eyebrow" data-i18n="skills_eyebrow">What I Do</div>
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.45rem;margin-bottom:16px;" data-i18n="skills_title">Core Design Capabilities</h3>
+          <ul class="package-list" style="margin:0;">
+            <li data-i18n="sk_1">Custom Landing Pages & Personal Portfolios</li>
+            <li data-i18n="sk_2">Interactive 3D Backgrounds & Colorful UI Modes</li>
+            <li data-i18n="sk_3">Responsive Mobile-First Web Design</li>
+            <li data-i18n="sk_4">Website Redesigns & Visual Polish</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-i18n="rev_eyebrow">Feedback & Trust</div>
+          <h2 data-i18n="rev_title">What People Say About My Work</h2>
+        </div>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="quote-card tilt-surface">
+          <p class="quote-text" data-i18n="q1_text">
+            "AzCodeLab looks clean, sharp, and focused. Great attention to color contrast, typography, and structured coding sections."
+          </p>
+          <div>
+            <div class="quote-author" data-i18n="q1_auth">Timur S.</div>
+            <div class="quote-role" data-i18n="q1_role">Student Developer • AzCodeLab Visitor</div>
+          </div>
+        </div>
+
+        <div class="quote-card tilt-surface">
+          <p class="quote-text" data-i18n="q2_text">
+            "Azizbek brings strong visual energy and modern UI ideas at IT Digital College. His dark-mode layouts and interactive cards stand out right away."
+          </p>
+          <div>
+            <div class="quote-author" data-i18n="q2_auth">Madina K.</div>
+            <div class="quote-role" data-i18n="q2_role">Peer & Collaborator • Urgench</div>
+          </div>
+        </div>
+
+        <div class="quote-card tilt-surface">
+          <p class="quote-text" data-i18n="q3_text">
+            "Clean typography, structured roadmaps, and smooth 3D visuals — every section feels thoughtfully designed and fast to use."
+          </p>
+          <div>
+            <div class="quote-author" data-i18n="q3_auth">Javohir R.</div>
+            <div class="quote-role" data-i18n="q3_role">Early Tester • Urgench</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages + Interactive Project Estimator -->
+    <section id="packages" data-stage="packages">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-i18n="pkg_eyebrow">Work With Me</div>
+          <h2 data-i18n="pkg_title">Beginner Free & Design Packages</h2>
+        </div>
+      </div>
+
+      <div class="packages-grid">
+        <div class="package-card tilt-surface">
+          <div>
+            <span class="preview-tag" data-i18n="beg_badge">Beginner</span>
+            <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.25rem;margin-top:14px;" data-i18n="pkg0_t">Starter Concept & Audit</h3>
+            <div class="price-tag free-price" data-i18n="free_val">Free <span>/ starter</span></div>
+            <ul class="package-list">
+              <li data-i18n="pkg0_1">Quick UI & layout review</li>
+              <li data-i18n="pkg0_2">1 initial color/style sketch</li>
+              <li data-i18n="pkg0_3">Great for students & new ideas</li>
+            </ul>
+          </div>
+          <button class="btn-secondary" style="width:100%;justify-content:center;" onclick="openBriefModal('Beginner Starter Concept', 'Free ($0)')" data-i18n="pkg0_btn">Start Free</button>
+        </div>
+
+        <div class="package-card tilt-surface">
+          <div>
+            <span class="preview-tag">01</span>
+            <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.25rem;margin-top:14px;" data-i18n="pkg1_t">Landing & Portfolio UI</h3>
+            <div class="price-tag">$50+ <span data-i18n="from_lbl">starting</span></div>
+            <ul class="package-list">
+              <li data-i18n="pkg1_1">Clean custom layout</li>
+              <li data-i18n="pkg1_2">Mobile & desktop responsive</li>
+              <li data-i18n="pkg1_3">Fast deployment ready</li>
+            </ul>
+          </div>
+          <button class="btn-secondary" style="width:100%;justify-content:center;" onclick="openBriefModal('Landing & Portfolio UI', '$50–$120')" data-i18n="pkg_btn">Select Package</button>
+        </div>
+
+        <div class="package-card featured tilt-surface">
+          <div>
+            <span class="preview-tag" style="background:var(--accent-1);color:#05060b;" data-i18n="pop_badge">Popular</span>
+            <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.25rem;margin-top:14px;" data-i18n="pkg2_t">3D Interactive Experience</h3>
+            <div class="price-tag">$120+ <span data-i18n="from_lbl">starting</span></div>
+            <ul class="package-list">
+              <li data-i18n="pkg2_1">Live moving 3D background</li>
+              <li data-i18n="pkg2_2">Multi-color theme modes</li>
+              <li data-i18n="pkg2_3">Custom animations & modals</li>
+            </ul>
+          </div>
+          <button class="btn-primary magnetic-btn" style="width:100%;justify-content:center;" onclick="openBriefModal('3D Interactive Experience', '$120–$250')" data-i18n="pkg_btn">Select Package</button>
+        </div>
+
+        <div class="package-card tilt-surface">
+          <div>
+            <span class="preview-tag">03</span>
+            <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.25rem;margin-top:14px;" data-i18n="pkg3_t">Web App & Redesign</h3>
+            <div class="price-tag">$180+ <span data-i18n="from_lbl">starting</span></div>
+            <ul class="package-list">
+              <li data-i18n="pkg3_1">Modern UI overhaul</li>
+              <li data-i18n="pkg3_2">Multi-language support</li>
+              <li data-i18n="pkg3_3">Interactive user flows</li>
+            </ul>
+          </div>
+          <button class="btn-secondary" style="width:100%;justify-content:center;" onclick="openBriefModal('Web App & Redesign', '$180+')" data-i18n="pkg_btn">Select Package</button>
+        </div>
+      </div>
+
+      <!-- Interactive Project Estimator -->
+      <div class="estimator-box tilt-surface">
+        <div>
+          <div class="eyebrow" data-i18n="est_eyebrow">Instant Quote</div>
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.45rem;" data-i18n="est_title">Build Your Custom Package</h3>
+          <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;" data-i18n="est_sub">Toggle features below to estimate price & delivery speed.</p>
+
+          <div class="est-options" id="est-options">
+            <button type="button" class="est-chip selected" data-price="50" data-days="2" data-label="Custom Landing Page">
+              <span data-i18n="est_f1">Custom Landing Page</span>
+              <span>+$50</span>
+            </button>
+            <button type="button" class="est-chip selected" data-price="70" data-days="2" data-label="Interactive 3D Scene">
+              <span data-i18n="est_f2">Interactive 3D Scene</span>
+              <span>+$70</span>
+            </button>
+            <button type="button" class="est-chip" data-price="30" data-days="1" data-label="EN / UZ / RU Languages">
+              <span data-i18n="est_f3">EN / UZ / RU Languages</span>
+              <span>+$30</span>
+            </button>
+            <button type="button" class="est-chip" data-price="40" data-days="1" data-label="Custom Modals & Lab">
+              <span data-i18n="est_f4">Custom Modals & Lab</span>
+              <span>+$40</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="est-summary-panel depth-layer">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="color:var(--muted);font-size:0.85rem;" data-i18n="est_total_lbl">Estimated Total</span>
+            <span class="mono-tag" style="color:var(--accent-1);" id="est-days">~4 Days</span>
+          </div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:2.1rem;font-weight:700;" id="est-total">$120</div>
+          <button type="button" class="btn-primary magnetic-btn" style="justify-content:center;" id="est-book-btn" data-i18n="est_cta">
+            Send Custom Estimate ↗
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section id="faq">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-i18n="faq_eyebrow">Common Questions</div>
+          <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
+        </div>
+      </div>
+
+      <div class="faq-grid">
+        <details class="faq-item tilt-surface" open>
+          <summary data-i18n="faq1_q">Do I need a domain or hosting before we start?</summary>
+          <p data-i18n="faq1_a">No. I can deploy your live preview on Netlify for free first, and help you connect a custom domain whenever you are ready.</p>
+        </details>
+
+        <details class="faq-item tilt-surface">
+          <summary data-i18n="faq2_q">How many revisions are included in a project?</summary>
+          <p data-i18n="faq2_a">Every paid package includes up to 3 rounds of visual and animation refinements so colors, typography, and mobile spacing feel right.</p>
+        </details>
+
+        <details class="faq-item tilt-surface">
+          <summary data-i18n="faq3_q">Can you redesign an existing website or portfolio?</summary>
+          <p data-i18n="faq3_a">Yes. Share your current link and I will upgrade the layout, dark-mode contrast, mobile responsiveness, and interactive 3D elements.</p>
+        </details>
+
+        <details class="faq-item tilt-surface">
+          <summary data-i18n="faq4_q">How do we communicate and start?</summary>
+          <p data-i18n="faq4_a">Use the Project Brief button on this page to copy your formatted message and send it directly to my Instagram or Telegram (@kaxramonovich__001).</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact">
+      <div class="contact-banner tilt-surface">
+        <div class="eyebrow" data-i18n="cnt_eyebrow">Let's Create</div>
+        <h2 data-i18n="cnt_title">Ready to Upgrade Your Design?</h2>
+        <p data-i18n="cnt_sub">
+          Send me your idea via brief, Instagram, or Telegram and I will craft a clean, modern, and eye-catching design tailored to your brand.
+        </p>
+        <div class="contact-links-row">
+          <button class="btn-primary magnetic-btn" onclick="openBriefModal('New Design Inquiry', 'Free ($0)')" data-i18n="cnt_btn1">Send Project Brief ↗</button>
+          <a href="https://instagram.com/kaxramonovich__001" target="_blank" rel="noopener" class="btn-secondary">
+            Instagram: @kaxramonovich__001
+          </a>
+          <a href="https://t.me/kaxramonovich__001" target="_blank" rel="noopener" class="btn-secondary">
+            Telegram: @kaxramonovich__001
+          </a>
+          <a href="mailto:azizbekismailov2930@gmail.com" class="btn-secondary">
+            Email ✉
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrapper">
+      <p>© 2026 Azizbek Ismailov • IT Digital College in Urgench • IG & TG: @kaxramonovich__001</p>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-title">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('case-modal')" aria-label="Close modal">×</button>
+      <div class="eyebrow" id="case-tag" data-i18n="case_eyebrow">Case Study</div>
+      <h3 id="case-title" style="font-family:'Space Grotesk',sans-serif;font-size:1.6rem;margin-bottom:8px;">AzCodeLab</h3>
+      <p id="case-summary" style="color:var(--muted);font-size:0.92rem;line-height:1.6;" data-i18n="case_sum_txt">
+        A personal coding and web design hub built to showcase HTML, CSS, JavaScript, and C++ learning paths and projects in a sharp dark-mode interface.
+      </p>
+
+      <div class="ba-container">
+        <div class="ba-after">
+          <strong style="font-size:1rem;" data-i18n="ba_after_h">After: Custom Dark-Mode Developer & 3D UI</strong>
+          <span style="font-size:0.84rem;opacity:0.9;margin-top:4px;" data-i18n="ba_after_p">Bold hero banner, glassmorphic depth, structured roadmap & high-contrast cards.</span>
+        </div>
+        <div class="ba-before" id="ba-before-layer">
+          <strong style="font-size:1rem;" data-i18n="ba_before_h">Before: Plain Static Notes</strong>
+          <span style="font-size:0.84rem;margin-top:4px;" data-i18n="ba_before_p">Unstructured links, low visual hierarchy & basic styling.</span>
+        </div>
+      </div>
+      <input type="range" min="0" max="100" value="50" class="ba-slider" id="ba-range" aria-label="Before and after slider">
+
+      <div style="display:grid;gap:10px;font-size:0.9rem;color:var(--muted);margin-bottom:20px;">
+        <div><strong style="color:var(--text);" data-i18n="case_goal_lbl">Goal:</strong> <span data-i18n="case_goal_txt">Build a dedicated space for web design and programming practice across HTML, CSS, JS, and C++.</span></div>
+        <div><strong style="color:var(--text);" data-i18n="case_res_lbl">Result:</strong> <span data-i18n="case_res_txt">Live developer site published at azcodelab.netlify.app.</span></div>
+      </div>
+
+      <a id="case-link" href="https://azcodelab.netlify.app" target="_blank" rel="noopener" class="btn-primary" data-i18n="case_open_btn">Open Live Website ↗</a>
+    </div>
+  </div>
+
+  <!-- Project Brief Modal -->
+  <div class="modal-backdrop" id="brief-modal" role="dialog" aria-modal="true" aria-labelledby="brief-modal-title">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('brief-modal')" aria-label="Close modal">×</button>
+      <div class="eyebrow">Direct Inquiry</div>
+      <h3 id="brief-modal-title" style="font-family:'Space Grotesk',sans-serif;font-size:1.55rem;margin-bottom:14px;" data-i18n="modal_title">Start a Design Project</h3>
+
+      <form id="brief-form" novalidate>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="client-name" data-i18n="f_name">Your Name</label>
+            <input type="text" id="client-name" required placeholder="Alex">
+          </div>
+          <div class="form-group">
+            <label for="client-budget" data-i18n="f_budget">Budget Range</label>
+            <select id="client-budget">
+              <option value="Free ($0)" selected>Free ($0)</option>
+              <option value="$50–$120">$50–$120</option>
+              <option value="$120–$250">$120–$250</option>
+              <option value="$250+">$250+</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="client-pkg" data-i18n="f_pkg">Package / Project Type</label>
+          <input type="text" id="client-pkg" value="Beginner Starter Concept">
+        </div>
+        <div class="form-group">
+          <label for="client-msg" data-i18n="f_msg">Project Details</label>
+          <textarea id="client-msg" rows="3" required placeholder="Tell me about your website or design idea..."></textarea>
+        </div>
+
+        <div class="form-error" id="form-error" data-i18n="form_err">Please enter your name and project details before sending.</div>
+
+        <div class="brief-preview-box">
+          <div class="brief-preview-header">
+            <span data-i18n="preview_lbl">Live Message Preview</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="preview-lang-tag" class="mono-tag">EN</span>
+              <button type="button" class="copy-mini-btn" id="copy-only-btn" data-i18n="copy_btn">Copy Text</button>
+            </div>
+          </div>
+          <div class="brief-preview-text" id="brief-preview-output"></div>
+        </div>
+
+        <div class="send-channels-grid">
+          <button type="submit" class="btn-primary" style="justify-content:center;padding:12px 14px;font-size:0.84rem;" data-i18n="f_submit">
+            Copy & Instagram ↗
+          </button>
+          <button type="button" id="send-tg-btn" class="btn-secondary" style="justify-content:center;padding:12px 14px;font-size:0.84rem;" data-i18n="f_tg_btn">
+            Send Telegram ✈
+          </button>
+          <button type="button" id="send-mail-btn" class="btn-secondary" style="justify-content:center;padding:12px 14px;font-size:0.84rem;" data-i18n="f_mail_btn">
+            Send Email ✉
+          </button>
+        </div>
+        <div class="copy-toast" id="copy-toast" data-i18n="copy_ok">Copied brief to clipboard! Opening channel...</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- One-Page Profile Summary / Download Modal -->
+  <div class="modal-backdrop" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('profile-modal')" aria-label="Close modal">×</button>
+      <div class="eyebrow" data-i18n="sum_eyebrow">One-Page Profile</div>
+      <h3 id="profile-modal-title" style="font-family:'Space Grotesk',sans-serif;font-size:1.55rem;" data-i18n="sum_title">Azizbek Ismailov — Designer Summary</h3>
+      <div class="summary-sheet" id="summary-content">
+        <p><strong style="color:var(--text);">Name:</strong> Azizbek Ismailov (Age 15)</p>
+        <p><strong style="color:var(--text);">Education:</strong> IT Digital College in Urgench</p>
+        <p><strong style="color:var(--text);">Role:</strong> Web & UI Designer • 3D Interactive Interfaces</p>
+        <p><strong style="color:var(--text);">Live Website:</strong> azcodelab.netlify.app</p>
+        <p><strong style="color:var(--text);">Packages:</strong> Beginner Starter (Free), Landing & Portfolio UI ($50+), 3D Interactive Experience ($120+), Web App & Redesign ($180+)</p>
+        <p><strong style="color:var(--text);">Contact:</strong> Instagram & Telegram @kaxramonovich__001</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="downloadProfileTxt()" data-i18n="sum_dl">Download .TXT Profile ⬇</button>
+        <button class="btn-secondary" onclick="window.print()" data-i18n="sum_print">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    const i18n = {
+      en: {
+        nav_work: "Work",
+        nav_process: "Process",
+        nav_lab: "3D Lab",
+        nav_services: "Packages",
+        nav_faq: "FAQ",
+        sfx_off: "SFX: Off",
+        sfx_on: "SFX: On",
+        motion_on: "3D: On",
+        motion_off: "3D: Paused",
+        hero_badge: "Available for Design & Web Projects",
+        hero_title_1: "Need design?",
+        hero_title_2: "I am a designer for you.",
+        hero_sub: "I'm Azizbek Ismailov — a 15-year-old web & UI designer studying at IT Digital College in Urgench. I craft interactive, colorful 3D websites and clean digital products that stand out.",
+        cta_hire: "Start a Project ↗",
+        cta_tg: "Telegram ✈",
+        cta_profile: "Profile Summary",
+        stat_turn_val: "3–5 Days",
+        stat_live: "Fast Delivery",
+        stat_free_val: "Free",
+        stat_price: "Starter Concept",
+        stat_college: "IT Digital College",
+        card_status: "Open for Clients",
+        card_role: "Web Designer & Front-End Creator",
+        meta_age_lbl: "Age",
+        meta_study_lbl: "Education",
+        meta_inst_lbl: "Instagram",
+        meta_tg_lbl: "Telegram",
+        meta_style_lbl: "Specialty",
+        meta_style_val: "3D Motion & Modern UI",
+        btn_pulse: "Pulse 3D Scene ✨",
+        work_eyebrow: "Featured Work",
+        work_title: "Website I Built Myself",
+        flt_all: "Full Overview",
+        flt_ui: "Dark Mode UI",
+        flt_int: "Coding Tracks",
+        widget_title: "AzCodeLab Learning Tracks",
+        trk_web: "Interactive front-end layouts, responsive components, and clean browser-first experiments.",
+        trk_cpp: "Core algorithmic thinking, structured problem solving, and foundational C++ exercises.",
+        trk_ui: "High-contrast dark surfaces, readable typography, and focused developer navigation.",
+        stk_1: "Structure",
+        stk_2: "Modern UI",
+        stk_3: "Interactivity",
+        stk_4: "Algorithms",
+        p1_badge: "Flagship Live Project",
+        p1_tag: "Code & UI Hub",
+        p1_desc: "A personal coding and web laboratory built for learning and showcasing HTML, CSS, JavaScript, and C++ projects with a bold dark-mode interface and structured developer roadmap.",
+        p1_desc_ui: "Designed with high-contrast dark surfaces, crisp developer typography, and focused navigation cards that keep code modules easy to scan.",
+        p1_desc_int: "Organizes front-end web fundamentals (HTML, CSS, JS) alongside C++ programming milestones into clear, interactive learning tracks.",
+        p1_hl1: "Structured learning paths across HTML, CSS, JavaScript, and C++",
+        p1_hl2: "Bold dark-mode interface with crisp typography and visual contrast",
+        p1_hl3: "Fast, mobile-friendly responsive layout deployed on Netlify",
+        btn_visit: "Visit Live ↗",
+        btn_case: "Case Study",
+        ba_inline_eyebrow: "Visual Upgrade",
+        ba_inline_title: "Drag Slider: Plain Template vs. Custom 3D UI",
+        ba_after_h: "After: Custom Dark-Mode Developer & 3D UI",
+        ba_after_p: "Bold hero banner, glassmorphic depth, structured roadmap & high-contrast cards.",
+        ba_before_h: "Before: Plain Static Notes",
+        ba_before_p: "Unstructured links, low visual hierarchy & basic styling.",
+        proc_eyebrow: "How We Work",
+        proc_title: "From Idea to Live Website",
+        st1_time: "Day 1",
+        st1_title: "Share Idea & Vibe",
+        st1_desc: "Send your project goal, preferred colors, budget range, or reference links via brief, Instagram, or Telegram.",
+        st2_time: "Days 2–3",
+        st2_title: "3D & UI Concept",
+        st2_desc: "I craft a custom visual layout with modern typography, glassmorphic cards, and interactive 3D motion.",
+        st3_time: "Day 4",
+        st3_title: "Refine & Polish",
+        st3_desc: "We review the live preview together, fine-tune animations, and check mobile responsiveness.",
+        st4_time: "Day 5",
+        st4_title: "Launch & Delivery",
+        st4_desc: "Receive clean, production-ready source files or a live deployed website ready to share with clients.",
+        lab_eyebrow: "Interactive Playground",
+        lab_title: "Live 3D & UI Design Sandbox",
+        ctrl_shape: "3D Core Geometry",
+        ctrl_speed: "3D Rotation Speed",
+        ctrl_wire: "Wireframe Glow",
+        ctrl_orbit: "Satellite Orbit Radius",
+        ctrl_brand: "Preview Your Brand Headline",
+        stage_badge: "Live Concept Preview",
+        stage_sub: "Switch Aurora, Solar, or Emerald modes in the top bar while morphing the 3D geometry live in the background.",
+        about_eyebrow: "Who I Am",
+        about_title: "Young Designer Building Bold Digital Experiences",
+        about_p1: "I'm Azizbek Ismailov, 15 years old, currently studying at IT Digital College in Urgench. My goal is simple: if you need design that feels memorable, fast, and visually rich, I build it for you.",
+        about_p2: "From developer spaces like AzCodeLab to interactive 3D web experiences, I combine clean UI layouts with modern spatial motion.",
+        skills_eyebrow: "What I Do",
+        skills_title: "Core Design Capabilities",
+        sk_1: "Custom Landing Pages & Personal Portfolios",
+        sk_2: "Interactive 3D Backgrounds & Colorful UI Modes",
+        sk_3: "Responsive Mobile-First Web Design",
+        sk_4: "Website Redesigns & Visual Polish",
+        rev_eyebrow: "Feedback & Trust",
+        rev_title: "What People Say About My Work",
+        q1_text: "\"AzCodeLab looks clean, sharp, and focused. Great attention to color contrast, typography, and structured coding sections.\"",
+        q1_auth: "Timur S.",
+        q1_role: "Student Developer • AzCodeLab Visitor",
+        q2_text: "\"Azizbek brings strong visual energy and modern UI ideas at IT Digital College. His dark-mode layouts and interactive cards stand out right away.\"",
+        q2_auth: "Madina K.",
+        q2_role: "Peer & Collaborator • Urgench",
+        q3_text: "\"Clean typography, structured roadmaps, and smooth 3D visuals — every section feels thoughtfully designed and fast to use.\"",
+        q3_auth: "Javohir R.",
+        q3_role: "Early Tester • Urgench",
+        pkg_eyebrow: "Work With Me",
+        pkg_title: "Beginner Free & Design Packages",
+        beg_badge: "Beginner",
+        pkg0_t: "Starter Concept & Audit",
+        free_val: "Free",
+        pkg0_1: "Quick UI & layout review",
+        pkg0_2: "1 initial color/style sketch",
+        pkg0_3: "Great for students & new ideas",
+        pkg0_btn: "Start Free",
+        pop_badge: "Popular",
+        pkg1_t: "Landing & Portfolio UI",
+        from_lbl: "starting",
+        pkg1_1: "Clean custom layout",
+        pkg1_2: "Mobile & desktop responsive",
+        pkg1_3: "Fast deployment ready",
+        pkg2_t: "3D Interactive Experience",
+        pkg2_1: "Live moving 3D background",
+        pkg2_2: "Multi-color theme modes",
+        pkg2_3: "Custom animations & modals",
+        pkg3_t: "Web App & Redesign",
+        pkg3_1: "Modern UI overhaul",
+        pkg3_2: "Multi-language support",
+        pkg3_3: "Interactive user flows",
+        pkg_btn: "Select Package",
+        est_eyebrow: "Instant Quote",
+        est_title: "Build Your Custom Package",
+        est_sub: "Toggle features below to estimate price & delivery speed.",
+        est_f1: "Custom Landing Page",
+        est_f2: "Interactive 3D Scene",
+        est_f3: "EN / UZ / RU Languages",
+        est_f4: "Custom Modals & Lab",
+        est_total_lbl: "Estimated Total",
+        est_cta: "Send Custom Estimate ↗",
+        faq_eyebrow: "Common Questions",
+        faq_title: "Frequently Asked Questions",
+        faq1_q: "Do I need a domain or hosting before we start?",
+        faq1_a: "No. I can deploy your live preview on Netlify for free first, and help you connect a custom domain whenever you are ready.",
+        faq2_q: "How many revisions are included in a project?",
+        faq2_a: "Every paid package includes up to 3 rounds of visual and animation refinements so colors, typography, and mobile spacing feel right.",
+        faq3_q: "Can you redesign an existing website or portfolio?",
+        faq3_a: "Yes. Share your current link and I will upgrade the layout, dark-mode contrast, mobile responsiveness, and interactive 3D elements.",
+        faq4_q: "How do we communicate and start?",
+        faq4_a: "Use the Project Brief button on this page to copy your formatted message and send it directly to my Instagram or Telegram (@kaxramonovich__001).",
+        cnt_eyebrow: "Let's Create",
+        cnt_title: "Ready to Upgrade Your Design?",
+        cnt_sub: "Send me your idea via brief, Instagram, or Telegram and I will craft a clean, modern, and eye-catching design tailored to your brand.",
+        cnt_btn1: "Send Project Brief ↗",
+        case_eyebrow: "Case Study",
+        case_sum_txt: "A personal coding and web design hub built to showcase HTML, CSS, JavaScript, and C++ learning paths and projects in a sharp dark-mode interface.",
+        case_goal_lbl: "Goal:",
+        case_goal_txt: "Build a dedicated space for web design and programming practice across HTML, CSS, JS, and C++.",
+        case_res_lbl: "Result:",
+        case_res_txt: "Live developer site published at azcodelab.netlify.app.",
+        case_open_btn: "Open Live Website ↗",
+        modal_title: "Start a Design Project",
+        f_name: "Your Name",
+        f_budget: "Budget Range",
+        f_pkg: "Package / Project Type",
+        f_msg: "Project Details",
+        form_err: "Please enter your name and project details before sending.",
+        preview_lbl: "Live Message Preview",
+        copy_btn: "Copy Text",
+        copy_done: "Copied!",
+        f_submit: "Copy & Instagram ↗",
+        f_tg_btn: "Send Telegram ✈",
+        f_mail_btn: "Send Email ✉",
+        copy_ok: "Copied brief to clipboard! Opening channel...",
+        sum_eyebrow: "One-Page Profile",
+        sum_title: "Azizbek Ismailov — Designer Summary",
+        sum_dl: "Download .TXT Profile ⬇",
+        sum_print: "Print / Save PDF"
+      },
+      uz: {
+        nav_work: "Ishlarim",
+        nav_process: "Jarayon",
+        nav_lab: "3D Lab",
+        nav_services: "Paketlar",
+        nav_faq: "Savollar",
+        sfx_off: "Ovoz: O'chiq",
+        sfx_on: "Ovoz: Yoniq",
+        motion_on: "3D: Yoqilgan",
+        motion_off: "3D: To'xtatilgan",
+        hero_badge: "Dizayn va veb-loyihalar uchun ochiqman",
+        hero_title_1: "Dizayn kerakmi?",
+        hero_title_2: "Men siz uchun dizaynerman.",
+        hero_sub: "Men Azizbek Ismailov — Urganchdagi IT Digital College talabasi, 15 yoshli veb va UI dizaynerman. Men esda qolarli, rang-barang 3D veb-saytlar va zamonaviy interfeyslar yarataman.",
+        cta_hire: "Loyiha boshlash ↗",
+        cta_tg: "Telegram ✈",
+        cta_profile: "Profil qisqacha",
+        stat_turn_val: "3–5 Kun",
+        stat_live: "Tezkor topshirish",
+        stat_free_val: "Bepul",
+        stat_price: "Boshlang'ich konsept",
+        stat_college: "IT Digital College",
+        card_status: "Buyurtmalar uchun ochiq",
+        card_role: "Veb-dizayner va Front-End yaratuvchi",
+        meta_age_lbl: "Yosh",
+        meta_study_lbl: "O'qish joyi",
+        meta_inst_lbl: "Instagram",
+        meta_tg_lbl: "Telegram",
+        meta_style_lbl: "Yo'nalish",
+        meta_style_val: "3D Harakat va Zamonaviy UI",
+        btn_pulse: "3D Sahna Impulsi ✨",
+        work_eyebrow: "Asosiy loyiha",
+        work_title: "O'zim yaratgan veb-sayt",
+        flt_all: "To'liq ko'rinish",
+        flt_ui: "Dark Mode UI",
+        flt_int: "Dasturlash yo'nalishlari",
+        widget_title: "AzCodeLab o'quv yo'nalishlari",
+        trk_web: "Interaktiv front-end maketlar, moslashuvchan komponentlar va zamonaviy veb tajribalar.",
+        trk_cpp: "Algoritmik fikrlash, tizimli masala yechish va C++ asoslari bo'yicha mashqlar.",
+        trk_ui: "Yuqori kontrastli qorong'u fonlar, o'qishga qulay tipografiya va tartibli navigatsiya.",
+        stk_1: "Tuzilma",
+        stk_2: "Zamonaviy UI",
+        stk_3: "Interaktivlik",
+        stk_4: "Algoritmlar",
+        p1_badge: "Jonli dasturlash markazi",
+        p1_tag: "Kod va UI markazi",
+        p1_desc: "HTML, CSS, JavaScript va C++ loyihalarini o'rganish hamda namoyish etish uchun yaratilgan zamonaviy qorong'u rejimli veb-laboratoriya.",
+        p1_desc_ui: "Yuqori kontrastli qorong'u interfeys, aniq tipografiya va kod bo'limlarini oson ko'rishga mo'ljallangan kartalar asosida yaratilgan.",
+        p1_desc_int: "HTML, CSS, JavaScript va C++ bo'yicha o'quv bosqichlarini tizimli va interaktiv yo'nalishlarga ajratib beradi.",
+        p1_hl1: "HTML, CSS, JavaScript va C++ bo'yicha tizimli o'quv yo'nalishlari",
+        p1_hl2: "Yorqin kontrast va zamonaviy tipografiyaga ega qorong'u rejimli UI",
+        p1_hl3: "Netlify'da joylashgan tezkor va mobil qurilmalarga mos dizayn",
+        btn_visit: "Saytni ochish ↗",
+        btn_case: "Tahlil (Case)",
+        ba_inline_eyebrow: "Vizual taqqoslash",
+        ba_inline_title: "Slayderni suring: Oddiy shablon vs. Maxsus 3D UI",
+        ba_after_h: "Keyin: Maxsus Dark-Mode Developer & 3D UI",
+        ba_after_p: "Yorqin banner, shisha effektli chuqurlik va yuqori kontrastli kartalar.",
+        ba_before_h: "Oldin: Oddiy statik qaydlar",
+        ba_before_p: "Tartibsiz havolalar va oddiy ko'rinishdagi sahifa tuzilmasi.",
+        proc_eyebrow: "Ishlash jarayoni",
+        proc_title: "G'oyadan tayyor saytgacha",
+        st1_time: "1-kun",
+        st1_title: "G'oya va uslub",
+        st1_desc: "Loyiha maqsadi, ranglar, byudjet yoki namuna saytlarni brif, Instagram yoki Telegram orqali yuboring.",
+        st2_time: "2–3-kunlar",
+        st2_title: "3D va UI Konsept",
+        st2_desc: "Zamonaviy tipografiya, shisha effektli kartalar va jonli 3D harakatga ega individual dizayn yarataman.",
+        st3_time: "4-kun",
+        st3_title: "Tekshirish va sayqal",
+        st3_desc: "Jonli ko'rinishni birga ko'rib chiqamiz, animatsiyalar va mobil versiyani mukammallashtiramiz.",
+        st4_time: "5-kun",
+        st4_title: "Topshirish va ishga tushirish",
+        st4_desc: "Toza tayyor kod fayllarini yoki mijozlar bilan ulashishga tayyor jonli saytni qabul qilasiz.",
+        lab_eyebrow: "Interaktiv maydon",
+        lab_title: "Jonli 3D va UI Dizayn Sandbox",
+        ctrl_shape: "3D Asosiy shakl",
+        ctrl_speed: "3D Aylanish tezligi",
+        ctrl_wire: "Karkas yorqinligi",
+        ctrl_orbit: "Yo'ldoshlar orbitasi radiusi",
+        ctrl_brand: "Brend sarlavhangizni sinab ko'ring",
+        stage_badge: "Jonli konsept ko'rinishi",
+        stage_sub: "Yuqori paneldan Aurora, Solar yoki Emerald rejimlarini almashtirib 3D shaklni jonli o'zgartiring.",
+        about_eyebrow: "Men kimman",
+        about_title: "Zamonaviy raqamli tajribalar yaratuvchi yosh dizayner",
+        about_p1: "Men Azizbek Ismailov, 15 yoshdaman va Urganchdagi IT Digital College'da tahsil olaman. Maqsadim oddiy: agar sizga tezkor, chiroyli va zamonaviy dizayn kerak bo'lsa, uni siz uchun yaratib beraman.",
+        about_p2: "AzCodeLab kabi dasturchilar platformasidan tortib interaktiv 3D veb-tajribalargacha — men toza UI dizaynni zamonaviy 3D harakatlar bilan birlashtiraman.",
+        skills_eyebrow: "Nimalar qilaman",
+        skills_title: "Asosiy dizayn yo'nalishlarim",
+        sk_1: "Maxsus Landing Page va shaxsiy portfoliolar",
+        sk_2: "Interaktiv 3D fonlar va rangli UI rejimlari",
+        sk_3: "Mobil qurilmalarga moslashuvchan veb-dizayn",
+        sk_4: "Mavjud saytlarni yangilash va dizaynini kuchaytirish",
+        rev_eyebrow: "Fikrlar va ishonch",
+        rev_title: "Ishlarim haqida fikrlar",
+        q1_text: "\"AzCodeLab juda toza, tartibli va ko'zga yoqimli. Rang kontrasti va bo'limlar tuzilishi yaxshi o'ylangan.\"",
+        q1_auth: "Timur S.",
+        q1_role: "Yosh dasturchi • AzCodeLab",
+        q2_text: "\"Azizbek IT Digital College'da kuchli vizual uslub va zamonaviy UI g'oyalari bilan ajralib turadi. Kartalari juda chiroyli chiqqan.\"",
+        q2_auth: "Madina K.",
+        q2_role: "Kursdosh va hamkor • Urganch",
+        q3_text: "\"Toza tipografiya, tartibli yo'nalishlar va ravon 3D vizuallar — har bir bo'lim puxta o'ylangan va tez ishlaydi.\"",
+        q3_auth: "Javohir R.",
+        q3_role: "Foydalanuvchi • Urgench",
+        pkg_eyebrow: "Hamkorlik",
+        pkg_title: "Boshlang'ich Bepul va Dizayn paketlari",
+        beg_badge: "Boshlang'ich",
+        pkg0_t: "Boshlang'ich Konsept va Tahlil",
+        free_val: "Bepul",
+        pkg0_1: "UI va maketni tez ko'rib chiqish",
+        pkg0_2: "1 ta boshlang'ich rang/uslub eskizi",
+        pkg0_3: "O'quvchilar va yangi g'oyalar uchun",
+        pkg0_btn: "Bepul boshlash",
+        pop_badge: "Mashhur",
+        pkg1_t: "Landing va Portfolio UI",
+        from_lbl: "dan boshlab",
+        pkg1_1: "Toza va individual dizayn",
+        pkg1_2: "Telefon va kompyuterga mos",
+        pkg1_3: "Tezkor ishga tushirishga tayyor",
+        pkg2_t: "3D Interaktiv Sayt",
+        pkg2_1: "Jonli harakatlanuvchi 3D fon",
+        pkg2_2: "Ko'p rangli tema rejimlari",
+        pkg2_3: "Maxsus animatsiya va oynalar",
+        pkg3_t: "Veb-ilova va Redizayn",
+        pkg3_1: "Zamonaviy UI yangilanishi",
+        pkg3_2: "Ko'p tilli interfeys",
+        pkg3_3: "Qulay foydalanuvchi oqimi",
+        pkg_btn: "Paketni tanlash",
+        est_eyebrow: "Tezkor hisob-kitob",
+        est_title: "O'z paketingizni yig'ing",
+        est_sub: "Narx va muddatni hisoblash uchun kerakli funksiyalarni tanlang.",
+        est_f1: "Maxsus Landing Page",
+        est_f2: "Interaktiv 3D Sahna",
+        est_f3: "EN / UZ / RU Tillari",
+        est_f4: "Maxsus oynalar va Lab",
+        est_total_lbl: "Taxminiy narx",
+        est_cta: "Hisob-kitobni yuborish ↗",
+        faq_eyebrow: "Ko'p beriladigan savollar",
+        faq_title: "Savol va javoblar",
+        faq1_q: "Ish boshlashdan oldin domen yoki xosting olishim kerakmi?",
+        faq1_a: "Yo'q. Avval saytingizni Netlify'da bepul jonli ko'rinishda ishga tushirib beraman, tayyor bo'lganingizda domen ulashga yordam beraman.",
+        faq2_q: "Loyihada nechta tahrir (revision) kiritilgan?",
+        faq2_a: "Har bir pullik paketda ranglar, shriftlar va mobil moslashuvni mukammallashtirish uchun 3 bosqichgacha tahrir kiritilgan.",
+        faq3_q: "Mavjud veb-sayt yoki portfolioni yangilab bera olasizmi?",
+        faq3_a: "Ha. Hozirgi saytingiz havolasini yuboring — dizayn, qorong'u rejim kontrasti, mobil ko'rinish va 3D elementlarni yangilab beraman.",
+        faq4_q: "Qanday bog'lanib ish boshlaymiz?",
+        faq4_a: "Sahifadagi Loyiha brifi tugmasi orqali tayyor matnni nusxalab Instagram yoki Telegram (@kaxramonovich__001) orqali yuboring.",
+        cnt_eyebrow: "Birga yaratamiz",
+        cnt_title: "Dizayningizni yangi darajaga olib chiqishga tayyormisiz?",
+        cnt_sub: "G'oyangizni brif, Instagram yoki Telegram orqali yuboring — brendingizga mos zamonaviy dizayn yaratib beraman.",
+        cnt_btn1: "Loyiha yuborish ↗",
+        case_eyebrow: "Loyiha tahlili",
+        case_sum_txt: "HTML, CSS, JavaScript va C++ o'quv yo'nalishlari hamda loyihalarini zamonaviy qorong'u interfeysda jamlovchi shaxsiy dasturlash markazi.",
+        case_goal_lbl: "Maqsad:",
+        case_goal_txt: "HTML, CSS, JS va C++ bo'yicha veb-dizayn va dasturlash amaliyoti uchun maxsus platforma yaratish.",
+        case_res_lbl: "Natija:",
+        case_res_txt: "azcodelab.netlify.app manzilida ishga tushirilgan jonli dasturchilar sayti.",
+        case_open_btn: "Saytni ochish ↗",
+        modal_title: "Dizayn loyihasini boshlash",
+        f_name: "Ismingiz",
+        f_budget: "Byudjet oralig'i",
+        f_pkg: "Paket / Loyiha turi",
+        f_msg: "Loyiha tafsilotlari",
+        form_err: "Yuborishdan oldin ismingiz va loyiha tafsilotlarini kiriting.",
+        preview_lbl: "Xabar ko'rinishi (jonli)",
+        copy_btn: "Matnni nusxalash",
+        copy_done: "Nusxalandi!",
+        f_submit: "Nusxalash va Instagram ↗",
+        f_tg_btn: "Telegramga yuborish ✈",
+        f_mail_btn: "Email yuborish ✉",
+        copy_ok: "Matn nusxalandi! Kanal ochilmoqda...",
+        sum_eyebrow: "Bir sahifali profil",
+        sum_title: "Azizbek Ismailov — Dizayner ma'lumotnomasi",
+        sum_dl: ".TXT Profilni yuklab olish ⬇",
+        sum_print: "Chop etish / PDF saqlash"
+      },
+      ru: {
+        nav_work: "Работы",
+        nav_process: "Этапы",
+        nav_lab: "3D Лаб",
+        nav_services: "Пакеты",
+        nav_faq: "FAQ",
+        sfx_off: "Звук: Выкл",
+        sfx_on: "Звук: Вкл",
+        motion_on: "3D: Вкл",
+        motion_off: "3D: Пауза",
+        hero_badge: "Открыт для дизайн- и веб-проектов",
+        hero_title_1: "Нужен дизайн?",
+        hero_title_2: "Я — дизайнер для вас.",
+        hero_sub: "Я Азизбек Исмаилов — 15-летний веб- и UI-дизайнер, учусь в IT Digital College в Ургенче. Создаю интерактивные, яркие 3D-сайты и современные интерфейсы, которые выделяются.",
+        cta_hire: "Начать проект ↗",
+        cta_tg: "Telegram ✈",
+        cta_profile: "Резюме-справка",
+        stat_turn_val: "3–5 Дней",
+        stat_live: "Быстрый запуск",
+        stat_free_val: "Бесплатно",
+        stat_price: "Стартовый концепт",
+        stat_college: "IT Digital College",
+        card_status: "Свободен для заказов",
+        card_role: "Веб-дизайнер и Front-End разработчик",
+        meta_age_lbl: "Возраст",
+        meta_study_lbl: "Учёба",
+        meta_inst_lbl: "Instagram",
+        meta_tg_lbl: "Telegram",
+        meta_style_lbl: "Специализация",
+        meta_style_val: "3D-анимация и современный UI",
+        btn_pulse: "Импульс 3D-сцены ✨",
+        work_eyebrow: "Избранный проект",
+        work_title: "Сайт, который я создал сам",
+        flt_all: "Полный обзор",
+        flt_ui: "Dark Mode UI",
+        flt_int: "Треки обучения",
+        widget_title: "Направления обучения AzCodeLab",
+        trk_web: "Интерактивные front-end макеты, адаптивные компоненты и современные веб-эксперименты.",
+        trk_cpp: "Алгоритмическое мышление, структурированное решение задач и базовые упражнения на C++.",
+        trk_ui: "Контрастные тёмные поверхности, читаемая типографика и удобная навигация разработчика.",
+        stk_1: "Структура",
+        stk_2: "Современный UI",
+        stk_3: "Интерактив",
+        stk_4: "Алгоритмы",
+        p1_badge: "Флагманский живой проект",
+        p1_tag: "Хаб кода и UI",
+        p1_desc: "Личная веб-лаборатория для практики и показа проектов на HTML, CSS, JavaScript и C++ в выразительном тёмном оформлении со структурированной дорожной картой.",
+        p1_desc_ui: "Оформлена с акцентом на глубокие тёмные карточки, чёткую типографику и комфортный контраст для изучения модулей кода.",
+        p1_desc_int: "Объединяет основы веб-разработки (HTML, CSS, JS) и практику программирования на C++ в наглядные интерактивные треки.",
+        p1_hl1: "Структурированные направления по HTML, CSS, JavaScript и C++",
+        p1_hl2: "Выразительный тёмный интерфейс с чёткой визуальной иерархией",
+        p1_hl3: "Быстрая адаптивная вёрстка для смартфонов и ПК на Netlify",
+        btn_visit: "Открыть сайт ↗",
+        btn_case: "Кейс-разбор",
+        ba_inline_eyebrow: "Визуальное сравнение",
+        ba_inline_title: "Сдвиньте ползунок: Обычный шаблон vs. Кастомный 3D UI",
+        ba_after_h: "После: Кастомный Dark-Mode Developer & 3D UI",
+        ba_after_p: "Выразительный баннер, стеклянная глубина, карта языков и контрастные карточки.",
+        ba_before_h: "До: Обычные статичные заметки",
+        ba_before_p: "Разрозненные ссылки и базовое оформление без визуальной иерархии.",
+        proc_eyebrow: "Как мы работаем",
+        proc_title: "От идеи до готового сайта",
+        st1_time: "День 1",
+        st1_title: "Идея и стиль",
+        st1_desc: "Отправьте задачу, цвета, бюджет или примеры через бриф, Instagram или Telegram.",
+        st2_time: "Дни 2–3",
+        st2_title: "3D и UI Концепт",
+        st2_desc: "Создаю уникальный визуальный макет с современной типографикой, стеклянными карточками и живой 3D-сценой.",
+        st3_time: "День 4",
+        st3_title: "Правки и полировка",
+        st3_desc: "Вместе проверяем живое превью, настраиваем плавность анимаций и адаптивность под смартфоны.",
+        st4_time: "День 5",
+        st4_title: "Запуск и передача",
+        st4_desc: "Вы получаете чистые исходные файлы или готовый опубликованный сайт, которым можно делиться с клиентами.",
+        lab_eyebrow: "Интерактивная зона",
+        lab_title: "Живая песочница 3D и UI дизайна",
+        ctrl_shape: "Геометрия 3D-ядра",
+        ctrl_speed: "Скорость вращения 3D",
+        ctrl_wire: "Свечение каркаса",
+        ctrl_orbit: "Радиус орбиты спутников",
+        ctrl_brand: "Примерьте заголовок вашего бренда",
+        stage_badge: "Живое превью концепта",
+        stage_sub: "Переключайте режимы Aurora, Solar и Emerald в верхнем меню и меняйте 3D-геометрию в реальном времени.",
+        about_eyebrow: "Кто я",
+        about_title: "Молодой дизайнер, создающий смелые цифровые проекты",
+        about_p1: "Меня зовут Азизбек Исмаилов, мне 15 лет, я учусь в IT Digital College в Ургенче. Моя цель проста: если вам нужен запоминающийся, быстрый и эффектный дизайн — я создам его для вас.",
+        about_p2: "От пространства разработчика AzCodeLab до интерактивных 3D-веб-интерфейсов — я объединяю чистый UI с современной пространственной графикой.",
+        skills_eyebrow: "Что я делаю",
+        skills_title: "Ключевые навыки дизайна",
+        sk_1: "Уникальные лендинги и личные портфолио",
+        sk_2: "Интерактивные 3D-фоны и цветовые режимы интерфейса",
+        sk_3: "Адаптивный дизайн для смартфонов и ПК",
+        sk_4: "Редизайн сайтов и визуальная полировка",
+        rev_eyebrow: "Отзывы и доверие",
+        rev_title: "Что говорят о моих работах",
+        q1_text: "\"AzCodeLab выглядит аккуратно и собранно. Хороший контраст, типографика и понятная навигация по разделам кода.\"",
+        q1_auth: "Тимур С.",
+        q1_role: "Начинающий разработчик • AzCodeLab",
+        q2_text: "\"У Азизбека в IT Digital College сильное визуальное чутьё и свежие UI-решения. Тёмные макеты и карточки смотрятся эффектно.\"",
+        q2_auth: "Мадина К.",
+        q2_role: "Однокурсница и соавтор • Ургенч",
+        q3_text: "\"Чистая типографика, продуманные дорожные карты и плавная 3D-графика — каждый блок сделан аккуратно и работает быстро.\"",
+        q3_auth: "Джавохир Р.",
+        q3_role: "Тестировщик • Ургенч",
+        pkg_eyebrow: "Сотрудничество",
+        pkg_title: "Бесплатный старт и пакеты дизайна",
+        beg_badge: "Новичкам",
+        pkg0_t: "Стартовый концепт и разбор",
+        free_val: "Бесплатно",
+        pkg0_1: "Быстрый разбор UI и макета",
+        pkg0_2: "1 стартовый скетч цвета/стиля",
+        pkg0_3: "Отлично для учеников и идей",
+        pkg0_btn: "Начать бесплатно",
+        pop_badge: "Популярно",
+        pkg1_t: "Лендинг и Портфолио UI",
+        from_lbl: "от",
+        pkg1_1: "Индивидуальный современный макет",
+        pkg1_2: "Адаптация под мобильные и ПК",
+        pkg1_3: "Готовность к быстрому запуску",
+        pkg2_t: "3D Интерактивный сайт",
+        pkg2_1: "Живой движущийся 3D-фон",
+        pkg2_2: "Переключение цветовых режимов",
+        pkg2_3: "Кастомные анимации и окна",
+        pkg3_t: "Веб-приложение и Редизайн",
+        pkg3_1: "Полное обновление интерфейса",
+        pkg3_2: "Мультиязычная поддержка",
+        pkg3_3: "Продуманные сценарии",
+        pkg_btn: "Выбрать пакет",
+        est_eyebrow: "Калькулятор",
+        est_title: "Соберите свой пакет",
+        est_sub: "Выберите нужные функции для расчёта стоимости и сроков.",
+        est_f1: "Уникальный лендинг",
+        est_f2: "Интерактивная 3D-сцена",
+        est_f3: "Языки EN / UZ / RU",
+        est_f4: "Модальные окна и Lab",
+        est_total_lbl: "Итоговая оценка",
+        est_cta: "Отправить расчёт ↗",
+        faq_eyebrow: "Частые вопросы",
+        faq_title: "Вопросы и ответы",
+        faq1_q: "Нужен ли мне домен или хостинг до начала работы?",
+        faq1_a: "Нет. Сначала я могу бесплатно опубликовать живое превью на Netlify, а когда будете готовы — помогу подключить ваш домен.",
+        faq2_q: "Сколько правок входит в стоимость проекта?",
+        faq2_a: "В каждый платный пакет входит до 3 кругов правок по визуалу, цветам, типографике и мобильной адаптации.",
+        faq3_q: "Можете ли вы обновить дизайн уже существующего сайта?",
+        faq3_a: "Да. Пришлите ссылку на текущий сайт — я обновлю структуру, тёмный контраст, адаптивность и добавлю 3D-элементы.",
+        faq4_q: "Как мы связываемся и начинаем работу?",
+        faq4_a: "Нажмите кнопку «Отправить бриф» на странице, скопируйте готовое сообщение и отправьте мне в Instagram или Telegram (@kaxramonovich__001).",
+        cnt_eyebrow: "Давайте создавать",
+        cnt_title: "Готовы вывести ваш дизайн на новый уровень?",
+        cnt_sub: "Напишите вашу идею через бриф, Instagram или Telegram — создам чистый и эффектный дизайн под ваш проект.",
+        cnt_btn1: "Отправить бриф ↗",
+        case_eyebrow: "Кейс-разбор",
+        case_sum_txt: "Личный веб-хаб для практики и демонстрации проектов по HTML, CSS, JavaScript и C++ в выразительном тёмном оформлении.",
+        case_goal_lbl: "Цель:",
+        case_goal_txt: "Создать удобное пространство для практики веб-дизайна и программирования на HTML, CSS, JS и C++.",
+        case_res_lbl: "Результат:",
+        case_res_txt: "Живой сайт разработчика, опубликованный на azcodelab.netlify.app.",
+        case_open_btn: "Открыть сайт ↗",
+        modal_title: "Начать дизайн-проект",
+        f_name: "Ваше имя",
+        f_budget: "Бюджет",
+        f_pkg: "Пакет / Тип проекта",
+        f_msg: "Детали проекта",
+        form_err: "Пожалуйста, укажите ваше имя и детали проекта перед отправкой.",
+        preview_lbl: "Предпросмотр сообщения",
+        copy_btn: "Копировать текст",
+        copy_done: "Скопировано!",
+        f_submit: "Скопировать и Instagram ↗",
+        f_tg_btn: "Отправить в Telegram ✈",
+        f_mail_btn: "Отправить Email ✉",
+        copy_ok: "Бриф скопирован! Открываем канал...",
+        sum_eyebrow: "Краткий профиль",
+        sum_title: "Азизбек Исмаилов — Сводка дизайнера",
+        sum_dl: "Скачать профиль .TXT ⬇",
+        sum_print: "Печать / Сохранить PDF"
+      }
+    };
+
+    let currentLang = localStorage.getItem('az_lang') || 'en';
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let motionEnabled = !prefersReducedMotion;
+    let sfxEnabled = false;
+    let currentFocus = 'all';
+    let currentTrack = 'web';
+
+    let audioCtx = null;
+    function playUiTone(freq = 520, duration = 0.06) {
+      if (!sfxEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, audioCtx.currentTime + duration);
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    const sfxBtn = document.getElementById('sfx-toggle');
+    sfxBtn.addEventListener('click', () => {
+      sfxEnabled = !sfxEnabled;
+      sfxBtn.classList.toggle('sfx-active', sfxEnabled);
+      if (sfxEnabled) playUiTone(640, 0.08);
+      applyLanguage(currentLang);
+    });
+
+    function updateUrgenchClock() {
+      const clockEl = document.getElementById('urgench-clock');
+      if (!clockEl) return;
+      try {
+        const now = new Date();
+        const timeStr = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Samarkand',
+          hour: '2-digit',
+          minute: '2-digit'
+        }).format(now);
+        clockEl.textContent = `Urgench • ${timeStr} UZT`;
+      } catch (_) {
+        clockEl.textContent = 'Urgench • UTC+5';
+      }
+    }
+    updateUrgenchClock();
+    setInterval(updateUrgenchClock, 30000);
+
+    const progressEl = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      if (progressEl) progressEl.style.width = `${pct}%`;
+    }, { passive: true });
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    if (mobileMenuBtn && mobileDrawer) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        playUiTone(480, 0.05);
+      });
+      mobileDrawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.magnetic-btn').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+          if (!motionEnabled) return;
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.2;
+          btn.style.transform = `translate(${dx}px, ${dy - 2}px) scale(1.02)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    }
+
+    const inlineBaRange = document.getElementById('inline-ba-range');
+    if (inlineBaRange) {
+      inlineBaRange.addEventListener('input', (e) => {
+        const v = Number(e.target.value);
+        document.getElementById('inline-ba-before').style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+        document.getElementById('inline-ba-pct').textContent = `${v}% / ${100 - v}%`;
+      });
+    }
+
+    function recalculateEstimate() {
+      const chips = document.querySelectorAll('#est-options .est-chip.selected');
+      let total = 0;
+      let days = 1;
+      const names = [];
+      chips.forEach(c => {
+        total += Number(c.dataset.price || 0);
+        days += Number(c.dataset.days || 0);
+        names.push(c.dataset.label);
+      });
+      document.getElementById('est-total').textContent = total === 0 ? 'Free ($0)' : `$${total}`;
+      document.getElementById('est-days').textContent = `~${days} ${days === 1 ? 'Day' : 'Days'}`;
+      return { total, days, names };
+    }
+
+    document.querySelectorAll('#est-options .est-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('selected');
+        playUiTone(chip.classList.contains('selected') ? 620 : 420, 0.05);
+        recalculateEstimate();
+      });
+    });
+
+    document.getElementById('est-book-btn').addEventListener('click', () => {
+      const { total, names } = recalculateEstimate();
+      const label = names.length ? `Custom: ${names.join(' + ')}` : 'Beginner Starter Concept';
+      let budgetBucket = 'Free ($0)';
+      if (total > 0 && total <= 120) budgetBucket = '$50–$120';
+      else if (total > 120 && total <= 250) budgetBucket = '$120–$250';
+      else if (total > 250) budgetBucket = '$250+';
+      openBriefModal(label, budgetBucket);
+    });
+
+    function updateTrackDetail() {
+      const detailEl = document.getElementById('azcode-track-detail');
+      if (!detailEl || !i18n[currentLang]) return;
+      const key = `trk_${currentTrack}`;
+      detailEl.textContent = i18n[currentLang][key] || i18n[currentLang].trk_web;
+    }
+
+    document.querySelectorAll('#azcode-track-btns .track-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#azcode-track-btns .track-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTrack = btn.dataset.track || 'web';
+        playUiTone(560, 0.05);
+        updateTrackDetail();
+      });
+    });
+
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentFocus = pill.dataset.focus;
+        playUiTone(500, 0.05);
+        updateProjectFocusDesc();
+      });
+    });
+
+    function updateProjectFocusDesc() {
+      const descEl = document.getElementById('project-dynamic-desc');
+      if (!descEl || !i18n[currentLang]) return;
+      if (currentFocus === 'ui') {
+        descEl.textContent = i18n[currentLang].p1_desc_ui;
+      } else if (currentFocus === 'interactive') {
+        descEl.textContent = i18n[currentLang].p1_desc_int;
+      } else {
+        descEl.textContent = i18n[currentLang].p1_desc;
+      }
+    }
+
+    function formatBriefMessage() {
+      const name = (document.getElementById('client-name')?.value || '').trim();
+      const budget = (document.getElementById('client-budget')?.value || '').trim();
+      const pkg = (document.getElementById('client-pkg')?.value || '').trim();
+      const msg = (document.getElementById('client-msg')?.value || '').trim();
+
+      if (currentLang === 'uz') {
+        return `Salom Azizbek! Mening ismim ${name || '[Ismingiz]'}.\nLoyiha turi: ${pkg || 'Boshlang‘ich Konsept'}\nByudjet: ${budget || 'Bepul ($0)'}\nTafsilotlar: ${msg || '[Loyiha g‘oyasi]'}`;
+      }
+      if (currentLang === 'ru') {
+        return `Привет, Азизбек! Меня зовут ${name || '[Ваше имя]'}.\nТип проекта: ${pkg || 'Стартовый концепт'}\nБюджет: ${budget || 'Бесплатно ($0)'}\nДетали: ${msg || '[Описание идеи]'}`;
+      }
+      return `Hi Azizbek! My name is ${name || '[Your Name]'}.\nProject Type: ${pkg || 'Beginner Starter Concept'}\nBudget: ${budget || 'Free ($0)'}\nDetails: ${msg || '[Project details]'}`;
+    }
+
+    function updateBriefPreview() {
+      const output = document.getElementById('brief-preview-output');
+      const langTag = document.getElementById('preview-lang-tag');
+      if (output) output.textContent = formatBriefMessage();
+      if (langTag) langTag.textContent = currentLang.toUpperCase();
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('az_lang', lang);
+      document.querySelectorAll('[data-lang]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[lang] && i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+      updateProjectFocusDesc();
+      updateTrackDetail();
+      const motionBtn = document.getElementById('motion-toggle');
+      motionBtn.textContent = motionEnabled ? i18n[lang].motion_on : i18n[lang].motion_off;
+      sfxBtn.textContent = sfxEnabled ? i18n[lang].sfx_on : i18n[lang].sfx_off;
+      updateBriefPreview();
+    }
+
+    document.querySelectorAll('[data-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playUiTone(540, 0.05);
+        applyLanguage(btn.dataset.lang);
+      });
+    });
+
+    const canvas = document.getElementById('bg-canvas');
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x04050a, 0.042);
+
+    const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 8.2;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const palettes = {
+      aurora: { c1: 0x00f5d4, c2: 0x7b2cbf, c3: 0xff2a85 },
+      solar:  { c1: 0xffb703, c2: 0xfb5607, c3: 0xff006e },
+      emerald:{ c1: 0x10b981, c2: 0x06b6d4, c3: 0x3b82f6 }
+    };
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const geometries = {
+      knot:  new THREE.TorusKnotGeometry(1.45, 0.42, 140, 20),
+      icosa: new THREE.IcosahedronGeometry(1.85, 1),
+      octa:  new THREE.OctahedronGeometry(1.95, 0)
+    };
+
+    let activeShapeKey = 'knot';
+    const coreMat = new THREE.MeshPhysicalMaterial({
+      color: 0x12162b,
+      roughness: 0.18,
+      metalness: 0.85,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.12
+    });
+    const coreMesh = new THREE.Mesh(geometries.knot, coreMat);
+    group.add(coreMesh);
+
+    const wireMat = new THREE.MeshBasicMaterial({
+      color: palettes.aurora.c1,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.45
+    });
+    const wireMesh = new THREE.Mesh(geometries.knot, wireMat);
+    wireMesh.scale.setScalar(1.028);
+    group.add(wireMesh);
+
+    const ringGeo = new THREE.TorusGeometry(3.15, 0.022, 16, 140);
+    const ringMat1 = new THREE.MeshBasicMaterial({ color: palettes.aurora.c3, transparent: true, opacity: 0.65 });
+    const ring1 = new THREE.Mesh(ringGeo, ringMat1);
+    ring1.rotation.x = Math.PI / 3;
+    group.add(ring1);
+
+    const ringMat2 = new THREE.MeshBasicMaterial({ color: palettes.aurora.c1, transparent: true, opacity: 0.55 });
+    const ring2 = new THREE.Mesh(ringGeo, ringMat2);
+    ring2.rotation.y = Math.PI / 3;
+    ring2.scale.setScalar(1.18);
+    group.add(ring2);
+
+    const satGroup = new THREE.Group();
+    group.add(satGroup);
+    const satGeo = new THREE.OctahedronGeometry(0.18, 0);
+    const satMat = new THREE.MeshStandardMaterial({
+      color: palettes.aurora.c1,
+      emissive: palettes.aurora.c1,
+      emissiveIntensity: 0.65,
+      roughness: 0.2
+    });
+    let orbitRadius = 3.4;
+    const satellites = [];
+    for (let i = 0; i < 6; i++) {
+      const sat = new THREE.Mesh(satGeo, satMat);
+      satGroup.add(sat);
+      satellites.push(sat);
+    }
+
+    function positionSatellites(r) {
+      satellites.forEach((sat, i) => {
+        const angle = (i / satellites.length) * Math.PI * 2;
+        sat.position.set(Math.cos(angle) * r, Math.sin(angle * 2) * (r * 0.32), Math.sin(angle) * r);
+      });
+    }
+    positionSatellites(orbitRadius);
+
+    const isMobile = window.innerWidth < 768;
+    const particleCount = isMobile ? 320 : 750;
+    const pGeo = new THREE.BufferGeometry();
+    const pPos = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount * 3; i++) {
+      pPos[i] = (Math.random() - 0.5) * 24;
+    }
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    const pMat = new THREE.PointsMaterial({
+      color: palettes.aurora.c1,
+      size: 0.048,
+      transparent: true,
+      opacity: 0.75
+    });
+    const particles = new THREE.Points(pGeo, pMat);
+    scene.add(particles);
+
+    const light1 = new THREE.PointLight(palettes.aurora.c1, 3.0, 28);
+    light1.position.set(4.5, 4.5, 5.5);
+    scene.add(light1);
+
+    const light2 = new THREE.PointLight(palettes.aurora.c3, 2.8, 28);
+    light2.position.set(-4.5, -3.5, 4.5);
+    scene.add(light2);
+
+    const ambient = new THREE.AmbientLight(0xffffff, 0.55);
+    scene.add(ambient);
+
+    function setColorMode(mode) {
+      document.body.setAttribute('data-theme', mode);
+      document.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+      const p = palettes[mode] || palettes.aurora;
+      wireMat.color.setHex(p.c1);
+      ring1.material.color.setHex(p.c3);
+      ring2.material.color.setHex(p.c1);
+      satMat.color.setHex(p.c1);
+      satMat.emissive.setHex(p.c1);
+      pMat.color.setHex(p.c1);
+      light1.color.setHex(p.c1);
+      light2.color.setHex(p.c3);
+      playUiTone(mode === 'aurora' ? 520 : mode === 'solar' ? 620 : 700, 0.07);
+    }
+
+    document.querySelectorAll('[data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => setColorMode(btn.dataset.mode));
+    });
+
+    const shapeLabels = { knot: 'Torus Knot', icosa: 'Icosahedron', octa: 'Crystal Octa' };
+    document.querySelectorAll('#shape-switcher .shape-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#shape-switcher .shape-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeShapeKey = btn.dataset.shape;
+        const nextGeo = geometries[activeShapeKey] || geometries.knot;
+        coreMesh.geometry = nextGeo;
+        wireMesh.geometry = nextGeo;
+        pulseBoost = 0.65;
+        playUiTone(680, 0.08);
+        document.getElementById('stage-telemetry').textContent = `Mesh: ${shapeLabels[activeShapeKey]} • 6 Satellites`;
+      });
+    });
+
+    document.getElementById('ctrl-orbit').addEventListener('input', (e) => {
+      orbitRadius = parseFloat(e.target.value);
+      document.getElementById('val-orbit').textContent = orbitRadius.toFixed(1) + 'm';
+      positionSatellites(orbitRadius);
+    });
+
+    let mouseX = 0, mouseY = 0;
+    let speedMult = 1;
+    let pulseBoost = 0;
+    let targetRingScale = 1;
+    let targetCamZ = 8.2;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    function triggerPulse() {
+      pulseBoost = 1;
+      playUiTone(740, 0.1);
+    }
+    window.triggerPulse = triggerPulse;
+
+    document.getElementById('motion-toggle').addEventListener('click', () => {
+      motionEnabled = !motionEnabled;
+      playUiTone(460, 0.05);
+      applyLanguage(currentLang);
+    });
+
+    document.getElementById('ctrl-speed').addEventListener('input', (e) => {
+      speedMult = parseFloat(e.target.value);
+      document.getElementById('val-speed').textContent = speedMult.toFixed(1) + 'x';
+    });
+
+    document.getElementById('ctrl-wire').addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      wireMat.opacity = val;
+      document.getElementById('val-wire').textContent = Math.round(val * 100) + '%';
+    });
+
+    document.getElementById('ctrl-text').addEventListener('input', (e) => {
+      document.getElementById('stage-heading').textContent = e.target.value || 'Your Next Big Brand';
+    });
+
+    const stageSettings = {
+      hero:     { camZ: 8.2, ringScale: 1.0 },
+      projects: { camZ: 9.0, ringScale: 1.15 },
+      process:  { camZ: 8.6, ringScale: 1.08 },
+      sandbox:  { camZ: 7.4, ringScale: 1.24 },
+      packages: { camZ: 8.8, ringScale: 1.12 }
+    };
+
+    const stageObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const cfg = stageSettings[entry.target.dataset.stage];
+          if (cfg) {
+            targetCamZ = cfg.camZ;
+            targetRingScale = cfg.ringScale;
+          }
+        }
+      });
+    }, { threshold: 0.35 });
+
+    document.querySelectorAll('[data-stage]').forEach(sec => stageObserver.observe(sec));
+
+    document.querySelectorAll('.tilt-surface').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        if (!motionEnabled) return;
+        const rect = card.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+        const x = px / rect.width - 0.5;
+        const y = py / rect.height - 0.5;
+        card.style.setProperty('--mx', `${px}px`);
+        card.style.setProperty('--my', `${py}px`);
+        card.style.transform = `perspective(1000px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-3px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+      });
+    });
+
+    let isTabVisible = true;
+    document.addEventListener('visibilitychange', () => {
+      isTabVisible = document.visibilityState === 'visible';
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!isTabVisible) return;
+      const delta = Math.min(clock.getDelta(), 0.05);
+
+      if (motionEnabled) {
+        const s = speedMult + pulseBoost * 3.2;
+        group.rotation.y += delta * 0.38 * s;
+        group.rotation.x += delta * 0.18 * s;
+        ring1.rotation.z += delta * 0.55 * s;
+        ring2.rotation.x -= delta * 0.45 * s;
+        satGroup.rotation.y -= delta * 0.65 * s;
+        satellites.forEach(sat => {
+          sat.rotation.x += delta * 1.4;
+          sat.rotation.y += delta * 1.1;
+        });
+        particles.rotation.y -= delta * 0.05 * s;
+
+        ring1.scale.lerp(new THREE.Vector3(targetRingScale, targetRingScale, targetRingScale), 0.05);
+        ring2.scale.lerp(new THREE.Vector3(targetRingScale * 1.18, targetRingScale * 1.18, targetRingScale * 1.18), 0.05);
+
+        if (pulseBoost > 0.01) {
+          pulseBoost *= 0.94;
+          group.scale.setScalar(1 + pulseBoost * 0.25);
+        } else {
+          group.scale.setScalar(1);
+        }
+
+        const scrollRatio = window.scrollY / (document.body.scrollHeight - window.innerHeight || 1);
+        camera.position.x += (mouseX * 0.95 - camera.position.x) * 0.05;
+        camera.position.y += (-mouseY * 0.7 - scrollRatio * 1.4 - camera.position.y) * 0.05;
+        camera.position.z += (targetCamZ - camera.position.z) * 0.05;
+        camera.lookAt(0, -scrollRatio * 0.8, 0);
+      }
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function openCaseModal() {
+      playUiTone(580, 0.06);
+      document.getElementById('case-modal').classList.add('open');
+    }
+
+    document.getElementById('ba-range').addEventListener('input', (e) => {
+      const v = e.target.value;
+      document.getElementById('ba-before-layer').style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+    });
+
+    function openBriefModal(pkgName, budgetVal) {
+      playUiTone(600, 0.06);
+      document.getElementById('client-pkg').value = pkgName;
+      if (budgetVal) {
+        const sel = document.getElementById('client-budget');
+        if ([...sel.options].some(o => o.value === budgetVal)) {
+          sel.value = budgetVal;
+        }
+      }
+      document.getElementById('form-error').classList.remove('show');
+      document.getElementById('copy-toast').classList.remove('show');
+      updateBriefPreview();
+      document.getElementById('brief-modal').classList.add('open');
+    }
+
+    function openProfileModal() {
+      playUiTone(580, 0.06);
+      document.getElementById('profile-modal').classList.add('open');
+    }
+
+    function downloadProfileTxt() {
+      const content = [
+        "AZIZBEK ISMAILOV — WEB & 3D UI DESIGNER",
+        "Age: 15",
+        "Education: IT Digital College in Urgench",
+        "Live Project: azcodelab.netlify.app",
+        "Packages: Beginner Starter (Free), Landing & Portfolio UI ($50+), 3D Interactive Experience ($120+), Web App & Redesign ($180+)",
+        "Instagram: @kaxramonovich__001",
+        "Telegram: @kaxramonovich__001"
+      ].join("\n");
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Azizbek-Ismailov-Profile.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      }
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(bg => {
+      bg.addEventListener('click', (e) => {
+        if (e.target === bg) bg.classList.remove('open');
+      });
+    });
+
+    ['client-name', 'client-budget', 'client-pkg', 'client-msg'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        document.getElementById('form-error').classList.remove('show');
+        updateBriefPreview();
+      });
+      document.getElementById(id).addEventListener('change', updateBriefPreview);
+    });
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      }
+      fallbackCopy(text);
+      return Promise.resolve();
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function validateBriefForm() {
+      const name = document.getElementById('client-name').value.trim();
+      const msg = document.getElementById('client-msg').value.trim();
+      const errEl = document.getElementById('form-error');
+      if (!name || !msg) {
+        errEl.classList.add('show');
+        return false;
+      }
+      errEl.classList.remove('show');
+      return true;
+    }
+
+    document.getElementById('copy-only-btn').addEventListener('click', () => {
+      const btn = document.getElementById('copy-only-btn');
+      copyTextSafe(formatBriefMessage()).then(() => {
+        playUiTone(660, 0.06);
+        btn.textContent = i18n[currentLang].copy_done;
+        setTimeout(() => {
+          btn.textContent = i18n[currentLang].copy_btn;
+        }, 1600);
+      });
+    });
+
+    function copyAndLaunch(url) {
+      if (!validateBriefForm()) return;
+      const text = formatBriefMessage();
+      copyTextSafe(text).then(() => {
+        playUiTone(720, 0.08);
+        document.getElementById('copy-toast').classList.add('show');
+        setTimeout(() => {
+          window.open(url, '_blank', 'noopener');
+          closeModal('brief-modal');
+        }, 550);
+      });
+    }
+
+    document.getElementById('brief-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      copyAndLaunch('https://instagram.com/kaxramonovich__001');
+    });
+
+    document.getElementById('send-tg-btn').addEventListener('click', () => {
+      const encoded = encodeURIComponent(formatBriefMessage());
+      copyAndLaunch(`https://t.me/kaxramonovich__001?text=${encoded}`);
+    });
+
+    document.getElementById('send-mail-btn').addEventListener('click', () => {
+      const pkg = encodeURIComponent(document.getElementById('client-pkg').value || 'Design Project');
+      const body = encodeURIComponent(formatBriefMessage());
+      copyAndLaunch(`mailto:azizbekismailov2930@gmail.com?subject=${pkg}&body=${body}`);
+    });
+
+    recalculateEstimate();
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>
