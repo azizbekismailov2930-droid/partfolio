@@ -5,52 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Azizbek Ismailov — 3D & Interactive Web Designer</title>
 
-  <!-- SEO, Canonical & Social Preview Meta Tags -->
-  <meta name="description" content="Portfolio of Azizbek Ismailov (15, IT Digital College in Urgench) — interactive 3D websites, UI design, and AzCodeLab." />
+  <!-- SEO & Social Preview Meta Tags -->
+  <meta name="description" content="Portfolio of Azizbek Ismailov (15, IT Digital College in Urgench) — interactive 3D websites, UI design, AzCodeLab, and Hayot Yo'ldoshi." />
   <meta property="og:title" content="Azizbek Ismailov — Need design? I am a designer for you." />
-  <meta property="og:description" content="3D interactive web design, modern UI, and live projects by Azizbek Ismailov (@kaxramonovich__001)." />
+  <meta property="og:description" content="3D interactive web design, modern UI, AzCodeLab, and Hayot Yo'ldoshi by Azizbek Ismailov (@kaxramonovich__001)." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="azizbek.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Azizbek Ismailov — 3D & Interactive Web Designer" />
-  <meta name="twitter:description" content="Interactive 3D web design, modern UI, and AzCodeLab by Azizbek Ismailov." />
-  <meta name="theme-color" content="#04050a" />
+  <meta name="twitter:description" content="Interactive 3D web design, modern UI, AzCodeLab, and Hayot Yo'ldoshi by Azizbek Ismailov." />
+  <meta name="theme-color" content="#0c0b0a" />
 
-  <!-- Custom SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300f5d4'/%3E%3Cstop offset='50%25' stop-color='%237b2cbf'/%3E%3Cstop offset='100%25' stop-color='%23ff2a85'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%2304050a'/%3E%3Cpolygon points='32,10 52,22 52,42 32,54 12,42 12,22' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='%23f4f6ff' font-family='Arial,sans-serif' font-weight='bold' font-size='20'%3EAI%3C/text%3E%3C/svg%3E" />
+  <!-- Custom SVG Favicon (Warm Editorial Palette) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e06d53'/%3E%3Cstop offset='50%25' stop-color='%23e6c79c'/%3E%3Cstop offset='100%25' stop-color='%23b88655'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%230c0b0a'/%3E%3Cpolygon points='32,10 52,22 52,42 32,54 12,42 12,22' fill='none' stroke='url(%23g)' stroke-width='3.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='%23f4f1ea' font-family='Georgia,serif' font-style='italic' font-weight='bold' font-size='20'%3EAI%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #04050a;
-      --surface: rgba(14, 17, 32, 0.58);
-      --surface-strong: rgba(16, 20, 38, 0.96);
-      --border: rgba(255, 255, 255, 0.12);
-      --border-highlight: rgba(255, 255, 255, 0.28);
-      --text: #f4f6ff;
-      --muted: #9aa3c2;
-      --accent-1: #00f5d4;
-      --accent-2: #7b2cbf;
-      --accent-3: #ff2a85;
-      --glow: rgba(0, 245, 212, 0.35);
-      --radius: 24px;
+      /* Bespoke Architectural Obsidian & Terracotta Atelier Palette */
+      --bg: #0c0b0a;
+      --surface: rgba(24, 22, 20, 0.72);
+      --surface-strong: rgba(22, 20, 18, 0.97);
+      --border: rgba(244, 241, 234, 0.10);
+      --border-highlight: rgba(230, 199, 156, 0.28);
+      --text: #f4f1ea;
+      --muted: #a39e93;
+      --accent-1: #e06d53; /* Raw Terracotta Pigment */
+      --accent-2: #b88655; /* Warm Ochre Bronze */
+      --accent-3: #d49a6a; /* Burnished Copper */
+      --warm-gold: #e6c79c; /* Champagne Silk */
+      --glow: rgba(224, 109, 83, 0.22);
+      --radius: 22px;
     }
 
-    body[data-theme="solar"] {
-      --accent-1: #ffb703;
-      --accent-2: #fb5607;
-      --accent-3: #ff006e;
-      --glow: rgba(255, 183, 3, 0.35);
+    body[data-theme="bronze"] {
+      --bg: #0d0c0a;
+      --accent-1: #d4a359; /* Brushed Brass */
+      --accent-2: #9c7a44; /* Antique Gold */
+      --accent-3: #c86d51; /* Sienna Clay */
+      --warm-gold: #f2dfc1;
+      --glow: rgba(212, 163, 89, 0.22);
     }
 
-    body[data-theme="emerald"] {
-      --accent-1: #10b981;
-      --accent-2: #06b6d4;
-      --accent-3: #3b82f6;
-      --glow: rgba(16, 185, 129, 0.35);
+    body[data-theme="sage"] {
+      --bg: #0b0d0c;
+      --accent-1: #7d9d85; /* Botanical Sage */
+      --accent-2: #5d7a66; /* Deep Moss */
+      --accent-3: #c9b79c; /* Raw Travertine */
+      --warm-gold: #e5dec9;
+      --glow: rgba(125, 157, 133, 0.22);
     }
 
     * {
@@ -63,17 +69,19 @@
       scroll-behavior: smooth;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
       overflow-x: hidden;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 12% 18%, rgba(123, 44, 191, 0.18), transparent 45%),
-        radial-gradient(circle at 88% 75%, rgba(0, 245, 212, 0.14), transparent 50%),
+        radial-gradient(circle at 15% 12%, rgba(230, 199, 156, 0.065), transparent 46%),
+        radial-gradient(circle at 85% 22%, rgba(224, 109, 83, 0.06), transparent 44%),
+        radial-gradient(circle at 80% 82%, rgba(184, 134, 85, 0.055), transparent 50%),
         var(--bg);
-      transition: background 0.6s ease;
+      transition: background 0.65s ease;
     }
 
     :focus-visible {
@@ -81,15 +89,32 @@
       outline-offset: 3px;
     }
 
+    /* Ambient Cursor Aura for Tactile Warmth */
+    .cursor-aura {
+      position: fixed;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(230, 199, 156, 0.055), rgba(224, 109, 83, 0.025) 45%, transparent 70%);
+      transition: opacity 0.4s ease;
+      opacity: 0;
+    }
+
+    body:hover .cursor-aura {
+      opacity: 1;
+    }
+
     .scroll-progress {
       position: fixed;
       top: 0;
       left: 0;
-      height: 3px;
+      height: 2px;
       width: 0%;
       z-index: 120;
-      background: linear-gradient(90deg, var(--accent-1), var(--accent-3), var(--accent-2));
-      box-shadow: 0 0 12px var(--glow);
+      background: linear-gradient(90deg, var(--accent-1), var(--warm-gold));
       transition: width 0.08s linear;
     }
 
@@ -111,22 +136,22 @@
       z-index: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 64px 64px;
-      transform: perspective(600px) rotateX(68deg);
-      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent 75%);
-      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent 75%);
+        linear-gradient(to right, rgba(244, 241, 234, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 241, 234, 0.022) 1px, transparent 1px);
+      background-size: 80px 80px;
+      transform: perspective(640px) rotateX(68deg);
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent 75%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent 75%);
     }
 
+    /* Tactile Film Grain Texture */
     .noise-overlay {
       position: fixed;
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      opacity: 0.03;
-      background-image: radial-gradient(#ffffff 1px, transparent 0);
-      background-size: 24px 24px;
+      opacity: 0.042;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     .wrapper {
@@ -137,14 +162,26 @@
       padding: 0 24px;
     }
 
+    /* Reveal Animation on Scroll */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-up.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .tilt-surface {
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+        0 20px 48px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(244, 241, 234, 0.09),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.42);
     }
 
     .tilt-surface::before {
@@ -154,12 +191,13 @@
       border-radius: inherit;
       pointer-events: none;
       background: radial-gradient(
-        480px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(255, 255, 255, 0.09),
-        transparent 60%
+        520px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(230, 199, 156, 0.075),
+        rgba(244, 241, 234, 0.03) 40%,
+        transparent 68%
       );
       opacity: 0;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.35s ease;
     }
 
     .tilt-surface:hover::before {
@@ -169,9 +207,9 @@
     .tilt-surface:hover {
       border-color: var(--border-highlight);
       box-shadow:
-        0 28px 65px rgba(0, 0, 0, 0.6),
-        0 0 28px -8px var(--glow),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        0 28px 64px rgba(0, 0, 0, 0.58),
+        0 0 28px -12px var(--glow),
+        inset 0 1px 0 rgba(230, 199, 156, 0.2);
     }
 
     .depth-layer {
@@ -194,15 +232,15 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 12px 18px;
+      padding: 11px 18px;
       border-radius: 999px;
-      background: rgba(10, 12, 24, 0.72);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      background: rgba(18, 16, 15, 0.80);
+      backdrop-filter: blur(24px) saturate(135%);
+      -webkit-backdrop-filter: blur(24px) saturate(135%);
       border: 1px solid var(--border);
       box-shadow:
-        0 16px 40px rgba(0, 0, 0, 0.5),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        0 18px 42px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(244, 241, 234, 0.10);
     }
 
     .brand {
@@ -218,18 +256,18 @@
     }
 
     .brand-dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
-      box-shadow: 0 0 16px var(--accent-1);
+      background: linear-gradient(135deg, var(--accent-1), var(--warm-gold));
+      box-shadow: 0 0 12px var(--glow);
       transition: all 0.4s ease;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
     }
 
     .nav-links a {
@@ -254,7 +292,7 @@
     .pill-switch {
       display: inline-flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(244, 241, 234, 0.04);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 3px;
@@ -275,14 +313,14 @@
     }
 
     .pill-btn.active {
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      color: #05060b;
-      box-shadow: 0 0 14px var(--glow);
+      background: linear-gradient(135deg, var(--accent-1), var(--warm-gold));
+      color: #0c0b0a;
+      box-shadow: 0 2px 10px var(--glow);
     }
 
     .motion-btn, .mobile-menu-btn {
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(244, 241, 234, 0.04);
       color: var(--text);
       font-size: 0.75rem;
       font-weight: 600;
@@ -295,12 +333,12 @@
 
     .motion-btn.sfx-active {
       border-color: var(--accent-1);
-      color: var(--accent-1);
-      background: rgba(0, 245, 212, 0.1);
+      color: var(--warm-gold);
+      background: rgba(224, 109, 83, 0.14);
     }
 
     .motion-btn:hover, .mobile-menu-btn:hover {
-      border-color: var(--accent-1);
+      border-color: var(--warm-gold);
     }
 
     .mobile-menu-btn {
@@ -311,8 +349,8 @@
       display: none;
       margin-top: 10px;
       padding: 14px 18px;
-      border-radius: 20px;
-      background: rgba(10, 12, 24, 0.92);
+      border-radius: 22px;
+      background: rgba(18, 16, 15, 0.96);
       backdrop-filter: blur(22px);
       border: 1px solid var(--border);
       gap: 10px;
@@ -331,16 +369,16 @@
       font-weight: 600;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(244, 241, 234, 0.05);
+      border: 1px solid var(--border);
     }
 
     /* Hero */
     .hero {
-      padding: 82px 0 60px;
+      padding: 84px 0 64px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
+      grid-template-columns: 1.16fr 0.84fr;
+      gap: 44px;
       align-items: center;
       perspective: 1200px;
     }
@@ -350,7 +388,7 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .badge {
@@ -359,19 +397,19 @@
       gap: 8px;
       padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(244, 241, 234, 0.045);
       border: 1px solid var(--border);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(244, 241, 234, 0.08);
       font-size: 0.8rem;
-      color: var(--accent-1);
+      color: var(--warm-gold);
       font-weight: 600;
     }
 
     .tz-pill {
       padding: 7px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(244, 241, 234, 0.03);
+      border: 1px solid var(--border);
       font-size: 0.76rem;
       color: var(--muted);
     }
@@ -381,29 +419,38 @@
       height: 8px;
       border-radius: 50%;
       background: var(--accent-1);
-      box-shadow: 0 0 10px var(--accent-1);
-      animation: pulse 2s infinite;
+      box-shadow: 0 0 8px var(--accent-1);
+      animation: pulse 2.4s infinite;
     }
 
     @keyframes pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.5; }
+      50% { transform: scale(1.4); opacity: 0.45; }
     }
 
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.4rem, 5.2vw, 4.3rem);
-      line-height: 1.06;
-      letter-spacing: -0.03em;
+      font-size: clamp(2.5rem, 5.2vw, 4.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
       margin-bottom: 20px;
     }
 
+    /* Editorial Human Serif Accent */
+    .human-serif {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      font-size: 1.14em;
+    }
+
     .gradient-text {
-      background: linear-gradient(120deg, var(--accent-1), var(--accent-3), var(--accent-2));
+      background: linear-gradient(120deg, var(--warm-gold), var(--accent-1), var(--accent-3), var(--warm-gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      background-size: 200% 200%;
-      animation: gradShift 6s ease infinite;
+      background-size: 220% 220%;
+      animation: gradShift 8s ease infinite;
     }
 
     @keyframes gradShift {
@@ -414,7 +461,7 @@
 
     .hero-sub {
       font-size: 1.06rem;
-      line-height: 1.65;
+      line-height: 1.72;
       color: var(--muted);
       max-width: 580px;
       margin-bottom: 28px;
@@ -431,8 +478,8 @@
       padding: 13px 24px;
       border-radius: 999px;
       border: none;
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
-      color: #05060b;
+      background: linear-gradient(135deg, var(--accent-1), var(--warm-gold));
+      color: #0c0b0a;
       font-weight: 700;
       font-size: 0.92rem;
       cursor: pointer;
@@ -442,21 +489,21 @@
       gap: 8px;
       font-family: inherit;
       box-shadow:
-        0 10px 30px var(--glow),
-        inset 0 1px 0 rgba(255, 255, 255, 0.5);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        0 10px 26px var(--glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
     }
 
     .btn-primary:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 16px 38px var(--glow);
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 14px 34px var(--glow);
     }
 
     .btn-secondary {
       padding: 13px 20px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(244, 241, 234, 0.04);
       color: var(--text);
       font-weight: 600;
       font-size: 0.9rem;
@@ -466,14 +513,14 @@
       align-items: center;
       gap: 8px;
       font-family: inherit;
-      backdrop-filter: blur(12px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      transition: border-color 0.25s ease, background 0.25s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(244, 241, 234, 0.08);
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .btn-secondary:hover {
-      border-color: var(--accent-1);
-      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--warm-gold);
+      background: rgba(244, 241, 234, 0.08);
       transform: translateY(-2px);
     }
 
@@ -485,12 +532,12 @@
     }
 
     .stat-box {
-      padding: 14px 16px;
+      padding: 15px 16px;
       border-radius: 18px;
       background: var(--surface);
       border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px);
+      box-shadow: inset 0 1px 0 rgba(244, 241, 234, 0.08);
     }
 
     .stat-val {
@@ -503,17 +550,17 @@
     .stat-label {
       font-size: 0.78rem;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     /* Hero 3D Interactive Card */
     .hero-card {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+      background: linear-gradient(155deg, rgba(32, 29, 26, 0.82), rgba(20, 18, 16, 0.88));
       border: 1px solid var(--border);
-      border-radius: 28px;
+      border-radius: 26px;
       padding: 28px;
-      backdrop-filter: blur(22px) saturate(140%);
-      animation: float3d 6s ease-in-out infinite;
+      backdrop-filter: blur(24px) saturate(130%);
+      animation: float3d 6.5s ease-in-out infinite;
     }
 
     @keyframes float3d {
@@ -525,23 +572,37 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .avatar-ring {
-      width: 64px;
-      height: 64px;
+      width: 66px;
+      height: 66px;
       border-radius: 20px;
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      background: linear-gradient(135deg, var(--accent-1), var(--warm-gold));
       display: grid;
       place-items: center;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
       font-weight: 700;
-      font-size: 1.4rem;
-      color: #05060b;
+      font-size: 1.65rem;
+      color: #0c0b0a;
+      position: relative;
       box-shadow:
-        0 12px 28px var(--glow),
-        inset 0 2px 2px rgba(255, 255, 255, 0.6);
+        0 10px 24px var(--glow),
+        inset 0 2px 2px rgba(255, 255, 255, 0.5);
+    }
+
+    .avatar-ring::after {
+      content: "";
+      position: absolute;
+      bottom: -3px;
+      right: -3px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #689f77;
+      border: 3px solid #161412;
     }
 
     .status-chip {
@@ -549,16 +610,28 @@
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 600;
-      background: rgba(0, 245, 212, 0.12);
-      color: var(--accent-1);
-      border: 1px solid rgba(0, 245, 212, 0.28);
+      background: rgba(224, 109, 83, 0.12);
+      color: var(--warm-gold);
+      border: 1px solid rgba(230, 199, 156, 0.24);
+    }
+
+    /* Warm Human Note Strip */
+    .human-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(230, 199, 156, 0.055);
+      border: 1px solid rgba(230, 199, 156, 0.15);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: #e6dfd3;
     }
 
     .profile-meta {
       list-style: none;
       display: grid;
-      gap: 10px;
-      margin: 18px 0 22px;
+      gap: 9px;
+      margin: 16px 0 20px;
     }
 
     .profile-meta li {
@@ -566,9 +639,9 @@
       justify-content: space-between;
       align-items: center;
       padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.32);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      background: rgba(12, 11, 10, 0.45);
+      border: 1px solid rgba(244, 241, 234, 0.07);
       font-size: 0.85rem;
       gap: 10px;
     }
@@ -593,7 +666,7 @@
       overflow: hidden;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(244, 241, 234, 0.015);
       backdrop-filter: blur(8px);
       padding: 14px 0;
       margin: 18px 0 64px;
@@ -603,7 +676,7 @@
       display: flex;
       gap: 44px;
       width: max-content;
-      animation: ticker 26s linear infinite;
+      animation: ticker 28s linear infinite;
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 600;
       font-size: 0.9rem;
@@ -629,7 +702,7 @@
     }
 
     section {
-      padding: 54px 0;
+      padding: 58px 0;
     }
 
     .section-head {
@@ -638,7 +711,7 @@
       align-items: flex-end;
       gap: 20px;
       flex-wrap: wrap;
-      margin-bottom: 32px;
+      margin-bottom: 34px;
     }
 
     .eyebrow {
@@ -652,8 +725,9 @@
 
     h2 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
       letter-spacing: -0.025em;
+      line-height: 1.12;
     }
 
     .filter-pills {
@@ -666,7 +740,7 @@
       padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(244, 241, 234, 0.035);
       color: var(--muted);
       font-size: 0.8rem;
       font-weight: 600;
@@ -676,43 +750,55 @@
     }
 
     .filter-pill.active, .filter-pill:hover {
-      border-color: var(--accent-1);
+      border-color: var(--warm-gold);
       color: var(--text);
-      background: rgba(0, 245, 212, 0.1);
+      background: rgba(224, 109, 83, 0.14);
     }
 
-    .featured-showcase {
+    /* Side-by-Side Works Grid */
+    .works-dual-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .work-panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 32px;
-      backdrop-filter: blur(22px) saturate(140%);
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 32px;
-      align-items: start;
+      border-radius: 26px;
+      padding: 28px;
+      backdrop-filter: blur(22px) saturate(130%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
     }
 
-    .showcase-left {
-      display: grid;
-      gap: 18px;
+    .work-panel.hayot-panel {
+      background: linear-gradient(155deg, rgba(224, 109, 83, 0.06), rgba(24, 22, 20, 0.82));
+    }
+
+    .work-panel:hover .screenshot-box img {
+      transform: scale(1.04);
     }
 
     .browser-frame {
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #0b0e1a;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(244, 241, 234, 0.14);
+      background: #131110;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.58);
     }
 
     .browser-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.05);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(244, 241, 234, 0.04);
+      border-bottom: 1px solid rgba(244, 241, 234, 0.08);
       font-size: 0.78rem;
       color: var(--muted);
     }
@@ -727,14 +813,17 @@
       height: 9px;
       border-radius: 50%;
       display: block;
-      background: rgba(255, 255, 255, 0.25);
     }
+
+    .browser-dots i:nth-child(1) { background: rgba(224, 109, 83, 0.7); }
+    .browser-dots i:nth-child(2) { background: rgba(212, 163, 89, 0.7); }
+    .browser-dots i:nth-child(3) { background: rgba(125, 157, 133, 0.7); }
 
     .screenshot-box {
       position: relative;
-      height: 270px;
+      height: 210px;
       overflow: hidden;
-      background: linear-gradient(135deg, #0b1024, #141b36);
+      background: linear-gradient(135deg, #161412, #221e1a);
     }
 
     .screenshot-box img {
@@ -743,11 +832,7 @@
       object-fit: cover;
       object-position: top center;
       display: block;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .featured-showcase:hover .screenshot-box img {
-      transform: scale(1.04);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .screenshot-fallback {
@@ -758,8 +843,8 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 24px;
-      background: radial-gradient(circle at top right, rgba(0, 245, 212, 0.18), rgba(11, 14, 26, 0.95));
+      padding: 20px;
+      background: radial-gradient(circle at top right, rgba(224, 109, 83, 0.16), rgba(18, 16, 15, 0.96));
     }
 
     .screenshot-fallback.visible {
@@ -769,8 +854,8 @@
     .lab-widget {
       border-radius: 18px;
       border: 1px solid var(--border);
-      background: rgba(8, 11, 22, 0.75);
-      padding: 18px;
+      background: rgba(14, 13, 12, 0.78);
+      padding: 16px;
     }
 
     .lab-widget-top {
@@ -779,15 +864,15 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .lab-widget-title {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent-1);
+      color: var(--warm-gold);
     }
 
     .track-selector {
@@ -797,12 +882,12 @@
     }
 
     .track-btn {
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(244, 241, 234, 0.035);
       color: var(--text);
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
@@ -810,75 +895,101 @@
     }
 
     .track-btn.active {
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      color: #05060b;
+      background: linear-gradient(135deg, var(--accent-1), var(--warm-gold));
+      color: #0c0b0a;
       border-color: transparent;
     }
 
     .stack-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: 8px;
       margin-top: 12px;
     }
 
     .stack-cell {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(244, 241, 234, 0.03);
+      border: 1px solid rgba(244, 241, 234, 0.08);
       border-radius: 12px;
-      padding: 10px 8px;
+      padding: 9px 6px;
       text-align: center;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .stack-cell:hover {
-      border-color: var(--accent-1);
+      border-color: var(--warm-gold);
       transform: translateY(-2px);
     }
 
     .stack-code {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .stack-role {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
       font-weight: 500;
+    }
+
+    .hayot-pillars-mini {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .hayot-mini-chip {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(244, 241, 234, 0.03);
+      border: 1px solid rgba(244, 241, 234, 0.08);
+      font-size: 0.76rem;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .hayot-mini-chip strong {
+      display: block;
+      color: var(--warm-gold);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      margin-bottom: 2px;
     }
 
     .preview-tag {
       align-self: flex-start;
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(12, 11, 10, 0.65);
+      border: 1px solid rgba(244, 241, 234, 0.12);
       font-size: 0.74rem;
       font-weight: 600;
-      color: #fff;
+      color: var(--warm-gold);
     }
 
     .project-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.85rem;
-      margin-bottom: 12px;
+      font-size: 1.75rem;
+      margin-bottom: 10px;
     }
 
     .project-desc {
       color: var(--muted);
-      font-size: 0.96rem;
-      line-height: 1.68;
-      margin-bottom: 20px;
+      font-size: 0.92rem;
+      line-height: 1.66;
+      margin-bottom: 16px;
     }
 
     .feature-highlights {
       list-style: none;
       display: grid;
       gap: 8px;
-      margin-bottom: 20px;
-      font-size: 0.88rem;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
       color: var(--text);
     }
 
@@ -890,23 +1001,53 @@
     .tech-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
+      gap: 7px;
+      margin-bottom: 20px;
     }
 
     .tech-tags span {
-      font-size: 0.75rem;
-      padding: 5px 11px;
+      font-size: 0.73rem;
+      padding: 5px 10px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(244, 241, 234, 0.045);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(244, 241, 234, 0.09);
     }
 
     .project-actions {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    /* Premium Design Philosophy Pillars */
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      backdrop-filter: blur(18px);
+    }
+
+    .pillar-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(224, 109, 83, 0.12);
+      border: 1px solid rgba(230, 199, 156, 0.22);
+      color: var(--warm-gold);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
     }
 
     /* On-Page Interactive Before / After Transformation Card */
@@ -915,7 +1056,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px 28px;
+      padding: 26px 28px;
       backdrop-filter: blur(18px);
     }
 
@@ -930,7 +1071,7 @@
 
     .inline-ba-box {
       position: relative;
-      height: 150px;
+      height: 154px;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -947,13 +1088,13 @@
     }
 
     .inline-ba-after {
-      background: linear-gradient(125deg, rgba(123, 44, 191, 0.55), rgba(0, 245, 212, 0.22), #0b1024);
-      color: #fff;
+      background: linear-gradient(125deg, rgba(224, 109, 83, 0.28), rgba(184, 134, 85, 0.22), #151311);
+      color: var(--text);
     }
 
     .inline-ba-before {
-      background: #1a1e2b;
-      color: #9aa3c2;
+      background: #1b1a18;
+      color: #9e998e;
       clip-path: inset(0 50% 0 0);
     }
 
@@ -976,7 +1117,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 26px;
+      padding: 28px;
       backdrop-filter: blur(18px);
       display: flex;
       flex-direction: column;
@@ -985,7 +1126,7 @@
 
     .process-card.wide-accent {
       grid-column: span 7;
-      background: linear-gradient(145deg, rgba(0, 245, 212, 0.08), rgba(14, 17, 32, 0.68));
+      background: linear-gradient(145deg, rgba(224, 109, 83, 0.065), rgba(24, 22, 20, 0.78));
     }
 
     .process-card.narrow-accent {
@@ -1000,10 +1141,11 @@
     }
 
     .step-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.4rem;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-size: 1.75rem;
       font-weight: 700;
-      color: var(--accent-1);
+      color: var(--warm-gold);
     }
 
     .step-time {
@@ -1011,14 +1153,14 @@
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(244, 241, 234, 0.05);
       color: var(--muted);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
     }
 
     .process-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       margin-bottom: 8px;
     }
 
@@ -1032,11 +1174,11 @@
     .sandbox-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 26px;
+      gap: 28px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px;
+      padding: 30px;
       backdrop-filter: blur(20px);
     }
 
@@ -1068,7 +1210,7 @@
       padding: 11px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(12, 11, 10, 0.55);
       color: var(--text);
       font-family: inherit;
       font-size: 0.92rem;
@@ -1084,7 +1226,7 @@
       padding: 7px 13px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(244, 241, 234, 0.04);
       color: var(--muted);
       font-size: 0.78rem;
       font-weight: 600;
@@ -1094,21 +1236,21 @@
     }
 
     .shape-btn.active {
-      border-color: var(--accent-1);
+      border-color: var(--warm-gold);
       color: var(--text);
-      background: rgba(0, 245, 212, 0.12);
+      background: rgba(224, 109, 83, 0.14);
     }
 
     .sandbox-stage {
       border-radius: 18px;
       border: 1px solid var(--border);
-      background: radial-gradient(circle at top right, rgba(0, 245, 212, 0.18), rgba(10, 12, 24, 0.88));
+      background: radial-gradient(circle at top right, rgba(224, 109, 83, 0.14), rgba(16, 14, 13, 0.92));
       padding: 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       min-height: 270px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(244, 241, 234, 0.09);
       position: relative;
       overflow: hidden;
     }
@@ -1118,17 +1260,17 @@
       align-items: center;
       gap: 8px;
       padding: 6px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      background: rgba(244, 241, 234, 0.05);
+      border: 1px solid var(--border);
       font-size: 0.74rem;
-      color: var(--accent-1);
+      color: var(--warm-gold);
       width: fit-content;
     }
 
     .sandbox-preview-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       font-weight: 700;
       margin: 12px 0;
     }
@@ -1143,8 +1285,26 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px;
+      padding: 30px;
       backdrop-filter: blur(18px);
+    }
+
+    .signature-line {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .signature-script {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-size: 1.6rem;
+      color: var(--warm-gold);
     }
 
     .testimonials-grid {
@@ -1157,7 +1317,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 26px;
       backdrop-filter: blur(18px);
       display: flex;
       flex-direction: column;
@@ -1167,16 +1327,37 @@
 
     .quote-text {
       color: var(--text);
-      font-size: 0.92rem;
-      line-height: 1.65;
+      font-size: 0.94rem;
+      line-height: 1.68;
       font-style: italic;
+    }
+
+    .quote-author-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quote-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(224, 109, 83, 0.25), rgba(230, 199, 156, 0.22));
+      border: 1px solid rgba(230, 199, 156, 0.22);
+      display: grid;
+      place-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--warm-gold);
+      flex-shrink: 0;
     }
 
     .quote-author {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
       font-size: 0.94rem;
-      color: var(--accent-1);
+      color: var(--warm-gold);
     }
 
     .quote-role {
@@ -1195,7 +1376,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 25px;
       backdrop-filter: blur(18px);
       display: flex;
       flex-direction: column;
@@ -1206,8 +1387,8 @@
       border-color: var(--accent-1);
       box-shadow:
         0 20px 50px rgba(0, 0, 0, 0.5),
-        0 0 24px -6px var(--glow),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        0 0 24px -8px var(--glow),
+        inset 0 1px 0 rgba(230, 199, 156, 0.25);
     }
 
     .price-tag {
@@ -1219,7 +1400,7 @@
     }
 
     .price-tag.free-price {
-      color: var(--accent-1);
+      color: var(--warm-gold);
     }
 
     .price-tag span {
@@ -1249,7 +1430,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 26px 28px;
+      padding: 28px;
       backdrop-filter: blur(18px);
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
@@ -1269,9 +1450,9 @@
       justify-content: space-between;
       align-items: center;
       padding: 11px 14px;
-      border-radius: 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(244, 241, 234, 0.025);
       color: var(--muted);
       font-size: 0.84rem;
       font-weight: 600;
@@ -1281,16 +1462,16 @@
     }
 
     .est-chip.selected {
-      border-color: var(--accent-1);
+      border-color: var(--warm-gold);
       color: var(--text);
-      background: rgba(0, 245, 212, 0.11);
+      background: rgba(224, 109, 83, 0.12);
     }
 
     .est-summary-panel {
-      padding: 20px;
+      padding: 22px;
       border-radius: 18px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(12, 11, 10, 0.52);
+      border: 1px solid var(--border);
       display: grid;
       gap: 12px;
     }
@@ -1336,15 +1517,15 @@
     .faq-item p {
       margin-top: 12px;
       color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.62;
+      font-size: 0.91rem;
+      line-height: 1.65;
     }
 
     .contact-banner {
-      background: linear-gradient(135deg, rgba(0, 245, 212, 0.14), rgba(123, 44, 191, 0.22), rgba(255, 42, 133, 0.14));
+      background: linear-gradient(135deg, rgba(224, 109, 83, 0.10), rgba(230, 199, 156, 0.08), rgba(184, 134, 85, 0.12));
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 44px 36px;
+      border-radius: 26px;
+      padding: 46px 36px;
       text-align: center;
       backdrop-filter: blur(22px);
     }
@@ -1353,7 +1534,7 @@
       color: var(--muted);
       max-width: 600px;
       margin: 14px auto 26px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .contact-links-row {
@@ -1375,7 +1556,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 4, 10, 0.84);
+      background: rgba(8, 7, 6, 0.86);
       backdrop-filter: blur(14px);
       z-index: 100;
       display: none;
@@ -1399,8 +1580,8 @@
       max-height: 90vh;
       overflow-y: auto;
       box-shadow:
-        0 30px 90px rgba(0, 0, 0, 0.75),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        0 30px 90px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(244, 241, 234, 0.12);
     }
 
     .modal-close {
@@ -1411,7 +1592,7 @@
       height: 34px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(244, 241, 234, 0.05);
       color: var(--text);
       cursor: pointer;
       font-size: 1.1rem;
@@ -1420,7 +1601,7 @@
     .ba-container {
       position: relative;
       height: 180px;
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
       margin: 18px 0;
       border: 1px solid var(--border);
@@ -1437,13 +1618,13 @@
     }
 
     .ba-after {
-      background: linear-gradient(135deg, var(--accent-2), #0f172a);
-      color: #fff;
+      background: linear-gradient(135deg, rgba(224, 109, 83, 0.35), #161412);
+      color: var(--text);
     }
 
     .ba-before {
-      background: #1e2230;
-      color: #9aa3c2;
+      background: #1f1e1c;
+      color: #9e998e;
       clip-path: inset(0 50% 0 0);
     }
 
@@ -1474,7 +1655,7 @@
       padding: 11px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(12, 11, 10, 0.55);
       color: var(--text);
       font-family: inherit;
       font-size: 0.92rem;
@@ -1482,7 +1663,7 @@
 
     .form-error {
       display: none;
-      color: #ff6b8b;
+      color: #e06d53;
       font-size: 0.8rem;
       margin-bottom: 10px;
     }
@@ -1492,9 +1673,9 @@
     }
 
     .brief-preview-box {
-      background: rgba(0, 0, 0, 0.42);
-      border: 1px dashed rgba(255, 255, 255, 0.18);
-      border-radius: 14px;
+      background: rgba(12, 11, 10, 0.62);
+      border: 1px dashed rgba(244, 241, 234, 0.16);
+      border-radius: 12px;
       padding: 14px;
       margin-bottom: 16px;
     }
@@ -1504,7 +1685,7 @@
       justify-content: space-between;
       align-items: center;
       font-size: 0.76rem;
-      color: var(--accent-1);
+      color: var(--warm-gold);
       font-weight: 600;
       margin-bottom: 8px;
       text-transform: uppercase;
@@ -1512,8 +1693,8 @@
     }
 
     .copy-mini-btn {
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(244, 241, 234, 0.16);
+      background: rgba(244, 241, 234, 0.05);
       color: var(--text);
       font-size: 0.72rem;
       padding: 3px 9px;
@@ -1522,7 +1703,7 @@
     }
 
     .copy-mini-btn:hover {
-      border-color: var(--accent-1);
+      border-color: var(--warm-gold);
     }
 
     .brief-preview-text {
@@ -1545,7 +1726,7 @@
       margin-top: 10px;
       text-align: center;
       font-size: 0.82rem;
-      color: var(--accent-1);
+      color: var(--warm-gold);
       font-weight: 600;
     }
 
@@ -1554,9 +1735,9 @@
     }
 
     .summary-sheet {
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(12, 11, 10, 0.55);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 18px;
       margin: 14px 0 20px;
       line-height: 1.65;
@@ -1571,7 +1752,7 @@
     }
 
     @media (max-width: 960px) {
-      .hero, .featured-showcase, .sandbox-grid, .about-grid, .testimonials-grid, .estimator-box, .faq-grid {
+      .hero, .works-dual-grid, .sandbox-grid, .about-grid, .testimonials-grid, .estimator-box, .faq-grid, .philosophy-grid {
         grid-template-columns: 1fr;
       }
       .process-card, .process-card.wide-accent, .process-card.narrow-accent {
@@ -1584,12 +1765,12 @@
         display: inline-flex;
       }
       .screenshot-box {
-        height: 220px;
+        height: 200px;
       }
     }
 
     @media (max-width: 560px) {
-      .packages-grid, .form-row-2, .send-channels-grid, .est-options {
+      .packages-grid, .form-row-2, .send-channels-grid, .est-options, .hayot-pillars-mini {
         grid-template-columns: 1fr;
       }
       .stack-grid {
@@ -1598,7 +1779,8 @@
     }
   </style>
 </head>
-<body data-theme="aurora">
+<body data-theme="atelier">
+  <div class="cursor-aura" id="cursor-aura"></div>
   <div class="scroll-progress" id="scroll-progress"></div>
   <canvas id="bg-canvas"></canvas>
   <div class="perspective-floor"></div>
@@ -1621,9 +1803,9 @@
 
       <div class="controls-group">
         <div class="pill-switch" aria-label="3D Color Modes">
-          <button class="pill-btn active" data-mode="aurora">Aurora</button>
-          <button class="pill-btn" data-mode="solar">Solar</button>
-          <button class="pill-btn" data-mode="emerald">Emerald</button>
+          <button class="pill-btn active" data-mode="atelier">Atelier</button>
+          <button class="pill-btn" data-mode="bronze">Bronze</button>
+          <button class="pill-btn" data-mode="sage">Sage</button>
         </div>
 
         <div class="pill-switch" aria-label="Language Switcher">
@@ -1649,7 +1831,7 @@
 
   <main class="wrapper">
     <!-- Hero Section -->
-    <section class="hero" data-stage="hero">
+    <section class="hero reveal-up in-view" data-stage="hero">
       <div>
         <div class="badge-row">
           <div class="badge">
@@ -1661,10 +1843,10 @@
 
         <h1>
           <span data-i18n="hero_title_1">Need design?</span><br />
-          <span class="gradient-text" data-i18n="hero_title_2">I am a designer for you.</span>
+          <span class="gradient-text human-serif" data-i18n="hero_title_2">I am a designer for you.</span>
         </h1>
         <p class="hero-sub" data-i18n="hero_sub">
-          I'm Azizbek Ismailov — a 15-year-old web & UI designer studying at IT Digital College in Urgench. I craft interactive, colorful 3D websites and clean digital products that stand out.
+          I'm Azizbek Ismailov — a 15-year-old web & UI designer studying at IT Digital College in Urgench. I craft interactive, tactile 3D websites and clean digital products that feel human, warm, and unforgettable.
         </p>
 
         <div class="hero-actions">
@@ -1706,6 +1888,10 @@
           <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.35rem;">Azizbek Ismailov</h3>
           <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;" data-i18n="card_role">Web Designer & Front-End Creator</p>
 
+          <div class="human-note" data-i18n="human_greeting">
+            "Good design isn't just pixels — it's how a visitor feels in the first 3 seconds on your page."
+          </div>
+
           <ul class="profile-meta">
             <li>
               <span data-i18n="meta_age_lbl">Age</span>
@@ -1725,7 +1911,7 @@
             </li>
             <li>
               <span data-i18n="meta_style_lbl">Specialty</span>
-              <span data-i18n="meta_style_val">3D Motion & Modern UI</span>
+              <span data-i18n="meta_style_val">3D Motion & Human UI</span>
             </li>
           </ul>
 
@@ -1740,24 +1926,24 @@
   <!-- Infinite Marquee -->
   <div class="ticker-wrap">
     <div class="ticker-track">
-      <span>UI / UX Design</span>
+      <span>Human-Centered UI</span>
       <span>Interactive 3D Web</span>
       <span>Landing Pages</span>
-      <span>Modern Typography</span>
+      <span>Editorial Typography</span>
       <span>Responsive Front-End</span>
       <span>Brand Visuals</span>
-      <span>UI / UX Design</span>
+      <span>Human-Centered UI</span>
       <span>Interactive 3D Web</span>
       <span>Landing Pages</span>
-      <span>Modern Typography</span>
+      <span>Editorial Typography</span>
       <span>Responsive Front-End</span>
       <span>Brand Visuals</span>
     </div>
   </div>
 
   <main class="wrapper">
-    <!-- Featured Project Section: AzCodeLab -->
-    <section id="projects" data-stage="projects">
+    <!-- Featured Works Section: Side-by-Side Showcase -->
+    <section id="projects" class="reveal-up" data-stage="projects">
       <div class="section-head">
         <div>
           <div class="eyebrow" data-i18n="work_eyebrow">Featured Work</div>
@@ -1767,92 +1953,272 @@
         <div class="filter-pills" aria-label="Project Focus Filter">
           <button class="filter-pill active" data-focus="all" data-i18n="flt_all">Full Overview</button>
           <button class="filter-pill" data-focus="ui" data-i18n="flt_ui">Dark Mode UI</button>
-          <button class="filter-pill" data-focus="interactive" data-i18n="flt_int">Coding Tracks</button>
+          <button class="filter-pill" data-focus="interactive" data-i18n="flt_int">Coding & Tools</button>
         </div>
       </div>
 
-      <article class="featured-showcase tilt-surface">
-        <div class="showcase-left">
-          <div class="browser-frame">
-            <div class="browser-bar">
-              <div class="browser-dots"><i></i><i></i><i></i></div>
-              <span class="mono-tag">azcodelab.netlify.app</span>
-              <span class="preview-tag" style="padding:2px 8px;font-size:0.68rem;" data-i18n="p1_tag">Code & UI Hub</span>
-            </div>
-            <div class="screenshot-box">
-              <img
-                src="azizbek.png"
-                alt="AzCodeLab website screenshot showing developer banner and coding path"
-                loading="lazy"
-                onerror="this.style.display='none'; document.getElementById('azcode-fallback').classList.add('visible');"
-              />
-              <div class="screenshot-fallback" id="azcode-fallback">
-                <span class="badge" style="margin-bottom:10px;">azcodelab.netlify.app</span>
-                <h4 style="font-family:'Space Grotesk',sans-serif;font-size:1.35rem;margin-bottom:6px;">AzCodeLab</h4>
-                <p style="color:var(--muted);font-size:0.84rem;max-width:320px;">HTML • CSS • JavaScript • C++ Developer Hub</p>
+      <div class="works-dual-grid">
+        <!-- Panel 1: AzCodeLab -->
+        <article class="work-panel tilt-surface">
+          <div class="depth-layer" style="display:flex;flex-direction:column;gap:16px;height:100%;">
+            <div class="browser-frame">
+              <div class="browser-bar">
+                <div class="browser-dots"><i></i><i></i><i></i></div>
+                <span class="mono-tag">azcodelab.netlify.app</span>
+                <span class="preview-tag" style="padding:2px 8px;font-size:0.68rem;" data-i18n="p1_tag">Code & UI Hub</span>
+              </div>
+              <div class="screenshot-box">
+                <img
+                  src="azizbek.png"
+                  alt="AzCodeLab website preview"
+                  loading="lazy"
+                  onerror="this.style.display='none'; document.getElementById('azcode-fallback').classList.add('visible');"
+                />
+                <div class="screenshot-fallback" id="azcode-fallback">
+                  <span class="badge" style="margin-bottom:8px;">azcodelab.netlify.app</span>
+                  <h4 style="font-family:'Space Grotesk',sans-serif;font-size:1.25rem;margin-bottom:4px;">AzCodeLab</h4>
+                  <p style="color:var(--muted);font-size:0.8rem;">HTML • CSS • JavaScript • C++ Hub</p>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="lab-widget">
-            <div class="lab-widget-top">
-              <span class="lab-widget-title" data-i18n="widget_title">AzCodeLab Learning Tracks</span>
-              <div class="track-selector" id="azcode-track-btns">
-                <button type="button" class="track-btn active" data-track="web">HTML / CSS / JS</button>
-                <button type="button" class="track-btn" data-track="cpp">C++ Logic</button>
-                <button type="button" class="track-btn" data-track="ui">Dark UI</button>
+            <div>
+              <div class="eyebrow" data-i18n="p1_badge">Flagship Live Project</div>
+              <h3 class="project-title">AzCodeLab</h3>
+              <p class="project-desc" id="project-dynamic-desc" data-i18n="p1_desc">
+                A personal coding and web laboratory built for learning and showcasing HTML, CSS, JavaScript, and C++ projects with a bold dark-mode interface and structured developer roadmap.
+              </p>
+
+              <ul class="feature-highlights">
+                <li data-i18n="p1_hl1">Structured learning paths across HTML, CSS, JavaScript, and C++</li>
+                <li data-i18n="p1_hl2">Bold dark-mode interface with crisp typography and visual contrast</li>
+                <li data-i18n="p1_hl3">Fast, mobile-friendly responsive layout deployed on Netlify</li>
+              </ul>
+            </div>
+
+            <div class="lab-widget">
+              <div class="lab-widget-top">
+                <span class="lab-widget-title" data-i18n="widget_title">AzCodeLab Learning Tracks</span>
+                <div class="track-selector" id="azcode-track-btns">
+                  <button type="button" class="track-btn active" data-track="web">HTML / CSS / JS</button>
+                  <button type="button" class="track-btn" data-track="cpp">C++ Logic</button>
+                  <button type="button" class="track-btn" data-track="ui">Dark UI</button>
+                </div>
+              </div>
+              <p class="process-desc" id="azcode-track-detail" data-i18n="trk_web">
+                Interactive front-end layouts, responsive components, and clean browser-first experiments.
+              </p>
+              <div class="stack-grid">
+                <div class="stack-cell">
+                  <div class="stack-code">HTML5</div>
+                  <div class="stack-role" data-i18n="stk_1">Structure</div>
+                </div>
+                <div class="stack-cell">
+                  <div class="stack-code">CSS3</div>
+                  <div class="stack-role" data-i18n="stk_2">Modern UI</div>
+                </div>
+                <div class="stack-cell">
+                  <div class="stack-code">JS</div>
+                  <div class="stack-role" data-i18n="stk_3">Interactivity</div>
+                </div>
+                <div class="stack-cell">
+                  <div class="stack-code">C++</div>
+                  <div class="stack-role" data-i18n="stk_4">Algorithms</div>
+                </div>
               </div>
             </div>
-            <p class="process-desc" id="azcode-track-detail" data-i18n="trk_web">
-              Interactive front-end layouts, responsive components, and clean browser-first experiments.
-            </p>
-            <div class="stack-grid">
-              <div class="stack-cell">
-                <div class="stack-code">HTML5</div>
-                <div class="stack-role" data-i18n="stk_1">Structure</div>
-              </div>
-              <div class="stack-cell">
-                <div class="stack-code">CSS3</div>
-                <div class="stack-role" data-i18n="stk_2">Modern UI</div>
-              </div>
-              <div class="stack-cell">
-                <div class="stack-code">JS</div>
-                <div class="stack-role" data-i18n="stk_3">Interactivity</div>
-              </div>
-              <div class="stack-cell">
-                <div class="stack-code">C++</div>
-                <div class="stack-role" data-i18n="stk_4">Algorithms</div>
-              </div>
+
+            <div class="tech-tags">
+              <span>HTML / CSS / JS</span>
+              <span>C++ & Code Path</span>
+              <span>Dark Mode UI</span>
+              <span>Netlify</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://azcodelab.netlify.app" target="_blank" rel="noopener" class="btn-primary magnetic-btn" data-i18n="btn_visit">Visit Live ↗</a>
+              <button class="btn-secondary" onclick="openCaseModal()" data-i18n="btn_case">Case Study</button>
             </div>
           </div>
+        </article>
+
+        <!-- Panel 2: Hayot Yo'ldoshi / Yo'ldosh -->
+        <article class="work-panel hayot-panel tilt-surface">
+          <div class="depth-layer" style="display:flex;flex-direction:column;gap:16px;height:100%;">
+            <div class="browser-frame">
+              <div class="browser-bar">
+                <div class="browser-dots"><i></i><i></i><i></i></div>
+                <span class="mono-tag">hayot-yoldoshi.netlify.app</span>
+                <span class="preview-tag" style="padding:2px 8px;font-size:0.68rem;" data-i18n="p2_tag">Citizen & State Guide</span>
+              </div>
+              <div class="screenshot-box">
+                <img
+                  src="hayot-yoldoshi.png"
+                  alt="Hayot Yo'ldoshi — Yo'ldosh citizen guidance and state services platform preview"
+                  loading="lazy"
+                  onerror="this.style.display='none'; document.getElementById('hayot-fallback').classList.add('visible');"
+                />
+                <div class="screenshot-fallback" id="hayot-fallback">
+                  <span class="badge" style="margin-bottom:8px;">hayot-yoldoshi.netlify.app</span>
+                  <h4 style="font-family:'Space Grotesk',sans-serif;font-size:1.25rem;margin-bottom:4px;">Hayot Yo'ldoshi (Yo'ldosh)</h4>
+                  <p style="color:var(--muted);font-size:0.8rem;max-width:300px;" data-i18n="p2_fb_sub">O'zbekiston fuqarolari yo'l-yo'riq va davlat xizmatlari platformasi</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="eyebrow" data-i18n="p2_badge">Citizen Guide & Tools Platform</div>
+              <h3 class="project-title">Hayot Yo'ldoshi <span class="human-serif" style="font-size:1rem;color:var(--warm-gold);">/ Yo'ldosh</span></h3>
+              <p class="project-desc" id="project-hayot-desc" data-i18n="p2_desc">
+                O'zbekiston fuqarolari yo'l-yo'riq va davlat xizmatlari platformasi: guides citizens across 9 life/career paths in all 14 regions with a 3-question career & job matcher, 4-step roadmap & document checklist, 2026 salary & tax calculator, free official hotlines, AI advisor, and community Q&A.
+              </p>
+
+              <ul class="feature-highlights">
+                <li data-i18n="p2_hl1">9 life & career paths across all 14 regions + 3-question career & job selection matcher</li>
+                <li data-i18n="p2_hl2">4-step interactive roadmap & document checklist + 2026 salary & tax calculator (12% JShODS, 7.5% IT Park resident, 0% self-employed, 4% YaTT, 0.1% INPS)</li>
+                <li data-i18n="p2_hl3">Free official hotlines (1148 Soliq, 1198 Davlat xizmatlari, 1093 Yoshlar, 1176 Mehnat), AI advisor & community Q&A board</li>
+              </ul>
+            </div>
+
+            <div class="lab-widget">
+              <div class="lab-widget-top">
+                <span class="lab-widget-title" data-i18n="p2_widget_title">Platform Capabilities & 2026 Tax Rules</span>
+                <span class="mono-tag" style="color:var(--accent-1);">14 REGIONS • 9 PATHS</span>
+              </div>
+              <p class="process-desc" data-i18n="p2_widget_desc">
+                Step-by-step guidance without confusion — pairing document checklists and tax rates with direct citizen support.
+              </p>
+              <div class="hayot-pillars-mini">
+                <div class="hayot-mini-chip">
+                  <strong data-i18n="hy_c1_t">Roadmap & Matcher</strong>
+                  <span data-i18n="hy_c1_d">3-Q career matcher, 4-step guide & doc checklist</span>
+                </div>
+                <div class="hayot-mini-chip">
+                  <strong data-i18n="hy_c2_t">2026 Tax & Salary</strong>
+                  <span data-i18n="hy_c2_d">12% JShODS, 7.5% IT Park, 0% self-emp, 4% YaTT, 0.1% INPS</span>
+                </div>
+                <div class="hayot-mini-chip">
+                  <strong data-i18n="hy_c3_t">Free Hotlines</strong>
+                  <span class="mono-tag">1148 • 1198 • 1093 • 1176</span>
+                </div>
+                <div class="hayot-mini-chip">
+                  <strong data-i18n="hy_c4_t">AI & Community Q&A</strong>
+                  <span data-i18n="hy_c4_d">AI advisor + real-user Q&A board</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tech-tags">
+              <span>14 Regions & 9 Paths</span>
+              <span>2026 Tax Calc</span>
+              <span>Hotlines 1148/1198/1093/1176</span>
+              <span>AI & Q&A</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://hayot-yoldoshi.netlify.app/" target="_blank" rel="noopener" class="btn-primary magnetic-btn" data-i18n="p2_btn_visit">Visit Hayot Yo'ldoshi ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Panel 3: Explore Dunya -->
+        <article class="work-panel tilt-surface">
+          <div class="depth-layer" style="display:flex;flex-direction:column;gap:16px;height:100%;">
+            <div class="browser-frame">
+              <div class="browser-bar">
+                <div class="browser-dots"><i></i><i></i><i></i></div>
+                <span class="mono-tag">explore-dunya.netlify.app</span>
+                <span class="preview-tag" style="padding:2px 8px;font-size:0.68rem;">World Info & Discovery</span>
+              </div>
+              <div class="screenshot-box">
+                <img
+                  src="explore-dunya.png"
+                  alt="Explore Dunya world information and discovery website preview"
+                  loading="lazy"
+                  onerror="this.style.display='none'; document.getElementById('dunya-fallback').classList.add('visible');"
+                />
+                <div class="screenshot-fallback" id="dunya-fallback">
+                  <span class="badge" style="margin-bottom:8px;">explore-dunya.netlify.app</span>
+                  <h4 style="font-family:'Space Grotesk',sans-serif;font-size:1.25rem;margin-bottom:4px;">Explore Dunya</h4>
+                  <p style="color:var(--muted);font-size:0.8rem;max-width:280px;">Searching world information & finding interesting facts around the globe</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="eyebrow">World Discovery & Facts</div>
+              <h3 class="project-title">Explore Dunya</h3>
+              <p class="project-desc">
+                Built for searching world information and finding interesting facts, cultures, places, and curiosities across the globe in one clean place.
+              </p>
+
+              <ul class="feature-highlights">
+                <li>Quickly search and browse interesting world information and global facts</li>
+                <li>Discover cultures, destinations, traditions, and surprising stories</li>
+                <li>Designed for curious explorers looking for engaging knowledge</li>
+              </ul>
+            </div>
+
+            <div class="lab-widget">
+              <div class="lab-widget-top">
+                <span class="lab-widget-title">World Info & Discovery</span>
+                <span class="mono-tag" style="color:var(--accent-1);">GLOBAL FACTS</span>
+              </div>
+              <p class="process-desc">
+                Search world information and uncover interesting facts from different countries and regions.
+              </p>
+              <div class="hayot-pillars-mini">
+                <div class="hayot-mini-chip">
+                  <strong>World Search</strong>
+                  <span>Look up global info & topics</span>
+                </div>
+                <div class="hayot-mini-chip">
+                  <strong>Interesting Facts</strong>
+                  <span>Surprising & memorable discoveries</span>
+                </div>
+                <div class="hayot-mini-chip">
+                  <strong>Cultures & Places</strong>
+                  <span>Stories across regions</span>
+                </div>
+                <div class="hayot-mini-chip">
+                  <strong>Curiosity Feed</strong>
+                  <span>Easy everyday exploration</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tech-tags">
+              <span>World Info Search</span>
+              <span>Interesting Facts</span>
+              <span>Global Discovery</span>
+              <span>Netlify</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://explore-dunya.netlify.app" target="_blank" rel="noopener" class="btn-primary magnetic-btn">Visit Explore Dunya ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Premium Craftsmanship Pillars -->
+      <div class="philosophy-grid">
+        <div class="pillar-card tilt-surface">
+          <div class="pillar-icon">✦</div>
+          <h3 class="process-title" data-i18n="pil1_t">Human Rhythm & Flow</h3>
+          <p class="process-desc" data-i18n="pil1_d">Comfortable spacing, readable contrast, and natural scroll pacing so visitors never feel overwhelmed.</p>
         </div>
-
-        <div class="depth-layer">
-          <div class="eyebrow" data-i18n="p1_badge">Flagship Live Project</div>
-          <h3 class="project-title">AzCodeLab</h3>
-          <p class="project-desc" id="project-dynamic-desc" data-i18n="p1_desc">
-            A personal coding and web laboratory built for learning and showcasing HTML, CSS, JavaScript, and C++ projects with a bold dark-mode interface and structured developer roadmap.
-          </p>
-
-          <ul class="feature-highlights">
-            <li data-i18n="p1_hl1">Structured learning paths across HTML, CSS, JavaScript, and C++</li>
-            <li data-i18n="p1_hl2">Bold dark-mode interface with crisp typography and visual contrast</li>
-            <li data-i18n="p1_hl3">Fast, mobile-friendly responsive layout deployed on Netlify</li>
-          </ul>
-
-          <div class="tech-tags">
-            <span>HTML / CSS / JS</span>
-            <span>C++ & Code Path</span>
-            <span>Dark Mode UI</span>
-            <span>Netlify</span>
-          </div>
-
-          <div class="project-actions">
-            <a href="https://azcodelab.netlify.app" target="_blank" rel="noopener" class="btn-primary magnetic-btn" data-i18n="btn_visit">Visit Live ↗</a>
-            <button class="btn-secondary" onclick="openCaseModal()" data-i18n="btn_case">Case Study</button>
-          </div>
+        <div class="pillar-card tilt-surface">
+          <div class="pillar-icon">◈</div>
+          <h3 class="process-title" data-i18n="pil2_t">Tactile 3D Depth</h3>
+          <p class="process-desc" data-i18n="pil2_d">Smooth WebGL spatial geometry paired with sculpted obsidian cards that respond gently to cursor movement.</p>
         </div>
-      </article>
+        <div class="pillar-card tilt-surface">
+          <div class="pillar-icon">⚡</div>
+          <h3 class="process-title" data-i18n="pil3_t">Clean, Fast Code</h3>
+          <p class="process-desc" data-i18n="pil3_d">Lightweight, mobile-ready front-end builds engineered for quick load times and real-world clarity.</p>
+        </div>
+      </div>
 
       <!-- On-Page Interactive Before / After Transformation Card -->
       <div class="transform-showcase tilt-surface">
@@ -1861,13 +2227,13 @@
             <div class="eyebrow" data-i18n="ba_inline_eyebrow">Visual Upgrade</div>
             <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.3rem;" data-i18n="ba_inline_title">Drag Slider: Plain Template vs. Custom 3D UI</h3>
           </div>
-          <span class="mono-tag" style="color:var(--accent-1);" id="inline-ba-pct">50% / 50%</span>
+          <span class="mono-tag" style="color:var(--warm-gold);" id="inline-ba-pct">50% / 50%</span>
         </div>
 
         <div class="inline-ba-box">
           <div class="inline-ba-after">
             <strong style="font-size:1.1rem;" data-i18n="ba_after_h">After: Custom Dark-Mode Developer & 3D UI</strong>
-            <span style="font-size:0.88rem;opacity:0.92;margin-top:6px;" data-i18n="ba_after_p">Bold hero banner, glassmorphic depth, structured roadmap & high-contrast cards.</span>
+            <span style="font-size:0.88rem;opacity:0.92;margin-top:6px;" data-i18n="ba_after_p">Bold hero banner, tactile surface depth, structured roadmap & high-contrast cards.</span>
           </div>
           <div class="inline-ba-before" id="inline-ba-before">
             <strong style="font-size:1.1rem;" data-i18n="ba_before_h">Before: Plain Static Notes</strong>
@@ -1879,7 +2245,7 @@
     </section>
 
     <!-- Bento Working Process Timeline -->
-    <section id="process" data-stage="process">
+    <section id="process" class="reveal-up" data-stage="process">
       <div class="section-head">
         <div>
           <div class="eyebrow" data-i18n="proc_eyebrow">How We Work</div>
@@ -1909,7 +2275,7 @@
             </div>
             <h3 class="process-title" data-i18n="st2_title">3D & UI Concept</h3>
             <p class="process-desc" data-i18n="st2_desc">
-              I craft a custom visual layout with modern typography, glassmorphic cards, and interactive 3D motion.
+              I craft a custom visual layout with modern typography, tactile obsidian cards, and interactive 3D motion.
             </p>
           </div>
         </div>
@@ -1943,7 +2309,7 @@
     </section>
 
     <!-- Live 3D & UI Sandbox -->
-    <section id="sandbox" data-stage="sandbox">
+    <section id="sandbox" class="reveal-up" data-stage="sandbox">
       <div class="section-head">
         <div>
           <div class="eyebrow" data-i18n="lab_eyebrow">Interactive Playground</div>
@@ -1966,8 +2332,8 @@
             <input type="range" id="ctrl-speed" min="0" max="4" step="0.1" value="1">
           </div>
           <div class="control-row">
-            <label><span data-i18n="ctrl_wire">Wireframe Glow</span> <span id="val-wire" class="mono-tag">45%</span></label>
-            <input type="range" id="ctrl-wire" min="0.05" max="1" step="0.05" value="0.45">
+            <label><span data-i18n="ctrl_wire">Wireframe Glow</span> <span id="val-wire" class="mono-tag">24%</span></label>
+            <input type="range" id="ctrl-wire" min="0.05" max="0.85" step="0.05" value="0.24">
           </div>
           <div class="control-row">
             <label><span data-i18n="ctrl_orbit">Satellite Orbit Radius</span> <span id="val-orbit" class="mono-tag">3.4m</span></label>
@@ -1986,24 +2352,28 @@
           </div>
           <div class="sandbox-preview-title" id="stage-heading">Your Next Big Brand</div>
           <p style="color:var(--muted);font-size:0.9rem;" data-i18n="stage_sub">
-            Switch Aurora, Solar, or Emerald modes in the top bar while morphing the 3D geometry live in the background.
+            Switch Atelier, Bronze, or Sage modes in the top bar while morphing the 3D geometry live in the background.
           </p>
         </div>
       </div>
     </section>
 
     <!-- About & Testimonials -->
-    <section id="about">
+    <section id="about" class="reveal-up">
       <div class="about-grid">
         <div class="glass-box tilt-surface">
           <div class="eyebrow" data-i18n="about_eyebrow">Who I Am</div>
           <h2 style="margin-bottom:14px;" data-i18n="about_title">Young Designer Building Bold Digital Experiences</h2>
-          <p style="color:var(--muted);line-height:1.7;margin-bottom:14px;" data-i18n="about_p1">
+          <p style="color:var(--muted);line-height:1.72;margin-bottom:14px;" data-i18n="about_p1">
             I'm Azizbek Ismailov, 15 years old, currently studying at IT Digital College in Urgench. My goal is simple: if you need design that feels memorable, fast, and visually rich, I build it for you.
           </p>
-          <p style="color:var(--muted);line-height:1.7;" data-i18n="about_p2">
-            From developer spaces like AzCodeLab to interactive 3D web experiences, I combine clean UI layouts with modern spatial motion.
+          <p style="color:var(--muted);line-height:1.72;" data-i18n="about_p2">
+            From developer and citizen platforms like AzCodeLab and Hayot Yo'ldoshi to interactive 3D web experiences, I combine clean UI layouts with modern spatial motion and human warmth.
           </p>
+          <div class="signature-line">
+            <span class="signature-script">Azizbek Ismailov</span>
+            <span class="mono-tag" style="color:var(--muted);">Urgench, Uzbekistan</span>
+          </div>
         </div>
 
         <div class="glass-box tilt-surface">
@@ -2011,7 +2381,7 @@
           <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.45rem;margin-bottom:16px;" data-i18n="skills_title">Core Design Capabilities</h3>
           <ul class="package-list" style="margin:0;">
             <li data-i18n="sk_1">Custom Landing Pages & Personal Portfolios</li>
-            <li data-i18n="sk_2">Interactive 3D Backgrounds & Colorful UI Modes</li>
+            <li data-i18n="sk_2">Interactive 3D Backgrounds & Editorial UI Modes</li>
             <li data-i18n="sk_3">Responsive Mobile-First Web Design</li>
             <li data-i18n="sk_4">Website Redesigns & Visual Polish</li>
           </ul>
@@ -2019,7 +2389,7 @@
       </div>
     </section>
 
-    <section id="testimonials">
+    <section id="testimonials" class="reveal-up">
       <div class="section-head">
         <div>
           <div class="eyebrow" data-i18n="rev_eyebrow">Feedback & Trust</div>
@@ -2032,9 +2402,12 @@
           <p class="quote-text" data-i18n="q1_text">
             "AzCodeLab looks clean, sharp, and focused. Great attention to color contrast, typography, and structured coding sections."
           </p>
-          <div>
-            <div class="quote-author" data-i18n="q1_auth">Timur S.</div>
-            <div class="quote-role" data-i18n="q1_role">Student Developer • AzCodeLab Visitor</div>
+          <div class="quote-author-row">
+            <div class="quote-avatar">TS</div>
+            <div>
+              <div class="quote-author" data-i18n="q1_auth">Timur S.</div>
+              <div class="quote-role" data-i18n="q1_role">Student Developer • AzCodeLab Visitor</div>
+            </div>
           </div>
         </div>
 
@@ -2042,9 +2415,12 @@
           <p class="quote-text" data-i18n="q2_text">
             "Azizbek brings strong visual energy and modern UI ideas at IT Digital College. His dark-mode layouts and interactive cards stand out right away."
           </p>
-          <div>
-            <div class="quote-author" data-i18n="q2_auth">Madina K.</div>
-            <div class="quote-role" data-i18n="q2_role">Peer & Collaborator • Urgench</div>
+          <div class="quote-author-row">
+            <div class="quote-avatar">MK</div>
+            <div>
+              <div class="quote-author" data-i18n="q2_auth">Madina K.</div>
+              <div class="quote-role" data-i18n="q2_role">Peer & Collaborator • Urgench</div>
+            </div>
           </div>
         </div>
 
@@ -2052,16 +2428,19 @@
           <p class="quote-text" data-i18n="q3_text">
             "Clean typography, structured roadmaps, and smooth 3D visuals — every section feels thoughtfully designed and fast to use."
           </p>
-          <div>
-            <div class="quote-author" data-i18n="q3_auth">Javohir R.</div>
-            <div class="quote-role" data-i18n="q3_role">Early Tester • Urgench</div>
+          <div class="quote-author-row">
+            <div class="quote-avatar">JR</div>
+            <div>
+              <div class="quote-author" data-i18n="q3_auth">Javohir R.</div>
+              <div class="quote-role" data-i18n="q3_role">Early Tester • Urgench</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Packages + Interactive Project Estimator -->
-    <section id="packages" data-stage="packages">
+    <section id="packages" class="reveal-up" data-stage="packages">
       <div class="section-head">
         <div>
           <div class="eyebrow" data-i18n="pkg_eyebrow">Work With Me</div>
@@ -2100,7 +2479,7 @@
 
         <div class="package-card featured tilt-surface">
           <div>
-            <span class="preview-tag" style="background:var(--accent-1);color:#05060b;" data-i18n="pop_badge">Popular</span>
+            <span class="preview-tag" style="background:var(--accent-1);color:#0c0b0a;border:none;" data-i18n="pop_badge">Popular</span>
             <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.25rem;margin-top:14px;" data-i18n="pkg2_t">3D Interactive Experience</h3>
             <div class="price-tag">$120+ <span data-i18n="from_lbl">starting</span></div>
             <ul class="package-list">
@@ -2157,7 +2536,7 @@
         <div class="est-summary-panel depth-layer">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span style="color:var(--muted);font-size:0.85rem;" data-i18n="est_total_lbl">Estimated Total</span>
-            <span class="mono-tag" style="color:var(--accent-1);" id="est-days">~4 Days</span>
+            <span class="mono-tag" style="color:var(--warm-gold);" id="est-days">~4 Days</span>
           </div>
           <div style="font-family:'Space Grotesk',sans-serif;font-size:2.1rem;font-weight:700;" id="est-total">$120</div>
           <button type="button" class="btn-primary magnetic-btn" style="justify-content:center;" id="est-book-btn" data-i18n="est_cta">
@@ -2168,7 +2547,7 @@
     </section>
 
     <!-- FAQ Accordion Section -->
-    <section id="faq">
+    <section id="faq" class="reveal-up">
       <div class="section-head">
         <div>
           <div class="eyebrow" data-i18n="faq_eyebrow">Common Questions</div>
@@ -2200,7 +2579,7 @@
     </section>
 
     <!-- Contact CTA -->
-    <section id="contact">
+    <section id="contact" class="reveal-up">
       <div class="contact-banner tilt-surface">
         <div class="eyebrow" data-i18n="cnt_eyebrow">Let's Create</div>
         <h2 data-i18n="cnt_title">Ready to Upgrade Your Design?</h2>
@@ -2242,7 +2621,7 @@
       <div class="ba-container">
         <div class="ba-after">
           <strong style="font-size:1rem;" data-i18n="ba_after_h">After: Custom Dark-Mode Developer & 3D UI</strong>
-          <span style="font-size:0.84rem;opacity:0.9;margin-top:4px;" data-i18n="ba_after_p">Bold hero banner, glassmorphic depth, structured roadmap & high-contrast cards.</span>
+          <span style="font-size:0.84rem;opacity:0.9;margin-top:4px;" data-i18n="ba_after_p">Bold hero banner, tactile surface depth, structured roadmap & high-contrast cards.</span>
         </div>
         <div class="ba-before" id="ba-before-layer">
           <strong style="font-size:1rem;" data-i18n="ba_before_h">Before: Plain Static Notes</strong>
@@ -2331,7 +2710,7 @@
         <p><strong style="color:var(--text);">Name:</strong> Azizbek Ismailov (Age 15)</p>
         <p><strong style="color:var(--text);">Education:</strong> IT Digital College in Urgench</p>
         <p><strong style="color:var(--text);">Role:</strong> Web & UI Designer • 3D Interactive Interfaces</p>
-        <p><strong style="color:var(--text);">Live Website:</strong> azcodelab.netlify.app</p>
+        <p><strong style="color:var(--text);">Live Works:</strong> azcodelab.netlify.app • hayot-yoldoshi.netlify.app</p>
         <p><strong style="color:var(--text);">Packages:</strong> Beginner Starter (Free), Landing & Portfolio UI ($50+), 3D Interactive Experience ($120+), Web App & Redesign ($180+)</p>
         <p><strong style="color:var(--text);">Contact:</strong> Instagram & Telegram @kaxramonovich__001</p>
       </div>
@@ -2359,7 +2738,7 @@
         hero_badge: "Available for Design & Web Projects",
         hero_title_1: "Need design?",
         hero_title_2: "I am a designer for you.",
-        hero_sub: "I'm Azizbek Ismailov — a 15-year-old web & UI designer studying at IT Digital College in Urgench. I craft interactive, colorful 3D websites and clean digital products that stand out.",
+        hero_sub: "I'm Azizbek Ismailov — a 15-year-old web & UI designer studying at IT Digital College in Urgench. I craft interactive, tactile 3D websites and clean digital products that feel human, warm, and unforgettable.",
         cta_hire: "Start a Project ↗",
         cta_tg: "Telegram ✈",
         cta_profile: "Profile Summary",
@@ -2370,18 +2749,19 @@
         stat_college: "IT Digital College",
         card_status: "Open for Clients",
         card_role: "Web Designer & Front-End Creator",
+        human_greeting: "\"Good design isn't just pixels — it's how a visitor feels in the first 3 seconds on your page.\"",
         meta_age_lbl: "Age",
         meta_study_lbl: "Education",
         meta_inst_lbl: "Instagram",
         meta_tg_lbl: "Telegram",
         meta_style_lbl: "Specialty",
-        meta_style_val: "3D Motion & Modern UI",
+        meta_style_val: "3D Motion & Human UI",
         btn_pulse: "Pulse 3D Scene ✨",
         work_eyebrow: "Featured Work",
         work_title: "Website I Built Myself",
         flt_all: "Full Overview",
         flt_ui: "Dark Mode UI",
-        flt_int: "Coding Tracks",
+        flt_int: "Coding & Tools",
         widget_title: "AzCodeLab Learning Tracks",
         trk_web: "Interactive front-end layouts, responsive components, and clean browser-first experiments.",
         trk_cpp: "Core algorithmic thinking, structured problem solving, and foundational C++ exercises.",
@@ -2400,10 +2780,35 @@
         p1_hl3: "Fast, mobile-friendly responsive layout deployed on Netlify",
         btn_visit: "Visit Live ↗",
         btn_case: "Case Study",
+        p2_badge: "Citizen Guide & Tools Platform",
+        p2_tag: "Citizen & State Guide",
+        p2_fb_sub: "O'zbekiston fuqarolari yo'l-yo'riq va davlat xizmatlari platformasi",
+        p2_widget_title: "Platform Capabilities & 2026 Tax Rules",
+        p2_widget_desc: "Step-by-step guidance without confusion — pairing document checklists and tax rates with direct citizen support.",
+        p2_desc: "O'zbekiston fuqarolari yo'l-yo'riq va davlat xizmatlari platformasi: guides citizens across 9 life/career paths in all 14 regions with a 3-question career & job matcher, 4-step roadmap & document checklist, 2026 salary & tax calculator, free official hotlines, AI advisor, and community Q&A.",
+        p2_desc_ui: "Structured multi-section layout across 14 regions and 9 life/career paths, clear official hotline directory (1148, 1198, 1093, 1176), and real-user Q&A.",
+        p2_desc_int: "Interactive 3-question career & job matcher, 4-step roadmap & document checklist, 2026 salary & tax calculator (12% JShODS, 7.5% IT Park resident, 0% self-employed, 4% YaTT, 0.1% INPS), and AI advisor.",
+        p2_hl1: "9 life & career paths across all 14 regions + 3-question career & job selection matcher",
+        p2_hl2: "4-step interactive roadmap & document checklist + 2026 salary & tax calculator (12% JShODS, 7.5% IT Park resident, 0% self-employed, 4% YaTT, 0.1% INPS)",
+        p2_hl3: "Free official hotlines (1148 Soliq, 1198 Davlat xizmatlari, 1093 Yoshlar, 1176 Mehnat), AI advisor & community Q&A board",
+        hy_c1_t: "Roadmap & Matcher",
+        hy_c1_d: "3-Q career matcher, 4-step guide & doc checklist",
+        hy_c2_t: "2026 Tax & Salary",
+        hy_c2_d: "12% JShODS, 7.5% IT Park, 0% self-emp, 4% YaTT, 0.1% INPS",
+        hy_c3_t: "Free Hotlines",
+        hy_c4_t: "AI & Community Q&A",
+        hy_c4_d: "AI advisor + real-user Q&A board",
+        p2_btn_visit: "Visit Hayot Yo'ldoshi ↗",
+        pil1_t: "Human Rhythm & Flow",
+        pil1_d: "Comfortable spacing, readable contrast, and natural scroll pacing so visitors never feel overwhelmed.",
+        pil2_t: "Tactile 3D Depth",
+        pil2_d: "Smooth WebGL spatial geometry paired with sculpted obsidian cards that respond gently to cursor movement.",
+        pil3_t: "Clean, Fast Code",
+        pil3_d: "Lightweight, mobile-ready front-end builds engineered for quick load times and real-world clarity.",
         ba_inline_eyebrow: "Visual Upgrade",
         ba_inline_title: "Drag Slider: Plain Template vs. Custom 3D UI",
         ba_after_h: "After: Custom Dark-Mode Developer & 3D UI",
-        ba_after_p: "Bold hero banner, glassmorphic depth, structured roadmap & high-contrast cards.",
+        ba_after_p: "Bold hero banner, tactile surface depth, structured roadmap & high-contrast cards.",
         ba_before_h: "Before: Plain Static Notes",
         ba_before_p: "Unstructured links, low visual hierarchy & basic styling.",
         proc_eyebrow: "How We Work",
@@ -2413,7 +2818,7 @@
         st1_desc: "Send your project goal, preferred colors, budget range, or reference links via brief, Instagram, or Telegram.",
         st2_time: "Days 2–3",
         st2_title: "3D & UI Concept",
-        st2_desc: "I craft a custom visual layout with modern typography, glassmorphic cards, and interactive 3D motion.",
+        st2_desc: "I craft a custom visual layout with modern typography, tactile obsidian cards, and interactive 3D motion.",
         st3_time: "Day 4",
         st3_title: "Refine & Polish",
         st3_desc: "We review the live preview together, fine-tune animations, and check mobile responsiveness.",
@@ -2428,15 +2833,15 @@
         ctrl_orbit: "Satellite Orbit Radius",
         ctrl_brand: "Preview Your Brand Headline",
         stage_badge: "Live Concept Preview",
-        stage_sub: "Switch Aurora, Solar, or Emerald modes in the top bar while morphing the 3D geometry live in the background.",
+        stage_sub: "Switch Atelier, Bronze, or Sage modes in the top bar while morphing the 3D geometry live in the background.",
         about_eyebrow: "Who I Am",
         about_title: "Young Designer Building Bold Digital Experiences",
         about_p1: "I'm Azizbek Ismailov, 15 years old, currently studying at IT Digital College in Urgench. My goal is simple: if you need design that feels memorable, fast, and visually rich, I build it for you.",
-        about_p2: "From developer spaces like AzCodeLab to interactive 3D web experiences, I combine clean UI layouts with modern spatial motion.",
+        about_p2: "From developer and citizen platforms like AzCodeLab and Hayot Yo'ldoshi to interactive 3D web experiences, I combine clean UI layouts with modern spatial motion and human warmth.",
         skills_eyebrow: "What I Do",
         skills_title: "Core Design Capabilities",
         sk_1: "Custom Landing Pages & Personal Portfolios",
-        sk_2: "Interactive 3D Backgrounds & Colorful UI Modes",
+        sk_2: "Interactive 3D Backgrounds & Editorial UI Modes",
         sk_3: "Responsive Mobile-First Web Design",
         sk_4: "Website Redesigns & Visual Polish",
         rev_eyebrow: "Feedback & Trust",
@@ -2535,7 +2940,7 @@
         hero_badge: "Dizayn va veb-loyihalar uchun ochiqman",
         hero_title_1: "Dizayn kerakmi?",
         hero_title_2: "Men siz uchun dizaynerman.",
-        hero_sub: "Men Azizbek Ismailov — Urganchdagi IT Digital College talabasi, 15 yoshli veb va UI dizaynerman. Men esda qolarli, rang-barang 3D veb-saytlar va zamonaviy interfeyslar yarataman.",
+        hero_sub: "Men Azizbek Ismailov — Urganchdagi IT Digital College talabasi, 15 yoshli veb va UI dizaynerman. Men esda qolarli, iliq va zamonaviy 3D veb-saytlar yarataman.",
         cta_hire: "Loyiha boshlash ↗",
         cta_tg: "Telegram ✈",
         cta_profile: "Profil qisqacha",
@@ -2546,6 +2951,7 @@
         stat_college: "IT Digital College",
         card_status: "Buyurtmalar uchun ochiq",
         card_role: "Veb-dizayner va Front-End yaratuvchi",
+        human_greeting: "\"Yaxshi dizayn — bu shunchaki piksellar emas, balki foydalanuvchining ilk 3 soniyadagi iliq taassuroti.\"",
         meta_age_lbl: "Yosh",
         meta_study_lbl: "O'qish joyi",
         meta_inst_lbl: "Instagram",
@@ -2553,11 +2959,11 @@
         meta_style_lbl: "Yo'nalish",
         meta_style_val: "3D Harakat va Zamonaviy UI",
         btn_pulse: "3D Sahna Impulsi ✨",
-        work_eyebrow: "Asosiy loyiha",
-        work_title: "O'zim yaratgan veb-sayt",
+        work_eyebrow: "Asosiy loyihalar",
+        work_title: "O'zim yaratgan veb-saytlar",
         flt_all: "To'liq ko'rinish",
         flt_ui: "Dark Mode UI",
-        flt_int: "Dasturlash yo'nalishlari",
+        flt_int: "Kod va vositalar",
         widget_title: "AzCodeLab o'quv yo'nalishlari",
         trk_web: "Interaktiv front-end maketlar, moslashuvchan komponentlar va zamonaviy veb tajribalar.",
         trk_cpp: "Algoritmik fikrlash, tizimli masala yechish va C++ asoslari bo'yicha mashqlar.",
@@ -2576,6 +2982,31 @@
         p1_hl3: "Netlify'da joylashgan tezkor va mobil qurilmalarga mos dizayn",
         btn_visit: "Saytni ochish ↗",
         btn_case: "Tahlil (Case)",
+        p2_badge: "Fuqaro yo'l-yo'riq va vositalar",
+        p2_tag: "Yo'l-yo'riq va xizmatlar",
+        p2_fb_sub: "O'zbekiston fuqarolari yo'l-yo'riq va davlat xizmatlari platformasi",
+        p2_widget_title: "Platforma imkoniyatlari va 2026 soliq qoidalari",
+        p2_widget_desc: "Chalkashliksiz bosqichma-bosqich yo'riqnoma — hujjatlar ro'yxati va soliq stavkalari bevosita yordam vositalari bilan uyg'unlashgan.",
+        p2_desc: "O'zbekiston fuqarolari yo'l-yo'riq va davlat xizmatlari platformasi: barcha 14 hudud bo'yicha 9 ta hayot/kasb yo'nalishi, 3 savollik kasb va ish tanlash moslagichi, 4 qadamlik yo'l xaritasi va hujjatlar nazorat ro'yxati, 2026 maosh va soliq kalkulyatori, bepul rasmiy ishonch raqamlari, AI maslahatchi va hamjamiyat savol-javobini birlashtiradi.",
+        p2_desc_ui: "14 hudud va 9 ta hayot/kasb yo'nalishi bo'yicha tartibli tuzilma, rasmiy bepul liniyalar (1148, 1198, 1093, 1176) va foydalanuvchilar savol-javobi.",
+        p2_desc_int: "3 savollik kasb va ish moslagichi, 4 qadamlik yo'l xaritasi va hujjatlar ro'yxati, 2026 maosh va soliq kalkulyatori (12% JShODS, 7.5% IT Park rezidenti, 0% o'zini o'zi band, 4% YaTT, 0.1% INPS) hamda AI maslahatchi.",
+        p2_hl1: "Barcha 14 hudud bo'yicha 9 ta hayot/kasb yo'nalishi + 3 savollik kasb va ish tanlash moslagichi",
+        p2_hl2: "4 qadamlik interaktiv yo'l xaritasi va hujjatlar ro'yxati + 2026 maosh va soliq kalkulyatori (12% JShODS, 7.5% IT Park rezidenti, 0% o'zini o'zi band, 4% YaTT, 0.1% INPS)",
+        p2_hl3: "Bepul rasmiy raqamlar (1148 Soliq, 1198 Davlat xizmatlari, 1093 Yoshlar, 1176 Mehnat), AI maslahatchi va savol-javob maydoni",
+        hy_c1_t: "Yo'l xaritasi va moslagich",
+        hy_c1_d: "3 savollik kasb tanlash, 4 qadam va hujjatlar ro'yxati",
+        hy_c2_t: "2026 Soliq va Maosh",
+        hy_c2_d: "12% JShODS, 7.5% IT Park, 0% o'zini o'zi band, 4% YaTT, 0.1% INPS",
+        hy_c3_t: "Bepul ishonch raqamlari",
+        hy_c4_t: "AI va Savol-javob",
+        hy_c4_d: "AI maslahatchi + foydalanuvchilar Q&A",
+        p2_btn_visit: "Hayot Yo'ldoshini ochish ↗",
+        pil1_t: "Tabiiy ritm va qulaylik",
+        pil1_d: "Ko'zni charchatmaydigan masofalar, aniq kontrast va silliq sahifa harakati.",
+        pil2_t: "Jonli 3D chuqurlik",
+        pil2_d: "Kursor harakatiga yumshoq javob beradigan shisha effektli kartalar va 3D geometriya.",
+        pil3_t: "Toza va tezkor kod",
+        pil3_d: "Mobil qurilmalarga to'liq mos, tez yuklanadigan va tartibli front-end tuzilma.",
         ba_inline_eyebrow: "Vizual taqqoslash",
         ba_inline_title: "Slayderni suring: Oddiy shablon vs. Maxsus 3D UI",
         ba_after_h: "Keyin: Maxsus Dark-Mode Developer & 3D UI",
@@ -2604,11 +3035,11 @@
         ctrl_orbit: "Yo'ldoshlar orbitasi radiusi",
         ctrl_brand: "Brend sarlavhangizni sinab ko'ring",
         stage_badge: "Jonli konsept ko'rinishi",
-        stage_sub: "Yuqori paneldan Aurora, Solar yoki Emerald rejimlarini almashtirib 3D shaklni jonli o'zgartiring.",
+        stage_sub: "Yuqori paneldan Atelier, Bronze yoki Sage rejimlarini almashtirib 3D shaklni jonli o'zgartiring.",
         about_eyebrow: "Men kimman",
         about_title: "Zamonaviy raqamli tajribalar yaratuvchi yosh dizayner",
         about_p1: "Men Azizbek Ismailov, 15 yoshdaman va Urganchdagi IT Digital College'da tahsil olaman. Maqsadim oddiy: agar sizga tezkor, chiroyli va zamonaviy dizayn kerak bo'lsa, uni siz uchun yaratib beraman.",
-        about_p2: "AzCodeLab kabi dasturchilar platformasidan tortib interaktiv 3D veb-tajribalargacha — men toza UI dizaynni zamonaviy 3D harakatlar bilan birlashtiraman.",
+        about_p2: "AzCodeLab va Hayot Yo'ldoshi kabi loyihalardan tortib interaktiv 3D veb-tajribalargacha — men toza UI dizaynni zamonaviy 3D harakatlar bilan birlashtiraman.",
         skills_eyebrow: "Nimalar qilaman",
         skills_title: "Asosiy dizayn yo'nalishlarim",
         sk_1: "Maxsus Landing Page va shaxsiy portfoliolar",
@@ -2711,7 +3142,7 @@
         hero_badge: "Открыт для дизайн- и веб-проектов",
         hero_title_1: "Нужен дизайн?",
         hero_title_2: "Я — дизайнер для вас.",
-        hero_sub: "Я Азизбек Исмаилов — 15-летний веб- и UI-дизайнер, учусь в IT Digital College в Ургенче. Создаю интерактивные, яркие 3D-сайты и современные интерфейсы, которые выделяются.",
+        hero_sub: "Я Азизбек Исмаилов — 15-летний веб- и UI-дизайнер, учусь в IT Digital College в Ургенче. Создаю интерактивные, тёплые и живые 3D-сайты, которые запоминаются с первых секунд.",
         cta_hire: "Начать проект ↗",
         cta_tg: "Telegram ✈",
         cta_profile: "Резюме-справка",
@@ -2722,18 +3153,19 @@
         stat_college: "IT Digital College",
         card_status: "Свободен для заказов",
         card_role: "Веб-дизайнер и Front-End разработчик",
+        human_greeting: "«Хороший дизайн — это не просто пиксели, а то, что человек чувствует в первые 3 секунды на странице.»",
         meta_age_lbl: "Возраст",
         meta_study_lbl: "Учёба",
         meta_inst_lbl: "Instagram",
         meta_tg_lbl: "Telegram",
         meta_style_lbl: "Специализация",
-        meta_style_val: "3D-анимация и современный UI",
+        meta_style_val: "3D-анимация и живой UI",
         btn_pulse: "Импульс 3D-сцены ✨",
-        work_eyebrow: "Избранный проект",
-        work_title: "Сайт, который я создал сам",
+        work_eyebrow: "Избранные проекты",
+        work_title: "Сайты, которые я создал сам",
         flt_all: "Полный обзор",
         flt_ui: "Dark Mode UI",
-        flt_int: "Треки обучения",
+        flt_int: "Код и инструменты",
         widget_title: "Направления обучения AzCodeLab",
         trk_web: "Интерактивные front-end макеты, адаптивные компоненты и современные веб-эксперименты.",
         trk_cpp: "Алгоритмическое мышление, структурированное решение задач и базовые упражнения на C++.",
@@ -2752,778 +3184,855 @@
         p1_hl3: "Быстрая адаптивная вёрстка для смартфонов и ПК на Netlify",
         btn_visit: "Открыть сайт ↗",
         btn_case: "Кейс-разбор",
-        ba_inline_eyebrow: "Визуальное сравнение",
-        ba_inline_title: "Сдвиньте ползунок: Обычный шаблон vs. Кастомный 3D UI",
+        p2_badge: "Навигатор и сервисы",
+        p2_tag: "Навигатор и госуслуги",
+        p2_fb_sub: "O'zbekiston fuqarolari yo'l-yo'riq va davlat xizmatlari platformasi",
+        p2_widget_title: "Возможности платформы и налоги 2026",
+        p2_widget_desc: "Пошаговая навигация без путаницы — чек-листы документов и налоговые ставки вместе с прямой поддержкой.",
+        p2_desc: "O'zbekiston fuqarolari yo'l-yo'riq va davlat xizmatlari platformasi: ведёт граждан по 9 жизненным и карьерным путям в 14 регионах с подбором профессии из 3 вопросов, 4-шаговой картой и чек-листом документов, калькулятором зарплаты и налогов 2026, бесплатными горячими линиями, AI-советником и Q&A.",
+        p2_desc_ui: "Чёткая структура по 14 регионам и 9 направлениям, бесплатные официальные линии (1148, 1198, 1093, 1176) и лента вопросов-ответов пользователей.",
+        p2_desc_int: "Подбор профессии из 3 вопросов, 4-шаговая карта и чек-лист документов, калькулятор зарплаты и налогов 2026 (12% НДФЛ, 7,5% резидент IT Park, 0% самозанятые, 4% ИП, 0,1% ИНПС) и AI-советник.",
+        p2_hl1: "9 жизненных и карьерных путей в 14 регионах + подбор профессии и работы из 3 вопросов",
+        p2_hl2: "4-шаговая карта и чек-лист документов + калькулятор зарплаты и налогов 2026 (12% НДФЛ, 7,5% IT Park, 0% самозанятые, 4% ИП, 0,1% ИНПС)",
+        p2_hl3: "Бесплатные линии (1148 Налоговая, 1198 Госуслуги, 1093 Молодёжь, 1176 Труд), AI-советник и Q&A сообщества",
+        hy_c1_t: "Карта и подбор пути",
+        hy_c1_d: "Подбор из 3 вопросов, 4 шага и список документов",
+        hy_c2_t: "Налоги и зарплата 2026",
+        hy_c2_d: "12% НДФЛ, 7,5% IT Park, 0% самозан., 4% ИП, 0,1% ИНПС",
+        hy_c3_t: "Бесплатные линии",
+        hy_c4_t: "AI и Q&A сообщества",
+        hy_c4_d: "AI-советник + ответы реальных пользователей",
+        p2_btn_visit: "Открыть Hayot Yo'ldoshi ↗",
+        pil1_t: "Живой ритм и комфорт",
+        pil1_d: "Продуманные отступы, читаемый контраст и плавная прокрутка без перегруза.",
+        pil2_t: "Тактильная 3D-глубина",
+        pil2_d: "Плавная WebGL-геометрия и объёмные тёмные карточки, чутко реагирующие на курсор.",
+        pil3_t: "Чистый и быстрый код",
+        pil3_d: "Лёгкая адаптивная front-end архитектура для быстрой загрузки на любом экране.",
+        ba_inline_eyebrow: "Визуальный апгрейд",
+        ba_inline_title: "Двигайте ползунок: Обычный шаблон vs. 3D UI",
         ba_after_h: "После: Кастомный Dark-Mode Developer & 3D UI",
-        ba_after_p: "Выразительный баннер, стеклянная глубина, карта языков и контрастные карточки.",
+        ba_after_p: "Яркий баннер, глубина карточек, дорожная карта и высокий контраст.",
         ba_before_h: "До: Обычные статичные заметки",
-        ba_before_p: "Разрозненные ссылки и базовое оформление без визуальной иерархии.",
-        proc_eyebrow: "Как мы работаем",
+        ba_before_p: "Разрозненные ссылки, слабая иерархия и базовая стилизация.",
+        proc_eyebrow: "Этапы работы",
         proc_title: "От идеи до готового сайта",
         st1_time: "День 1",
         st1_title: "Идея и стиль",
-        st1_desc: "Отправьте задачу, цвета, бюджет или примеры через бриф, Instagram или Telegram.",
+        st1_desc: "Пришлите цель проекта, цвета, бюджет или примеры через бриф, Instagram или Telegram.",
         st2_time: "Дни 2–3",
         st2_title: "3D и UI Концепт",
-        st2_desc: "Создаю уникальный визуальный макет с современной типографикой, стеклянными карточками и живой 3D-сценой.",
+        st2_desc: "Создаю визуальный макет с выразительной типографикой, карточками и живой 3D-анимацией.",
         st3_time: "День 4",
         st3_title: "Правки и полировка",
-        st3_desc: "Вместе проверяем живое превью, настраиваем плавность анимаций и адаптивность под смартфоны.",
+        st3_desc: "Вместе проверяем превью, дорабатываем анимации и адаптивность под смартфоны.",
         st4_time: "День 5",
         st4_title: "Запуск и передача",
-        st4_desc: "Вы получаете чистые исходные файлы или готовый опубликованный сайт, которым можно делиться с клиентами.",
-        lab_eyebrow: "Интерактивная зона",
-        lab_title: "Живая песочница 3D и UI дизайна",
-        ctrl_shape: "Геометрия 3D-ядра",
-        ctrl_speed: "Скорость вращения 3D",
-        ctrl_wire: "Свечение каркаса",
+        st4_desc: "Вы получаете чистые исходники или готовый сайт, который можно сразу показывать клиентам.",
+        lab_eyebrow: "Интерактив",
+        lab_title: "Живая 3D и UI Песочница",
+        ctrl_shape: "Форма 3D-ядра",
+        ctrl_speed: "Скорость 3D-вращения",
+        ctrl_wire: "Яркость каркаса",
         ctrl_orbit: "Радиус орбиты спутников",
-        ctrl_brand: "Примерьте заголовок вашего бренда",
-        stage_badge: "Живое превью концепта",
-        stage_sub: "Переключайте режимы Aurora, Solar и Emerald в верхнем меню и меняйте 3D-геометрию в реальном времени.",
-        about_eyebrow: "Кто я",
-        about_title: "Молодой дизайнер, создающий смелые цифровые проекты",
-        about_p1: "Меня зовут Азизбек Исмаилов, мне 15 лет, я учусь в IT Digital College в Ургенче. Моя цель проста: если вам нужен запоминающийся, быстрый и эффектный дизайн — я создам его для вас.",
-        about_p2: "От пространства разработчика AzCodeLab до интерактивных 3D-веб-интерфейсов — я объединяю чистый UI с современной пространственной графикой.",
-        skills_eyebrow: "Что я делаю",
-        skills_title: "Ключевые навыки дизайна",
-        sk_1: "Уникальные лендинги и личные портфолио",
-        sk_2: "Интерактивные 3D-фоны и цветовые режимы интерфейса",
-        sk_3: "Адаптивный дизайн для смартфонов и ПК",
-        sk_4: "Редизайн сайтов и визуальная полировка",
-        rev_eyebrow: "Отзывы и доверие",
-        rev_title: "Что говорят о моих работах",
-        q1_text: "\"AzCodeLab выглядит аккуратно и собранно. Хороший контраст, типографика и понятная навигация по разделам кода.\"",
+        ctrl_brand: "Проверьте заголовок вашего бренда",
+        stage_badge: "Превью концепта",
+        stage_sub: "Переключайте режимы Atelier, Bronze или Sage сверху и меняйте 3D-форму в реальном времени.",
+        about_eyebrow: "Обо мне",
+        about_title: "Молодой дизайнер ярких цифровых продуктов",
+        about_p1: "Меня зовут Азизбек Исмаилов, мне 15 лет, учусь в IT Digital College в Ургенче. Если вам нужен запоминающийся и современный дизайн — я сделаю его для вас.",
+        about_p2: "От площадок вроде AzCodeLab и Hayot Yo'ldoshi до интерактивных 3D-сайтов — я соединяю чистый UI с плавным пространственным движением и живым характером.",
+        skills_eyebrow: "Навыки",
+        skills_title: "Что я умею",
+        sk_1: "Лендинги и персональные портфолио",
+        sk_2: "Интерактивные 3D-фоны и цветовые режимы UI",
+        sk_3: "Адаптивный дизайн под телефоны и ПК",
+        sk_4: "Редизайн и визуальное усиление сайтов",
+        rev_eyebrow: "Отзывы",
+        rev_title: "Что говорят о моей работе",
+        q1_text: "\"AzCodeLab выглядит аккуратно и собранно. Отличный контраст, типографика и структура учебных разделов.\"",
         q1_auth: "Тимур С.",
         q1_role: "Начинающий разработчик • AzCodeLab",
-        q2_text: "\"У Азизбека в IT Digital College сильное визуальное чутьё и свежие UI-решения. Тёмные макеты и карточки смотрятся эффектно.\"",
+        q2_text: "\"В IT Digital College Азизбек выделяется сильным визуальным вкусом и свежими UI-идеями. Карточки смотрятся круто.\"",
         q2_auth: "Мадина К.",
-        q2_role: "Однокурсница и соавтор • Ургенч",
-        q3_text: "\"Чистая типографика, продуманные дорожные карты и плавная 3D-графика — каждый блок сделан аккуратно и работает быстро.\"",
-        q3_auth: "Джавохир Р.",
+        q2_role: "Коллега по учёбе • Ургенч",
+        q3_text: "\"Аккуратная типографика, понятные сценарии и плавная 3D-графика — всё работает быстро и приятно глазу.\"",
+        q3_auth: "Жавохир Р.",
         q3_role: "Тестировщик • Ургенч",
         pkg_eyebrow: "Сотрудничество",
         pkg_title: "Бесплатный старт и пакеты дизайна",
         beg_badge: "Новичкам",
         pkg0_t: "Стартовый концепт и разбор",
         free_val: "Бесплатно",
-        pkg0_1: "Быстрый разбор UI и макета",
+        pkg0_1: "Быстрый разбор UI и структуры",
         pkg0_2: "1 стартовый скетч цвета/стиля",
-        pkg0_3: "Отлично для учеников и идей",
+        pkg0_3: "Отлично для учеников и новых идей",
         pkg0_btn: "Начать бесплатно",
-        pop_badge: "Популярно",
-        pkg1_t: "Лендинг и Портфолио UI",
+        pop_badge: "Популярный",
+        pkg1_t: "Landing и Portfolio UI",
         from_lbl: "от",
-        pkg1_1: "Индивидуальный современный макет",
-        pkg1_2: "Адаптация под мобильные и ПК",
-        pkg1_3: "Готовность к быстрому запуску",
+        pkg1_1: "Аккуратный авторский макет",
+        pkg1_2: "Адаптив под телефон и ПК",
+        pkg1_3: "Готов к быстрой публикации",
         pkg2_t: "3D Интерактивный сайт",
-        pkg2_1: "Живой движущийся 3D-фон",
-        pkg2_2: "Переключение цветовых режимов",
-        pkg2_3: "Кастомные анимации и окна",
-        pkg3_t: "Веб-приложение и Редизайн",
-        pkg3_1: "Полное обновление интерфейса",
-        pkg3_2: "Мультиязычная поддержка",
-        pkg3_3: "Продуманные сценарии",
+        pkg2_1: "Живой 3D-фон в движении",
+        pkg2_2: "Несколько цветовых тем",
+        pkg2_3: "Анимации и модальные окна",
+        pkg3_t: "Веб-приложение и редизайн",
+        pkg3_1: "Глубокое обновление UI",
+        pkg3_2: "Мультиязычность",
+        pkg3_3: "Интерактивные сценарии",
         pkg_btn: "Выбрать пакет",
-        est_eyebrow: "Калькулятор",
+        est_eyebrow: "Быстрый расчёт",
         est_title: "Соберите свой пакет",
-        est_sub: "Выберите нужные функции для расчёта стоимости и сроков.",
-        est_f1: "Уникальный лендинг",
+        est_sub: "Отметьте нужные опции, чтобы оценить стоимость и сроки.",
+        est_f1: "Индивидуальный Landing Page",
         est_f2: "Интерактивная 3D-сцена",
         est_f3: "Языки EN / UZ / RU",
         est_f4: "Модальные окна и Lab",
-        est_total_lbl: "Итоговая оценка",
+        est_total_lbl: "Примерная сумма",
         est_cta: "Отправить расчёт ↗",
         faq_eyebrow: "Частые вопросы",
-        faq_title: "Вопросы и ответы",
-        faq1_q: "Нужен ли мне домен или хостинг до начала работы?",
-        faq1_a: "Нет. Сначала я могу бесплатно опубликовать живое превью на Netlify, а когда будете готовы — помогу подключить ваш домен.",
-        faq2_q: "Сколько правок входит в стоимость проекта?",
-        faq2_a: "В каждый платный пакет входит до 3 кругов правок по визуалу, цветам, типографике и мобильной адаптации.",
-        faq3_q: "Можете ли вы обновить дизайн уже существующего сайта?",
-        faq3_a: "Да. Пришлите ссылку на текущий сайт — я обновлю структуру, тёмный контраст, адаптивность и добавлю 3D-элементы.",
-        faq4_q: "Как мы связываемся и начинаем работу?",
-        faq4_a: "Нажмите кнопку «Отправить бриф» на странице, скопируйте готовое сообщение и отправьте мне в Instagram или Telegram (@kaxramonovich__001).",
-        cnt_eyebrow: "Давайте создавать",
-        cnt_title: "Готовы вывести ваш дизайн на новый уровень?",
-        cnt_sub: "Напишите вашу идею через бриф, Instagram или Telegram — создам чистый и эффектный дизайн под ваш проект.",
+        faq_title: "Ответы на вопросы",
+        faq1_q: "Нужен ли домен или хостинг до начала работы?",
+        faq1_a: "Нет. Сначала я бесплатно запущу живое превью на Netlify, а когда будете готовы — помогу подключить ваш домен.",
+        faq2_q: "Сколько правок входит в проект?",
+        faq2_a: "В каждый платный пакет входит до 3 итераций правок по цветам, шрифтам, анимациям и мобильной версии.",
+        faq3_q: "Можете обновить дизайн уже готового сайта?",
+        faq3_a: "Да. Пришлите ссылку на текущий сайт — улучшу композицию, тёмную тему, адаптивность и 3D-интерактив.",
+        faq4_q: "Как связаться и начать работу?",
+        faq4_a: "Нажмите «Отправить бриф», скопируйте готовое сообщение и отправьте мне в Instagram или Telegram (@kaxramonovich__001).",
+        cnt_eyebrow: "Создадим вместе",
+        cnt_title: "Готовы обновить свой дизайн?",
+        cnt_sub: "Пришлите идею через бриф, Instagram или Telegram — создам аккуратный и современный дизайн под вашу задачу.",
         cnt_btn1: "Отправить бриф ↗",
-        case_eyebrow: "Кейс-разбор",
-        case_sum_txt: "Личный веб-хаб для практики и демонстрации проектов по HTML, CSS, JavaScript и C++ в выразительном тёмном оформлении.",
-        case_goal_lbl: "Цель:",
-        case_goal_txt: "Создать удобное пространство для практики веб-дизайна и программирования на HTML, CSS, JS и C++.",
+        case_eyebrow: "Разбор проекта",
+        case_sum_txt: "Личный хаб разработки для практики и показа проектов по HTML, CSS, JavaScript и C++ в выразительном тёмном интерфейсе.",
+        case_goal_lbl: "Задача:",
+        case_goal_txt: "Создать удобное пространство для веб-дизайна и программирования на HTML, CSS, JS и C++.",
         case_res_lbl: "Результат:",
-        case_res_txt: "Живой сайт разработчика, опубликованный на azcodelab.netlify.app.",
+        case_res_txt: "Живой сайт опубликован по адресу azcodelab.netlify.app.",
         case_open_btn: "Открыть сайт ↗",
-        modal_title: "Начать дизайн-проект",
+        modal_title: "Запуск дизайн-проекта",
         f_name: "Ваше имя",
         f_budget: "Бюджет",
         f_pkg: "Пакет / Тип проекта",
-        f_msg: "Детали проекта",
-        form_err: "Пожалуйста, укажите ваше имя и детали проекта перед отправкой.",
+        f_msg: "Описание задачи",
+        form_err: "Пожалуйста, укажите имя и детали проекта перед отправкой.",
         preview_lbl: "Предпросмотр сообщения",
-        copy_btn: "Копировать текст",
+        copy_btn: "Копировать",
         copy_done: "Скопировано!",
-        f_submit: "Скопировать и Instagram ↗",
-        f_tg_btn: "Отправить в Telegram ✈",
-        f_mail_btn: "Отправить Email ✉",
-        copy_ok: "Бриф скопирован! Открываем канал...",
+        f_submit: "Копировать и Instagram ↗",
+        f_tg_btn: "В Telegram ✈",
+        f_mail_btn: "На Email ✉",
+        copy_ok: "Бриф скопирован! Открываю канал...",
         sum_eyebrow: "Краткий профиль",
-        sum_title: "Азизбек Исмаилов — Сводка дизайнера",
-        sum_dl: "Скачать профиль .TXT ⬇",
+        sum_title: "Азизбек Исмаилов — Справка дизайнера",
+        sum_dl: "Скачать .TXT профиль ⬇",
         sum_print: "Печать / Сохранить PDF"
       }
     };
 
-    let currentLang = localStorage.getItem('az_lang') || 'en';
-    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let motionEnabled = !prefersReducedMotion;
-    let sfxEnabled = false;
+    let currentLang = 'en';
     let currentFocus = 'all';
     let currentTrack = 'web';
-
+    let sfxEnabled = false;
     let audioCtx = null;
-    function playUiTone(freq = 520, duration = 0.06) {
+
+    function playUiTone(type = 'tap') {
       if (!sfxEnabled) return;
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, audioCtx.currentTime + duration);
-        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (_) {}
+        if (type === 'pulse') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.exponentialRampToValueAtTime(640, now + 0.18);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(390, now + 0.06);
+          gain.gain.setValueAtTime(0.03, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.075);
+        }
+      } catch (e) {
+        // Ignore audio errors when autoplay is blocked
+      }
     }
 
     const sfxBtn = document.getElementById('sfx-toggle');
     sfxBtn.addEventListener('click', () => {
       sfxEnabled = !sfxEnabled;
       sfxBtn.classList.toggle('sfx-active', sfxEnabled);
-      if (sfxEnabled) playUiTone(640, 0.08);
-      applyLanguage(currentLang);
+      sfxBtn.textContent = i18n[currentLang][sfxEnabled ? 'sfx_on' : 'sfx_off'];
+      if (sfxEnabled) playUiTone('pulse');
     });
 
     function updateUrgenchClock() {
-      const clockEl = document.getElementById('urgench-clock');
-      if (!clockEl) return;
+      const el = document.getElementById('urgench-clock');
+      if (!el) return;
       try {
         const now = new Date();
-        const timeStr = new Intl.DateTimeFormat('en-GB', {
+        const fmt = new Intl.DateTimeFormat('en-GB', {
           timeZone: 'Asia/Samarkand',
           hour: '2-digit',
           minute: '2-digit'
-        }).format(now);
-        clockEl.textContent = `Urgench • ${timeStr} UZT`;
-      } catch (_) {
-        clockEl.textContent = 'Urgench • UTC+5';
+        });
+        el.textContent = `Urgench • ${fmt.format(now)} (UTC+5)`;
+      } catch (e) {
+        el.textContent = 'Urgench • UTC+5';
       }
     }
     updateUrgenchClock();
     setInterval(updateUrgenchClock, 30000);
 
-    const progressEl = document.getElementById('scroll-progress');
-    window.addEventListener('scroll', () => {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
-      if (progressEl) progressEl.style.width = `${pct}%`;
-    }, { passive: true });
+    function applyFocusCopy() {
+      const dict = i18n[currentLang];
+      const azDescEl = document.getElementById('project-dynamic-desc');
+      const hayotDescEl = document.getElementById('project-hayot-desc');
 
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileDrawer = document.getElementById('mobile-drawer');
-    if (mobileMenuBtn && mobileDrawer) {
-      mobileMenuBtn.addEventListener('click', () => {
-        const isOpen = mobileDrawer.classList.toggle('open');
-        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
-        playUiTone(480, 0.05);
-      });
-      mobileDrawer.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileDrawer.classList.remove('open');
-          mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        });
-      });
+      if (azDescEl) {
+        if (currentFocus === 'ui') {
+          azDescEl.textContent = dict.p1_desc_ui;
+        } else if (currentFocus === 'interactive') {
+          azDescEl.textContent = dict.p1_desc_int;
+        } else {
+          azDescEl.textContent = dict.p1_desc;
+        }
+      }
+
+      if (hayotDescEl) {
+        if (currentFocus === 'ui') {
+          hayotDescEl.textContent = dict.p2_desc_ui;
+        } else if (currentFocus === 'interactive') {
+          hayotDescEl.textContent = dict.p2_desc_int;
+        } else {
+          hayotDescEl.textContent = dict.p2_desc;
+        }
+      }
     }
 
-    if (window.matchMedia('(pointer: fine)').matches) {
-      document.querySelectorAll('.magnetic-btn').forEach(btn => {
-        btn.addEventListener('mousemove', (e) => {
-          if (!motionEnabled) return;
-          const r = btn.getBoundingClientRect();
-          const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
-          const dy = (e.clientY - (r.top + r.height / 2)) * 0.2;
-          btn.style.transform = `translate(${dx}px, ${dy - 2}px) scale(1.02)`;
-        });
-        btn.addEventListener('mouseleave', () => {
-          btn.style.transform = '';
-        });
-      });
-    }
-
-    const inlineBaRange = document.getElementById('inline-ba-range');
-    if (inlineBaRange) {
-      inlineBaRange.addEventListener('input', (e) => {
-        const v = Number(e.target.value);
-        document.getElementById('inline-ba-before').style.clipPath = `inset(0 ${100 - v}% 0 0)`;
-        document.getElementById('inline-ba-pct').textContent = `${v}% / ${100 - v}%`;
-      });
-    }
-
-    function recalculateEstimate() {
-      const chips = document.querySelectorAll('#est-options .est-chip.selected');
-      let total = 0;
-      let days = 1;
-      const names = [];
-      chips.forEach(c => {
-        total += Number(c.dataset.price || 0);
-        days += Number(c.dataset.days || 0);
-        names.push(c.dataset.label);
-      });
-      document.getElementById('est-total').textContent = total === 0 ? 'Free ($0)' : `$${total}`;
-      document.getElementById('est-days').textContent = `~${days} ${days === 1 ? 'Day' : 'Days'}`;
-      return { total, days, names };
-    }
-
-    document.querySelectorAll('#est-options .est-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        chip.classList.toggle('selected');
-        playUiTone(chip.classList.contains('selected') ? 620 : 420, 0.05);
-        recalculateEstimate();
-      });
-    });
-
-    document.getElementById('est-book-btn').addEventListener('click', () => {
-      const { total, names } = recalculateEstimate();
-      const label = names.length ? `Custom: ${names.join(' + ')}` : 'Beginner Starter Concept';
-      let budgetBucket = 'Free ($0)';
-      if (total > 0 && total <= 120) budgetBucket = '$50–$120';
-      else if (total > 120 && total <= 250) budgetBucket = '$120–$250';
-      else if (total > 250) budgetBucket = '$250+';
-      openBriefModal(label, budgetBucket);
-    });
-
-    function updateTrackDetail() {
+    function applyTrackCopy() {
+      const dict = i18n[currentLang];
       const detailEl = document.getElementById('azcode-track-detail');
-      if (!detailEl || !i18n[currentLang]) return;
-      const key = `trk_${currentTrack}`;
-      detailEl.textContent = i18n[currentLang][key] || i18n[currentLang].trk_web;
-    }
-
-    document.querySelectorAll('#azcode-track-btns .track-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#azcode-track-btns .track-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentTrack = btn.dataset.track || 'web';
-        playUiTone(560, 0.05);
-        updateTrackDetail();
-      });
-    });
-
-    document.querySelectorAll('.filter-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
-        currentFocus = pill.dataset.focus;
-        playUiTone(500, 0.05);
-        updateProjectFocusDesc();
-      });
-    });
-
-    function updateProjectFocusDesc() {
-      const descEl = document.getElementById('project-dynamic-desc');
-      if (!descEl || !i18n[currentLang]) return;
-      if (currentFocus === 'ui') {
-        descEl.textContent = i18n[currentLang].p1_desc_ui;
-      } else if (currentFocus === 'interactive') {
-        descEl.textContent = i18n[currentLang].p1_desc_int;
+      if (!detailEl) return;
+      if (currentTrack === 'cpp') {
+        detailEl.textContent = dict.trk_cpp;
+      } else if (currentTrack === 'ui') {
+        detailEl.textContent = dict.trk_ui;
       } else {
-        descEl.textContent = i18n[currentLang].p1_desc;
+        detailEl.textContent = dict.trk_web;
       }
-    }
-
-    function formatBriefMessage() {
-      const name = (document.getElementById('client-name')?.value || '').trim();
-      const budget = (document.getElementById('client-budget')?.value || '').trim();
-      const pkg = (document.getElementById('client-pkg')?.value || '').trim();
-      const msg = (document.getElementById('client-msg')?.value || '').trim();
-
-      if (currentLang === 'uz') {
-        return `Salom Azizbek! Mening ismim ${name || '[Ismingiz]'}.\nLoyiha turi: ${pkg || 'Boshlang‘ich Konsept'}\nByudjet: ${budget || 'Bepul ($0)'}\nTafsilotlar: ${msg || '[Loyiha g‘oyasi]'}`;
-      }
-      if (currentLang === 'ru') {
-        return `Привет, Азизбек! Меня зовут ${name || '[Ваше имя]'}.\nТип проекта: ${pkg || 'Стартовый концепт'}\nБюджет: ${budget || 'Бесплатно ($0)'}\nДетали: ${msg || '[Описание идеи]'}`;
-      }
-      return `Hi Azizbek! My name is ${name || '[Your Name]'}.\nProject Type: ${pkg || 'Beginner Starter Concept'}\nBudget: ${budget || 'Free ($0)'}\nDetails: ${msg || '[Project details]'}`;
-    }
-
-    function updateBriefPreview() {
-      const output = document.getElementById('brief-preview-output');
-      const langTag = document.getElementById('preview-lang-tag');
-      if (output) output.textContent = formatBriefMessage();
-      if (langTag) langTag.textContent = currentLang.toUpperCase();
     }
 
     function applyLanguage(lang) {
       currentLang = lang;
-      localStorage.setItem('az_lang', lang);
-      document.querySelectorAll('[data-lang]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
-      });
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.dataset.i18n;
-        if (i18n[lang] && i18n[lang][key]) {
-          el.textContent = i18n[lang][key];
+      const dict = i18n[lang] || i18n.en;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
         }
       });
-      updateProjectFocusDesc();
-      updateTrackDetail();
-      const motionBtn = document.getElementById('motion-toggle');
-      motionBtn.textContent = motionEnabled ? i18n[lang].motion_on : i18n[lang].motion_off;
-      sfxBtn.textContent = sfxEnabled ? i18n[lang].sfx_on : i18n[lang].sfx_off;
+      document.getElementById('motion-toggle').textContent = dict[motionEnabled ? 'motion_on' : 'motion_off'];
+      document.getElementById('sfx-toggle').textContent = dict[sfxEnabled ? 'sfx_on' : 'sfx_off'];
+      const langTag = document.getElementById('preview-lang-tag');
+      if (langTag) langTag.textContent = lang.toUpperCase();
+      applyFocusCopy();
+      applyTrackCopy();
       updateBriefPreview();
+      playUiTone('tap');
     }
 
-    document.querySelectorAll('[data-lang]').forEach(btn => {
+    document.querySelectorAll('[data-lang]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        playUiTone(540, 0.05);
-        applyLanguage(btn.dataset.lang);
-      });
-    });
-
-    const canvas = document.getElementById('bg-canvas');
-    const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x04050a, 0.042);
-
-    const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.z = 8.2;
-
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    const palettes = {
-      aurora: { c1: 0x00f5d4, c2: 0x7b2cbf, c3: 0xff2a85 },
-      solar:  { c1: 0xffb703, c2: 0xfb5607, c3: 0xff006e },
-      emerald:{ c1: 0x10b981, c2: 0x06b6d4, c3: 0x3b82f6 }
-    };
-
-    const group = new THREE.Group();
-    scene.add(group);
-
-    const geometries = {
-      knot:  new THREE.TorusKnotGeometry(1.45, 0.42, 140, 20),
-      icosa: new THREE.IcosahedronGeometry(1.85, 1),
-      octa:  new THREE.OctahedronGeometry(1.95, 0)
-    };
-
-    let activeShapeKey = 'knot';
-    const coreMat = new THREE.MeshPhysicalMaterial({
-      color: 0x12162b,
-      roughness: 0.18,
-      metalness: 0.85,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.12
-    });
-    const coreMesh = new THREE.Mesh(geometries.knot, coreMat);
-    group.add(coreMesh);
-
-    const wireMat = new THREE.MeshBasicMaterial({
-      color: palettes.aurora.c1,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.45
-    });
-    const wireMesh = new THREE.Mesh(geometries.knot, wireMat);
-    wireMesh.scale.setScalar(1.028);
-    group.add(wireMesh);
-
-    const ringGeo = new THREE.TorusGeometry(3.15, 0.022, 16, 140);
-    const ringMat1 = new THREE.MeshBasicMaterial({ color: palettes.aurora.c3, transparent: true, opacity: 0.65 });
-    const ring1 = new THREE.Mesh(ringGeo, ringMat1);
-    ring1.rotation.x = Math.PI / 3;
-    group.add(ring1);
-
-    const ringMat2 = new THREE.MeshBasicMaterial({ color: palettes.aurora.c1, transparent: true, opacity: 0.55 });
-    const ring2 = new THREE.Mesh(ringGeo, ringMat2);
-    ring2.rotation.y = Math.PI / 3;
-    ring2.scale.setScalar(1.18);
-    group.add(ring2);
-
-    const satGroup = new THREE.Group();
-    group.add(satGroup);
-    const satGeo = new THREE.OctahedronGeometry(0.18, 0);
-    const satMat = new THREE.MeshStandardMaterial({
-      color: palettes.aurora.c1,
-      emissive: palettes.aurora.c1,
-      emissiveIntensity: 0.65,
-      roughness: 0.2
-    });
-    let orbitRadius = 3.4;
-    const satellites = [];
-    for (let i = 0; i < 6; i++) {
-      const sat = new THREE.Mesh(satGeo, satMat);
-      satGroup.add(sat);
-      satellites.push(sat);
-    }
-
-    function positionSatellites(r) {
-      satellites.forEach((sat, i) => {
-        const angle = (i / satellites.length) * Math.PI * 2;
-        sat.position.set(Math.cos(angle) * r, Math.sin(angle * 2) * (r * 0.32), Math.sin(angle) * r);
-      });
-    }
-    positionSatellites(orbitRadius);
-
-    const isMobile = window.innerWidth < 768;
-    const particleCount = isMobile ? 320 : 750;
-    const pGeo = new THREE.BufferGeometry();
-    const pPos = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount * 3; i++) {
-      pPos[i] = (Math.random() - 0.5) * 24;
-    }
-    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    const pMat = new THREE.PointsMaterial({
-      color: palettes.aurora.c1,
-      size: 0.048,
-      transparent: true,
-      opacity: 0.75
-    });
-    const particles = new THREE.Points(pGeo, pMat);
-    scene.add(particles);
-
-    const light1 = new THREE.PointLight(palettes.aurora.c1, 3.0, 28);
-    light1.position.set(4.5, 4.5, 5.5);
-    scene.add(light1);
-
-    const light2 = new THREE.PointLight(palettes.aurora.c3, 2.8, 28);
-    light2.position.set(-4.5, -3.5, 4.5);
-    scene.add(light2);
-
-    const ambient = new THREE.AmbientLight(0xffffff, 0.55);
-    scene.add(ambient);
-
-    function setColorMode(mode) {
-      document.body.setAttribute('data-theme', mode);
-      document.querySelectorAll('[data-mode]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.mode === mode);
-      });
-      const p = palettes[mode] || palettes.aurora;
-      wireMat.color.setHex(p.c1);
-      ring1.material.color.setHex(p.c3);
-      ring2.material.color.setHex(p.c1);
-      satMat.color.setHex(p.c1);
-      satMat.emissive.setHex(p.c1);
-      pMat.color.setHex(p.c1);
-      light1.color.setHex(p.c1);
-      light2.color.setHex(p.c3);
-      playUiTone(mode === 'aurora' ? 520 : mode === 'solar' ? 620 : 700, 0.07);
-    }
-
-    document.querySelectorAll('[data-mode]').forEach(btn => {
-      btn.addEventListener('click', () => setColorMode(btn.dataset.mode));
-    });
-
-    const shapeLabels = { knot: 'Torus Knot', icosa: 'Icosahedron', octa: 'Crystal Octa' };
-    document.querySelectorAll('#shape-switcher .shape-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#shape-switcher .shape-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('[data-lang]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        activeShapeKey = btn.dataset.shape;
-        const nextGeo = geometries[activeShapeKey] || geometries.knot;
-        coreMesh.geometry = nextGeo;
-        wireMesh.geometry = nextGeo;
-        pulseBoost = 0.65;
-        playUiTone(680, 0.08);
-        document.getElementById('stage-telemetry').textContent = `Mesh: ${shapeLabels[activeShapeKey]} • 6 Satellites`;
+        applyLanguage(btn.getAttribute('data-lang'));
       });
     });
 
-    document.getElementById('ctrl-orbit').addEventListener('input', (e) => {
-      orbitRadius = parseFloat(e.target.value);
-      document.getElementById('val-orbit').textContent = orbitRadius.toFixed(1) + 'm';
-      positionSatellites(orbitRadius);
+    document.querySelectorAll('#azcode-track-btns .track-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#azcode-track-btns .track-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTrack = btn.getAttribute('data-track') || 'web';
+        applyTrackCopy();
+        playUiTone('tap');
+      });
     });
 
-    let mouseX = 0, mouseY = 0;
-    let speedMult = 1;
-    let pulseBoost = 0;
-    let targetRingScale = 1;
-    let targetCamZ = 8.2;
-
-    window.addEventListener('mousemove', (e) => {
-      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-    });
-
-    function triggerPulse() {
-      pulseBoost = 1;
-      playUiTone(740, 0.1);
-    }
-    window.triggerPulse = triggerPulse;
-
-    document.getElementById('motion-toggle').addEventListener('click', () => {
-      motionEnabled = !motionEnabled;
-      playUiTone(460, 0.05);
-      applyLanguage(currentLang);
-    });
-
-    document.getElementById('ctrl-speed').addEventListener('input', (e) => {
-      speedMult = parseFloat(e.target.value);
-      document.getElementById('val-speed').textContent = speedMult.toFixed(1) + 'x';
-    });
-
-    document.getElementById('ctrl-wire').addEventListener('input', (e) => {
-      const val = parseFloat(e.target.value);
-      wireMat.opacity = val;
-      document.getElementById('val-wire').textContent = Math.round(val * 100) + '%';
-    });
-
-    document.getElementById('ctrl-text').addEventListener('input', (e) => {
-      document.getElementById('stage-heading').textContent = e.target.value || 'Your Next Big Brand';
-    });
-
-    const stageSettings = {
-      hero:     { camZ: 8.2, ringScale: 1.0 },
-      projects: { camZ: 9.0, ringScale: 1.15 },
-      process:  { camZ: 8.6, ringScale: 1.08 },
-      sandbox:  { camZ: 7.4, ringScale: 1.24 },
-      packages: { camZ: 8.8, ringScale: 1.12 }
+    const themeConfigs = {
+      atelier: { core: 0xe06d53, wire: 0xe6c79c, sat: 0xb88655, bg: 0x0c0b0a },
+      bronze:  { core: 0xd4a359, wire: 0xf2dfc1, sat: 0xc86d51, bg: 0x0d0c0a },
+      sage:    { core: 0x7d9d85, wire: 0xe5dec9, sat: 0xc9b79c, bg: 0x0b0d0c }
     };
 
-    const stageObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const cfg = stageSettings[entry.target.dataset.stage];
-          if (cfg) {
-            targetCamZ = cfg.camZ;
-            targetRingScale = cfg.ringScale;
-          }
-        }
+    let scene, camera, renderer, coreMesh, wireMesh, satGroup, particlesMesh, floorGrid;
+    let mouseX = 0, mouseY = 0;
+    let targetX = 0, targetY = 0;
+    let rotationSpeed = 1.0;
+    let wireOpacity = 0.24;
+    let orbitRadius = 3.4;
+    let pulseBoost = 0;
+    let motionEnabled = true;
+    let activeShape = 'knot';
+    let scrollProgressRatio = 0;
+
+    function createCoreGeometry(shapeKey) {
+      if (shapeKey === 'icosa') {
+        return new THREE.IcosahedronGeometry(1.55, 1);
+      }
+      if (shapeKey === 'octa') {
+        return new THREE.OctahedronGeometry(1.65, 0);
+      }
+      return new THREE.TorusKnotGeometry(1.32, 0.38, 150, 22);
+    }
+
+    function updateSandboxTelemetry() {
+      const te = document.getElementById('stage-telemetry');
+      if (!te) return;
+      const names = { knot: 'Torus Knot', icosa: 'Icosahedron', octa: 'Crystal Octa' };
+      te.textContent = `Mesh: ${names[activeShape] || 'Torus Knot'} • Orbit ${orbitRadius.toFixed(1)}m`;
+    }
+
+    function initThree() {
+      const canvas = document.getElementById('bg-canvas');
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x0c0b0a, 0.032);
+
+      camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0, 6.6);
+
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const ambient = new THREE.AmbientLight(0xf4f1ea, 0.72);
+      scene.add(ambient);
+
+      const pLight1 = new THREE.PointLight(0xe06d53, 2.2, 22);
+      pLight1.position.set(4, 3, 5);
+      scene.add(pLight1);
+
+      const pLight2 = new THREE.PointLight(0xe6c79c, 1.9, 22);
+      pLight2.position.set(-4, -3, 4);
+      scene.add(pLight2);
+
+      const geo = createCoreGeometry(activeShape);
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0xe06d53,
+        roughness: 0.34,
+        metalness: 0.62
       });
-    }, { threshold: 0.35 });
+      coreMesh = new THREE.Mesh(geo, mat);
+      scene.add(coreMesh);
 
-    document.querySelectorAll('[data-stage]').forEach(sec => stageObserver.observe(sec));
-
-    document.querySelectorAll('.tilt-surface').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        if (!motionEnabled) return;
-        const rect = card.getBoundingClientRect();
-        const px = e.clientX - rect.left;
-        const py = e.clientY - rect.top;
-        const x = px / rect.width - 0.5;
-        const y = py / rect.height - 0.5;
-        card.style.setProperty('--mx', `${px}px`);
-        card.style.setProperty('--my', `${py}px`);
-        card.style.transform = `perspective(1000px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-3px)`;
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: 0xe6c79c,
+        wireframe: true,
+        transparent: true,
+        opacity: wireOpacity
       });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+      wireMesh = new THREE.Mesh(geo, wireMat);
+      wireMesh.scale.setScalar(1.06);
+      scene.add(wireMesh);
+
+      satGroup = new THREE.Group();
+      const satGeo = new THREE.OctahedronGeometry(0.16, 0);
+      const satMat = new THREE.MeshStandardMaterial({
+        color: 0xb88655,
+        roughness: 0.25,
+        metalness: 0.75
       });
-    });
+      for (let i = 0; i < 6; i++) {
+        const s = new THREE.Mesh(satGeo, satMat);
+        const angle = (i / 6) * Math.PI * 2;
+        s.position.set(Math.cos(angle) * orbitRadius, Math.sin(angle * 1.4) * 1.1, Math.sin(angle) * orbitRadius);
+        satGroup.add(s);
+      }
+      scene.add(satGroup);
 
-    let isTabVisible = true;
-    document.addEventListener('visibilitychange', () => {
-      isTabVisible = document.visibilityState === 'visible';
-    });
+      floorGrid = new THREE.GridHelper(28, 28, 0xe6c79c, 0x2a2622);
+      floorGrid.position.y = -3.6;
+      floorGrid.material.transparent = true;
+      floorGrid.material.opacity = 0.14;
+      scene.add(floorGrid);
 
-    const clock = new THREE.Clock();
+      const pCount = 240;
+      const pPos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount * 3; i++) {
+        pPos[i] = (Math.random() - 0.5) * 18;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const pMat = new THREE.PointsMaterial({
+        color: 0xf4f1ea,
+        size: 0.045,
+        transparent: true,
+        opacity: 0.45
+      });
+      particlesMesh = new THREE.Points(pGeo, pMat);
+      scene.add(particlesMesh);
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      animate();
+    }
+
+    function setCoreShape(shapeKey) {
+      activeShape = shapeKey;
+      if (!coreMesh || !wireMesh) return;
+      const nextGeo = createCoreGeometry(shapeKey);
+      coreMesh.geometry.dispose();
+      wireMesh.geometry.dispose();
+      coreMesh.geometry = nextGeo;
+      wireMesh.geometry = nextGeo;
+      updateSandboxTelemetry();
+    }
+
+    function updateSatelliteRadius(radius) {
+      orbitRadius = radius;
+      if (!satGroup) return;
+      satGroup.children.forEach((s, i) => {
+        const angle = (i / satGroup.children.length) * Math.PI * 2;
+        s.position.set(
+          Math.cos(angle) * orbitRadius,
+          Math.sin(angle * 1.4) * 1.1,
+          Math.sin(angle) * orbitRadius
+        );
+      });
+      updateSandboxTelemetry();
+    }
+
     function animate() {
       requestAnimationFrame(animate);
-      if (!isTabVisible) return;
-      const delta = Math.min(clock.getDelta(), 0.05);
-
-      if (motionEnabled) {
-        const s = speedMult + pulseBoost * 3.2;
-        group.rotation.y += delta * 0.38 * s;
-        group.rotation.x += delta * 0.18 * s;
-        ring1.rotation.z += delta * 0.55 * s;
-        ring2.rotation.x -= delta * 0.45 * s;
-        satGroup.rotation.y -= delta * 0.65 * s;
-        satellites.forEach(sat => {
-          sat.rotation.x += delta * 1.4;
-          sat.rotation.y += delta * 1.1;
-        });
-        particles.rotation.y -= delta * 0.05 * s;
-
-        ring1.scale.lerp(new THREE.Vector3(targetRingScale, targetRingScale, targetRingScale), 0.05);
-        ring2.scale.lerp(new THREE.Vector3(targetRingScale * 1.18, targetRingScale * 1.18, targetRingScale * 1.18), 0.05);
-
-        if (pulseBoost > 0.01) {
-          pulseBoost *= 0.94;
-          group.scale.setScalar(1 + pulseBoost * 0.25);
-        } else {
-          group.scale.setScalar(1);
-        }
-
-        const scrollRatio = window.scrollY / (document.body.scrollHeight - window.innerHeight || 1);
-        camera.position.x += (mouseX * 0.95 - camera.position.x) * 0.05;
-        camera.position.y += (-mouseY * 0.7 - scrollRatio * 1.4 - camera.position.y) * 0.05;
-        camera.position.z += (targetCamZ - camera.position.z) * 0.05;
-        camera.lookAt(0, -scrollRatio * 0.8, 0);
+      if (!motionEnabled) {
+        renderer.render(scene, camera);
+        return;
       }
 
+      targetX += (mouseX - targetX) * 0.05;
+      targetY += (mouseY - targetY) * 0.05;
+
+      const speedFactor = rotationSpeed + pulseBoost;
+      coreMesh.rotation.x += 0.005 * speedFactor;
+      coreMesh.rotation.y += 0.008 * speedFactor;
+      wireMesh.rotation.copy(coreMesh.rotation);
+
+      satGroup.rotation.y -= 0.006 * speedFactor;
+      satGroup.rotation.z = Math.sin(Date.now() * 0.0008) * 0.25;
+
+      particlesMesh.rotation.y += 0.0008 * (0.4 + speedFactor * 0.6);
+
+      const targetCamY = (targetY * 1.4) - (scrollProgressRatio * 2.1);
+      const targetCamZ = 6.6 - (scrollProgressRatio * 1.15);
+      camera.position.x += (targetX * 1.6 - camera.position.x) * 0.04;
+      camera.position.y += (targetCamY - camera.position.y) * 0.04;
+      camera.position.z += (targetCamZ - camera.position.z) * 0.04;
+      camera.lookAt(0, -scrollProgressRatio * 0.6, 0);
+
+      const scalePulse = 1 + pulseBoost * 0.14;
+      coreMesh.scale.setScalar(scalePulse);
+      wireMesh.scale.setScalar(scalePulse * 1.06);
+
+      pulseBoost = Math.max(0, pulseBoost - 0.03);
       renderer.render(scene, camera);
     }
-    animate();
 
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+    function triggerPulse() {
+      pulseBoost = 2.4;
+      playUiTone('pulse');
+    }
+
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-mode');
+        document.querySelectorAll('[data-mode]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.setAttribute('data-theme', mode);
+
+        const cfg = themeConfigs[mode] || themeConfigs.atelier;
+        if (coreMesh && wireMesh && satGroup) {
+          coreMesh.material.color.setHex(cfg.core);
+          wireMesh.material.color.setHex(cfg.wire);
+          satGroup.children.forEach((c) => c.material.color.setHex(cfg.sat));
+          scene.fog.color.setHex(cfg.bg);
+        }
+        playUiTone('tap');
+      });
+    });
+
+    const motionBtn = document.getElementById('motion-toggle');
+    motionBtn.addEventListener('click', () => {
+      motionEnabled = !motionEnabled;
+      motionBtn.textContent = i18n[currentLang][motionEnabled ? 'motion_on' : 'motion_off'];
+      playUiTone('tap');
+    });
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    mobileBtn.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      mobileBtn.setAttribute('aria-expanded', String(isOpen));
+      playUiTone('tap');
+    });
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.querySelectorAll('.filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentFocus = pill.getAttribute('data-focus') || 'all';
+        applyFocusCopy();
+        playUiTone('tap');
+      });
+    });
+
+    document.querySelectorAll('#shape-switcher .shape-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#shape-switcher .shape-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        setCoreShape(btn.getAttribute('data-shape') || 'knot');
+        playUiTone('tap');
+      });
+    });
+
+    const speedInput = document.getElementById('ctrl-speed');
+    const wireInput = document.getElementById('ctrl-wire');
+    const orbitInput = document.getElementById('ctrl-orbit');
+    const textInput = document.getElementById('ctrl-text');
+
+    speedInput.addEventListener('input', (e) => {
+      rotationSpeed = parseFloat(e.target.value);
+      document.getElementById('val-speed').textContent = `${rotationSpeed.toFixed(1)}x`;
+    });
+
+    wireInput.addEventListener('input', (e) => {
+      wireOpacity = parseFloat(e.target.value);
+      document.getElementById('val-wire').textContent = `${Math.round(wireOpacity * 100)}%`;
+      if (wireMesh) wireMesh.material.opacity = wireOpacity;
+    });
+
+    orbitInput.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      document.getElementById('val-orbit').textContent = `${val.toFixed(1)}m`;
+      updateSatelliteRadius(val);
+    });
+
+    textInput.addEventListener('input', (e) => {
+      const v = e.target.value.trim();
+      document.getElementById('stage-heading').textContent = v || 'Your Next Big Brand';
+    });
+
+    const inlineBaRange = document.getElementById('inline-ba-range');
+    const inlineBaBefore = document.getElementById('inline-ba-before');
+    const inlineBaPct = document.getElementById('inline-ba-pct');
+    inlineBaRange.addEventListener('input', (e) => {
+      const v = parseInt(e.target.value, 10);
+      inlineBaBefore.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+      inlineBaPct.textContent = `${v}% / ${100 - v}%`;
+    });
+
+    const estChips = document.querySelectorAll('#est-options .est-chip');
+    const estTotalEl = document.getElementById('est-total');
+    const estDaysEl = document.getElementById('est-days');
+    let currentEstSummary = 'Custom Landing Page + Interactive 3D Scene';
+    let currentEstPrice = '$120';
+
+    function recalculateEstimator() {
+      let total = 0;
+      let days = 1;
+      const selectedLabels = [];
+      estChips.forEach((chip) => {
+        if (chip.classList.contains('selected')) {
+          total += parseInt(chip.getAttribute('data-price') || '0', 10);
+          days += parseInt(chip.getAttribute('data-days') || '0', 10);
+          selectedLabels.push(chip.getAttribute('data-label') || '');
+        }
+      });
+      if (total === 0) {
+        total = 0;
+        days = 2;
+        currentEstSummary = 'Beginner Starter Concept';
+        currentEstPrice = 'Free ($0)';
+        estTotalEl.textContent = 'Free ($0)';
+      } else {
+        currentEstSummary = `Custom Bundle (${selectedLabels.join(', ')})`;
+        currentEstPrice = `$${total}`;
+        estTotalEl.textContent = `$${total}`;
+      }
+      estDaysEl.textContent = `~${days} Days`;
+    }
+
+    estChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('selected');
+        recalculateEstimator();
+        playUiTone('tap');
+      });
+    });
+
+    document.getElementById('est-book-btn').addEventListener('click', () => {
+      openBriefModal(currentEstSummary, currentEstPrice);
+    });
+
+    const cursorAura = document.getElementById('cursor-aura');
+    const scrollBar = document.getElementById('scroll-progress');
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+      if (cursorAura) {
+        cursorAura.style.left = `${e.clientX}px`;
+        cursorAura.style.top = `${e.clientY}px`;
+      }
+    });
+
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      scrollProgressRatio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      if (scrollBar) {
+        scrollBar.style.width = `${(scrollProgressRatio * 100).toFixed(2)}%`;
+      }
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal-up').forEach((el) => revealObserver.observe(el));
+
+    document.querySelectorAll('.tilt-surface').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        if (!motionEnabled || window.innerWidth < 768) return;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+        const rx = ((y / rect.height) - 0.5) * -7;
+        const ry = ((x / rect.width) - 0.5) * 7;
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        if (window.innerWidth < 768) return;
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.14;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      playUiTone('tap');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      playUiTone('tap');
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.classList.remove('open');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+      }
+    });
+
+    const baRange = document.getElementById('ba-range');
+    const baBeforeLayer = document.getElementById('ba-before-layer');
+    baRange.addEventListener('input', (e) => {
+      const val = e.target.value;
+      baBeforeLayer.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
     });
 
     function openCaseModal() {
-      playUiTone(580, 0.06);
-      document.getElementById('case-modal').classList.add('open');
-    }
-
-    document.getElementById('ba-range').addEventListener('input', (e) => {
-      const v = e.target.value;
-      document.getElementById('ba-before-layer').style.clipPath = `inset(0 ${100 - v}% 0 0)`;
-    });
-
-    function openBriefModal(pkgName, budgetVal) {
-      playUiTone(600, 0.06);
-      document.getElementById('client-pkg').value = pkgName;
-      if (budgetVal) {
-        const sel = document.getElementById('client-budget');
-        if ([...sel.options].some(o => o.value === budgetVal)) {
-          sel.value = budgetVal;
-        }
-      }
-      document.getElementById('form-error').classList.remove('show');
-      document.getElementById('copy-toast').classList.remove('show');
-      updateBriefPreview();
-      document.getElementById('brief-modal').classList.add('open');
+      openModal('case-modal');
     }
 
     function openProfileModal() {
-      playUiTone(580, 0.06);
-      document.getElementById('profile-modal').classList.add('open');
+      openModal('profile-modal');
     }
 
     function downloadProfileTxt() {
       const content = [
-        "AZIZBEK ISMAILOV — WEB & 3D UI DESIGNER",
+        "AZIZBEK ISMAILOV — DESIGNER SUMMARY",
+        "====================================",
         "Age: 15",
         "Education: IT Digital College in Urgench",
-        "Live Project: azcodelab.netlify.app",
+        "Role: Web & UI Designer • 3D Interactive Interfaces",
+        "Live Works: https://azcodelab.netlify.app | https://hayot-yoldoshi.netlify.app/",
         "Packages: Beginner Starter (Free), Landing & Portfolio UI ($50+), 3D Interactive Experience ($120+), Web App & Redesign ($180+)",
-        "Instagram: @kaxramonovich__001",
-        "Telegram: @kaxramonovich__001"
+        "Instagram: https://instagram.com/kaxramonovich__001 (@kaxramonovich__001)",
+        "Telegram: https://t.me/kaxramonovich__001 (@kaxramonovich__001)",
+        "Email: azizbekismailov2930@gmail.com"
       ].join("\n");
+
       const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = "Azizbek-Ismailov-Profile.txt";
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
+      playUiTone('pulse');
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
+    const clientNameEl = document.getElementById('client-name');
+    const clientBudgetEl = document.getElementById('client-budget');
+    const clientPkgEl = document.getElementById('client-pkg');
+    const clientMsgEl = document.getElementById('client-msg');
+    const briefPreviewEl = document.getElementById('brief-preview-output');
+    const formErrorEl = document.getElementById('form-error');
+    const copyToastEl = document.getElementById('copy-toast');
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+    function buildFormattedBrief() {
+      const name = clientNameEl.value.trim() || "Client";
+      const pkg = clientPkgEl.value.trim() || "Design Project";
+      const budget = clientBudgetEl.value;
+      const msg = clientMsgEl.value.trim() || "Looking for a clean, modern design.";
+
+      if (currentLang === 'uz') {
+        return `Salom Azizbek! Men ${name}.\nPaket: ${pkg} (${budget})\nTafsilotlar: ${msg}`;
       }
-    });
+      if (currentLang === 'ru') {
+        return `Привет, Азизбек! Меня зовут ${name}.\nПакет: ${pkg} (${budget})\nЗадача: ${msg}`;
+      }
+      return `Hi Azizbek! I'm ${name}.\nPackage: ${pkg} (${budget})\nDetails: ${msg}`;
+    }
 
-    document.querySelectorAll('.modal-backdrop').forEach(bg => {
-      bg.addEventListener('click', (e) => {
-        if (e.target === bg) bg.classList.remove('open');
-      });
-    });
+    function updateBriefPreview() {
+      if (briefPreviewEl) {
+        briefPreviewEl.textContent = buildFormattedBrief();
+      }
+    }
 
-    ['client-name', 'client-budget', 'client-pkg', 'client-msg'].forEach(id => {
-      document.getElementById(id).addEventListener('input', () => {
-        document.getElementById('form-error').classList.remove('show');
+    function openBriefModal(pkgName, budgetVal) {
+      clientPkgEl.value = pkgName;
+      const matched = Array.from(clientBudgetEl.options).some((opt) => opt.value === budgetVal);
+      if (matched) {
+        clientBudgetEl.value = budgetVal;
+      }
+      formErrorEl.classList.remove('show');
+      copyToastEl.classList.remove('show');
+      updateBriefPreview();
+      openModal('brief-modal');
+    }
+
+    [clientNameEl, clientBudgetEl, clientPkgEl, clientMsgEl].forEach((input) => {
+      input.addEventListener('input', () => {
+        formErrorEl.classList.remove('show');
         updateBriefPreview();
       });
-      document.getElementById(id).addEventListener('change', updateBriefPreview);
     });
 
-    function copyTextSafe(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
       }
-      fallbackCopy(text);
-      return Promise.resolve();
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (_) {}
-      document.body.removeChild(ta);
-    }
-
-    function validateBriefForm() {
-      const name = document.getElementById('client-name').value.trim();
-      const msg = document.getElementById('client-msg').value.trim();
-      const errEl = document.getElementById('form-error');
-      if (!name || !msg) {
-        errEl.classList.add('show');
-        return false;
-      }
-      errEl.classList.remove('show');
-      return true;
     }
 
     document.getElementById('copy-only-btn').addEventListener('click', () => {
-      const btn = document.getElementById('copy-only-btn');
-      copyTextSafe(formatBriefMessage()).then(() => {
-        playUiTone(660, 0.06);
-        btn.textContent = i18n[currentLang].copy_done;
-        setTimeout(() => {
-          btn.textContent = i18n[currentLang].copy_btn;
-        }, 1600);
-      });
+      const text = buildFormattedBrief();
+      copyTextToClipboard(text);
+      const copyBtn = document.getElementById('copy-only-btn');
+      const prev = copyBtn.textContent;
+      copyBtn.textContent = i18n[currentLang].copy_done;
+      playUiTone('tap');
+      setTimeout(() => { copyBtn.textContent = prev; }, 1400);
     });
 
-    function copyAndLaunch(url) {
-      if (!validateBriefForm()) return;
-      const text = formatBriefMessage();
-      copyTextSafe(text).then(() => {
-        playUiTone(720, 0.08);
-        document.getElementById('copy-toast').classList.add('show');
-        setTimeout(() => {
-          window.open(url, '_blank', 'noopener');
-          closeModal('brief-modal');
-        }, 550);
-      });
+    function validateAndGetBrief() {
+      const name = clientNameEl.value.trim();
+      const msg = clientMsgEl.value.trim();
+      if (!name || !msg) {
+        formErrorEl.classList.add('show');
+        return null;
+      }
+      formErrorEl.classList.remove('show');
+      const text = buildFormattedBrief();
+      copyTextToClipboard(text);
+      copyToastEl.classList.add('show');
+      playUiTone('pulse');
+      return text;
     }
 
     document.getElementById('brief-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      copyAndLaunch('https://instagram.com/kaxramonovich__001');
+      const text = validateAndGetBrief();
+      if (!text) return;
+      setTimeout(() => {
+        window.open('https://instagram.com/kaxramonovich__001', '_blank', 'noopener');
+      }, 350);
     });
 
     document.getElementById('send-tg-btn').addEventListener('click', () => {
-      const encoded = encodeURIComponent(formatBriefMessage());
-      copyAndLaunch(`https://t.me/kaxramonovich__001?text=${encoded}`);
+      const text = validateAndGetBrief();
+      if (!text) return;
+      const tgUrl = `https://t.me/kaxramonovich__001?text=${encodeURIComponent(text)}`;
+      setTimeout(() => {
+        window.open(tgUrl, '_blank', 'noopener');
+      }, 350);
     });
 
     document.getElementById('send-mail-btn').addEventListener('click', () => {
-      const pkg = encodeURIComponent(document.getElementById('client-pkg').value || 'Design Project');
-      const body = encodeURIComponent(formatBriefMessage());
-      copyAndLaunch(`mailto:azizbekismailov2930@gmail.com?subject=${pkg}&body=${body}`);
+      const text = validateAndGetBrief();
+      if (!text) return;
+      const subject = encodeURIComponent(`Design Inquiry — ${clientPkgEl.value.trim() || 'Portfolio'}`);
+      const body = encodeURIComponent(text);
+      window.location.href = `mailto:azizbekismailov2930@gmail.com?subject=${subject}&body=${body}`;
     });
 
-    recalculateEstimate();
-    applyLanguage(currentLang);
+    updateBriefPreview();
+    initThree();
   </script>
 </body>
 </html>
