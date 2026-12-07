@@ -1777,6 +1777,99 @@
         grid-template-columns: repeat(2, 1fr);
       }
     }
+
+
+    /* Responsive sizing for every project card and screen size */
+    .works-dual-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: clamp(14px, 2vw, 24px);
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .work-panel {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+      padding: clamp(16px, 2vw, 26px);
+      border-radius: clamp(16px, 2vw, 24px);
+    }
+
+    .work-panel *,
+    .project-info-block,
+    .browser-bar,
+    .mono-tag,
+    .preview-tag {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .depth-layer {
+      width: 100%;
+    }
+
+    .browser-bar {
+      flex-wrap: wrap;
+      row-gap: 7px;
+    }
+
+    .browser-bar .mono-tag {
+      flex: 1 1 140px;
+    }
+
+    .screenshot-box {
+      height: clamp(150px, 18vw, 210px);
+    }
+
+    .project-title {
+      font-size: clamp(1.35rem, 2vw, 1.7rem);
+      line-height: 1.2;
+    }
+
+    .project-desc {
+      font-size: clamp(0.86rem, 1vw, 0.92rem);
+      overflow-wrap: anywhere;
+    }
+
+    .tech-tags span {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .project-actions .btn-primary {
+      max-width: 100%;
+      white-space: normal;
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .wrapper { padding-left: 20px; padding-right: 20px; }
+      .works-dual-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .work-panel { padding: 20px; }
+    }
+
+    @media (max-width: 680px) {
+      .wrapper { padding-left: 16px; padding-right: 16px; }
+      .works-dual-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .work-panel { padding: 18px; }
+      .screenshot-box { height: 190px; }
+      .section-head { align-items: flex-start; gap: 14px; }
+      .filter-pills { width: 100%; }
+      .filter-pill { font-size: 0.74rem; padding: 7px 11px; }
+      .project-info-block { padding: 16px !important; }
+    }
+
+    @media (max-width: 380px) {
+      .wrapper { padding-left: 12px; padding-right: 12px; }
+      .work-panel { padding: 14px; }
+      .browser-bar { font-size: 0.68rem; padding: 9px 10px; }
+      .screenshot-box { height: 160px; }
+      .project-title { font-size: 1.3rem; }
+      .tech-tags { gap: 6px; }
+      .tech-tags span { font-size: 0.68rem; padding: 5px 8px; }
+    }
+
   </style>
 </head>
 <body data-theme="atelier">
@@ -2196,6 +2289,46 @@
 
             <div class="project-actions">
               <a href="https://explore-dunya.netlify.app" target="_blank" rel="noopener" class="btn-primary magnetic-btn">Visit Explore Dunya ↗</a>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- Panel 4: CHRONOS — Interactive World History -->
+        <article class="work-panel tilt-surface">
+          <div class="depth-layer" style="display:flex;flex-direction:column;gap:16px;height:100%;">
+            <div class="browser-frame">
+              <div class="browser-bar">
+                <div class="browser-dots"><i></i><i></i><i></i></div>
+                <span class="mono-tag">tarixiy-vaqt-mashinasi.netlify.app</span>
+                <span class="preview-tag" style="padding:2px 8px;font-size:0.68rem;">Interactive History</span>
+              </div>
+              <div class="screenshot-box" style="display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,rgba(184,134,85,.32),rgba(18,16,15,.96) 68%);">
+                <div style="text-align:center;padding:24px;position:relative;z-index:1;">
+                  <div style="font-size:3.6rem;line-height:1;margin-bottom:14px;">⌛</div>
+                  <div style="font-family:'Space Grotesk',sans-serif;font-size:1.65rem;font-weight:700;letter-spacing:.12em;color:var(--warm-gold);">CHRONOS</div>
+                  <p style="color:var(--muted);font-size:.78rem;margin-top:8px;">TWELVE EPOCHS OF WORLD HISTORY</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-info-block" style="display:flex;flex-direction:column;gap:14px;padding:20px;border:1px solid var(--border);border-radius:18px;background:rgba(255,255,255,.025);">
+              <div>
+                <div class="eyebrow">History & 3D Exploration</div>
+                <h3 class="project-title">CHRONOS</h3>
+                <p class="project-desc">
+                  An interactive journey through world history, covering 12 historical epochs from 3100 BCE to 2026 CE. Explore ancient civilizations and landmark events through an interactive timeline, a 3D atlas, historical places, an interactive quiz, and a curated reading room — from Mesopotamia and Ancient Egypt to the Silk Road, the Renaissance, and space exploration.
+                </p>
+              </div>
+              <div class="tech-tags">
+                <span>12 Historical Epochs</span>
+                <span>Interactive Timeline</span>
+                <span>3D World Atlas</span>
+                <span>History Quiz</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://tarixiy-vaqt-mashinasi.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-primary magnetic-btn">Visit CHRONOS ↗</a>
+              </div>
             </div>
           </div>
         </article>
